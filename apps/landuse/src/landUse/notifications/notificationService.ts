@@ -12,7 +12,7 @@ export type LanduseNotification = {
 
 type Subscriber = () => void;
 
-const ERROR_AUTO_CLOSE_DURATION_MS = 6_000;
+const ERROR_AUTO_CLOSE_DURATION_MS = 0; // Do not autoclose
 const SUCCESS_AUTO_CLOSE_DURATION_MS = 4_000;
 const INFO_AUTO_CLOSE_DURATION_MS = 4_000;
 
