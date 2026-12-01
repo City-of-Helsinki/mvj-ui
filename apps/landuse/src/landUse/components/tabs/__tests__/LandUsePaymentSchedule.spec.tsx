@@ -143,7 +143,7 @@ describe("payment schedule installments", () => {
     },
   );
 
-  it("appends an empty korko installment and updates editable totals and descriptions", () => {
+  it("appends an empty korko installment and updates editable totals", () => {
     const getInstallments = renderSchedule();
     fireEvent.click(screen.getByRole("button", { name: "Lisää erä" }));
     expect(
@@ -157,7 +157,6 @@ describe("payment schedule installments", () => {
       ["3", "4"],
       ["4", "4"],
     ]);
-    expect(getInstallments()[0].items?.[1].description).toContain("1/4");
     expect(getInstallments()[3]).toMatchObject({
       recipientPartyIndex: "party-1",
       contractIndex: "contract-1",
@@ -173,7 +172,6 @@ describe("payment schedule installments", () => {
         { itemType: INVOICE_ITEM_TYPES.KORKO, amountExcludingVat: "" },
       ],
     });
-    expect(getInstallments()[3].items?.[1].description).toContain("4/4");
   });
 
   it("renumbers editable installments after deleting an earlier installment without changing their types", () => {
@@ -191,7 +189,6 @@ describe("payment schedule installments", () => {
     expect(getInstallments()[0].items?.[1].itemType).toBe(
       INVOICE_ITEM_TYPES.KORKO,
     );
-    expect(getInstallments()[0].items?.[1].description).toContain("1/2");
   });
 
   it("leaves SAP-sent installments unchanged on both add and delete", () => {
@@ -225,7 +222,6 @@ describe("payment schedule installments", () => {
     deleteInstallment(0);
     expect(getInstallments()[0]).toEqual(sentInstallment);
     expect(getInstallments()[1].installmentNumber).toBe("2");
-    expect(getInstallments()[1].items?.[1].description).toContain("2/3");
   });
 
   it("adds korotus to an emptied schedule and korko for following installments", () => {
@@ -237,12 +233,10 @@ describe("payment schedule installments", () => {
     expect(getInstallments()[0].items?.[1].itemType).toBe(
       INVOICE_ITEM_TYPES.KOROTUS,
     );
-    expect(getInstallments()[0].items?.[1].description).toContain("Korotus");
     fireEvent.click(screen.getByRole("button", { name: "Lisää erä" }));
     expect(getInstallments()[1].items?.[1].itemType).toBe(
       INVOICE_ITEM_TYPES.KORKO,
     );
-    expect(getInstallments()[1].items?.[1].description).toContain("Korko");
   });
 
   it.each([

@@ -97,7 +97,7 @@ export interface InvoiceItem {
 
 export interface PaymentScheduleInstallmentItem {
   id?: string;
-  description: string;
+  description?: string;
   itemType: string;
   amountExcludingVat: string;
 }
