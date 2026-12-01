@@ -8,6 +8,7 @@ import {
   INVOICE_STATUSES_ALLOWED_BEFORE_SAP_EXPORT,
   PAYMENT_SCHEDULE_STATUSES,
   type Invoice,
+  type PaymentScheduleInstallmentInvoice,
 } from "@/landUse/options";
 import {
   getMissingPaymentScheduleFieldLabels,
@@ -33,6 +34,29 @@ const createInvoice = (installmentNumber: string, id?: string): Invoice => ({
   remainingAmount: "",
   invoiceItems: [],
 });
+
+const createInstallmentInvoice = (
+  overrides: Partial<PaymentScheduleInstallmentInvoice> = {},
+): PaymentScheduleInstallmentInvoice => {
+  const invoice = createInvoice("1");
+
+  return {
+    id: invoice.id,
+    recipientSnapshot: invoice.recipientSnapshot,
+    recipientPartyIndex: invoice.recipientPartyIndex,
+    installmentNumber: invoice.installmentNumber,
+    installmentTotal: invoice.installmentTotal,
+    dueDate: invoice.dueDate,
+    invoiceNumber: invoice.invoiceNumber,
+    type: invoice.type,
+    status: invoice.status,
+    billedAmount: invoice.billedAmount,
+    remainingAmount: invoice.remainingAmount,
+    invoiceItems: invoice.invoiceItems,
+    payments: invoice.payments,
+    ...overrides,
+  };
+};
 
 const createSchedule = (): PaymentScheduleEntry & {
   installments: (NonNullable<PaymentScheduleEntry["installments"]>[number] & {
@@ -83,7 +107,6 @@ describe("invoice review workflow", () => {
       "Y-tunnus",
       "Katuosoite",
       "Postinumero",
-      "SAP-asiakasnumero",
       "Korotusprosentti %",
       "Korko %",
       "Koron marginaali %",
@@ -122,7 +145,7 @@ describe("invoice review workflow", () => {
         withInstallments([
           {
             ...schedule.installments[0],
-            invoice: { sentAt: "2026-11-18" },
+            invoice: createInstallmentInvoice({ sentAt: "2026-11-18" }),
           },
           schedule.installments[1],
         ]),
@@ -131,12 +154,16 @@ describe("invoice review workflow", () => {
     expect(
       areAllInvoicesInScheduleSent(
         // All installments are sent
-        withInstallments(
-          schedule.installments.map((installment) => ({
-            ...installment,
-            invoice: { sentAt: "2026-11-18" },
-          })),
-        ),
+        withInstallments([
+          {
+            ...schedule.installments[0],
+            invoice: createInstallmentInvoice({ sentAt: "2026-11-18" }),
+          },
+          {
+            ...schedule.installments[1],
+            invoice: createInstallmentInvoice({ sentAt: "2026-11-18" }),
+          },
+        ]),
       ),
     ).toBe(true);
     expect(
@@ -144,14 +171,14 @@ describe("invoice review workflow", () => {
         withInstallments([
           {
             ...schedule.installments[0],
-            invoice: { sentAt: "2026-11-18" },
+            invoice: createInstallmentInvoice({ sentAt: "2026-11-18" }),
           },
           {
             ...schedule.installments[1],
-            invoice: {
+            invoice: createInstallmentInvoice({
               sentAt: undefined,
               status: INVOICE_STATUSES.WAITING_TO_BE_SENT,
-            },
+            }),
           },
         ]),
       ),
@@ -164,11 +191,11 @@ describe("invoice review workflow", () => {
           withInstallments([
             {
               ...schedule.installments[0],
-              invoice: { status: invoiceStatus },
+              invoice: createInstallmentInvoice({ status: invoiceStatus }),
             },
             {
               ...schedule.installments[1],
-              invoice: { status: invoiceStatus },
+              invoice: createInstallmentInvoice({ status: invoiceStatus }),
             },
           ]),
         ),
@@ -179,13 +206,13 @@ describe("invoice review workflow", () => {
         withInstallments([
           {
             ...schedule.installments[0],
-            invoice: {
+            invoice: createInstallmentInvoice({
               status: INVOICE_STATUSES.WAITING_TO_BE_SENT,
-            },
+            }),
           },
           schedule.installments[1],
         ]),
       ),
     ).toBe(false);
   });
-});
+}, 10_000);

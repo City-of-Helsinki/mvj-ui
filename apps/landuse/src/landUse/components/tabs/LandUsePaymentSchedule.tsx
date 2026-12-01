@@ -132,7 +132,6 @@ export const getMissingPaymentScheduleFieldLabels = (
     ["Katuosoite", party.streetAddress],
     ["Postinumero", party.postalCode],
     ["Postitoimipaikka", party.city],
-    ["SAP-asiakasnumero", party.sapCustomerNumber],
   ].flatMap(([label, value]) =>
     isPaymentScheduleFieldFilled(value) ? [] : [label],
   );
@@ -1326,10 +1325,9 @@ const PartyGroupSection: React.FC<PartyGroupSectionProps> = ({
               id={`landuse-payment-schedule-sap-customer-number-${partyValue}`}
               label="SAP-asiakasnumero"
               value={readOnlyTextValue(selectedPartyData.sapCustomerNumber)}
-              errorText={
+              infoText={
                 selectedPartyData.sapCustomerNumber ? undefined : "Puuttuu"
               }
-              required
               readOnly
             />
           </div>
