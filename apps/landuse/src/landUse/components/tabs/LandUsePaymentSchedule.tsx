@@ -604,36 +604,12 @@ interface CreatePaymentScheduleDialogValues {
   asemakaavanLainvoimaisuusPvm: string;
 }
 
-const buildSecondItemDescription = (
-  agreementIdentifier: string,
-  sopimusnumero: string,
-  asemakaavanNumero: string,
-  installmentNumber: number,
-  installmentTotal: string,
-  recipientName: string,
-  isFirst: boolean,
-): string =>
-  `Maankäyttökorvaus ${agreementIdentifier}, ${sopimusnumero}, ${asemakaavanNumero}, ${installmentNumber}/${installmentTotal}, ${recipientName}, ${isFirst ? "Korotus" : "Korko"}`;
-
 const createInstallment = (
   installmentNumber: number,
   scheduleDialogValues: CreatePaymentScheduleDialogValues,
   signedDate: string,
-  agreementIdentifier: string,
-  sopimusnumero: string,
-  asemakaavanNumero: string,
-  recipientName: string,
   isFirst = installmentNumber === 1,
 ): PaymentScheduleInstallment => {
-  const secondItemDescription = buildSecondItemDescription(
-    agreementIdentifier,
-    sopimusnumero,
-    asemakaavanNumero,
-    installmentNumber,
-    scheduleDialogValues.installmentTotal,
-    recipientName,
-    isFirst,
-  );
   return {
     recipientPartyIndex: scheduleDialogValues.recipientPartyIndex,
     contractIndex: scheduleDialogValues.contractIndex,
@@ -649,14 +625,12 @@ const createInstallment = (
     items: [
       {
         itemType: PAYMENT_SCHEDULE_INSTALLMENT_ITEM_TYPES.MAANKAYTTOKORVAUS,
-        description: "Maksutuotot maankäyttösopimuksista",
         amountExcludingVat: "",
       },
       {
         itemType: isFirst
           ? PAYMENT_SCHEDULE_INSTALLMENT_ITEM_TYPES.KOROTUS
           : PAYMENT_SCHEDULE_INSTALLMENT_ITEM_TYPES.KORKO,
-        description: secondItemDescription,
         amountExcludingVat: "",
       },
     ],
@@ -1810,13 +1784,6 @@ export const LandUsePaymentSchedule: React.FC<LandUsePaymentScheduleProps> = ({
     index: number,
     installments: PaymentScheduleInstallment[],
   ) => {
-    const sopimusnumero =
-      contractOptions.find((option) => option.value === schedule.contractIndex)
-        ?.sopimusnumero ?? "";
-    const recipientName = getOptionsDisplayValue(
-      schedule.recipientPartyIndex,
-      partyOptions,
-    );
     const installmentTotal = String(installments.length);
 
     const updatedInstallments = installments.map(
@@ -1827,24 +1794,6 @@ export const LandUsePaymentSchedule: React.FC<LandUsePaymentScheduleProps> = ({
           ...installment,
           installmentNumber: String(installmentNumber),
           installmentTotal,
-          // Have to update the description for installment items based on the installment number and total
-          items: installment.items?.map((item, itemIndex) =>
-            itemIndex === 1 && getInterestKind(item.itemType)
-              ? {
-                  ...item,
-                  description: buildSecondItemDescription(
-                    agreementIdentifier,
-                    sopimusnumero,
-                    asemakaavanNumero,
-                    installmentNumber,
-                    installmentTotal,
-                    recipientName,
-                    item.itemType ===
-                      PAYMENT_SCHEDULE_INSTALLMENT_ITEM_TYPES.KOROTUS,
-                  ),
-                }
-              : item,
-          ),
         };
       },
     );
@@ -1874,11 +1823,6 @@ export const LandUsePaymentSchedule: React.FC<LandUsePaymentScheduleProps> = ({
         asemakaavanLainvoimaisuusPvm,
       },
       schedule.signedDate,
-      agreementIdentifier,
-      contractOptions.find((option) => option.value === schedule.contractIndex)
-        ?.sopimusnumero ?? "",
-      asemakaavanNumero,
-      getOptionsDisplayValue(schedule.recipientPartyIndex, partyOptions),
     );
     updateInstallments(schedule, index, [
       ...schedule.installments,
@@ -1923,23 +1867,8 @@ export const LandUsePaymentSchedule: React.FC<LandUsePaymentScheduleProps> = ({
       (contract) => contract.id === values.contractIndex,
     );
     const signedDate = selectedContract?.allekirjoituspvm ?? "";
-    const sopimusnumero =
-      contractOptions.find((option) => option.value === values.contractIndex)
-        ?.sopimusnumero ?? "";
-    const recipientName = values.recipientPartyIndex
-      ? getOptionsDisplayValue(values.recipientPartyIndex, partyOptions)
-      : "";
-
     const installments = Array.from({ length: total }, (_, index) =>
-      createInstallment(
-        index + 1,
-        values,
-        signedDate,
-        agreementIdentifier,
-        sopimusnumero,
-        asemakaavanNumero,
-        recipientName,
-      ),
+      createInstallment(index + 1, values, signedDate),
     );
 
     form.mutators.push("paymentSchedules", {

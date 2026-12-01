@@ -1168,7 +1168,6 @@ export const updatePaymentSchedule = async (
                   ? { id: Number(item.id) }
                   : {}),
                 item_type: item.itemType,
-                description: item.description,
                 amount: parseOptionalDecimal(item.amountExcludingVat),
               })),
             })),
