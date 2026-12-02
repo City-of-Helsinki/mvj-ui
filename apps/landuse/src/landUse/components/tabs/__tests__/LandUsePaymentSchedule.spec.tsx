@@ -202,7 +202,7 @@ describe("payment schedule installments", () => {
         type: INVOICE_TYPES.MAANKAYTTOKORVAUS,
         status: INVOICE_STATUSES.OPEN,
         sentAt: "2026-01-03T00:00:00Z",
-        billedAmount: "105",
+        totalAmount: "105",
         remainingAmount: "105",
         invoiceNumber: 123,
       },

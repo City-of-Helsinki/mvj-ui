@@ -249,7 +249,7 @@ describe("backend-valued contract conventions", () => {
             invoiceNumber: 1_000_000_000,
             type: "land_use_compensation",
             status: "waiting_to_be_sent",
-            billedAmount: "",
+            totalAmount: "",
             remainingAmount: "",
             invoiceItems: [],
           },
@@ -362,7 +362,7 @@ describe("backend-valued contract conventions", () => {
                     dueDate: "01.12.2026",
                     type: installment.type,
                     status: "waiting_to_be_sent" as const,
-                    billedAmount: "",
+                    totalAmount: "",
                     remainingAmount: "",
                     invoiceItems: [
                       {
@@ -444,7 +444,7 @@ describe("backend-valued contract conventions", () => {
               type: installment.invoice?.type ?? installment.type,
               status: installment.invoice?.status ?? "waiting_to_be_sent",
               sentAt: "2026-11-17T10:00:00Z",
-              billedAmount: installment.invoice?.billedAmount ?? "",
+              totalAmount: installment.invoice?.totalAmount ?? "",
               remainingAmount: installment.invoice?.remainingAmount ?? "",
             },
           })),
@@ -546,7 +546,7 @@ describe("backend-valued contract conventions", () => {
                 invoiceNumber: undefined,
                 type: "land_use_compensation",
                 status: "draft",
-                billedAmount: "",
+                totalAmount: "",
                 remainingAmount: "",
                 items: [],
               },
@@ -676,7 +676,7 @@ describe("backend-valued contract conventions", () => {
               type: "land_use_compensation",
               status: "paid",
               sentAt: "2026-11-17T10:00:00Z",
-              billedAmount: "100",
+              totalAmount: "100",
               remainingAmount: "0",
               invoiceItems: [
                 {
@@ -730,10 +730,10 @@ describe("backend-valued contract conventions", () => {
         (screen.getByLabelText("Katuosoite") as HTMLInputElement).value,
       ).toBe("Snapshot street");
       expect(
-        (screen.getByLabelText("Laskutettu") as HTMLInputElement).readOnly,
+        (screen.getByLabelText("Laskun summa") as HTMLInputElement).readOnly,
       ).toBe(true);
       expect(
-        (screen.getByLabelText("Laskutettu") as HTMLInputElement).value,
+        (screen.getByLabelText("Laskun summa") as HTMLInputElement).value,
       ).toContain("100");
       expect(
         (screen.getByLabelText("Maksamatta") as HTMLInputElement).value,
