@@ -85,7 +85,7 @@ export interface BillingInvoice extends Pick<
   | "type"
   | "status"
   | "sentAt"
-  | "billedAmount"
+  | "totalAmount"
   | "remainingAmount"
   | "invoiceItems"
   | "payments"
@@ -256,7 +256,7 @@ const InvoiceTableRow: React.FC<InvoiceTableRowProps> = ({
                   metadataQuery.data?.invoice_statuses ?? [],
                 )}
               </td>
-              <td>{formatLandUseEuroDisplayValue(invoice.billedAmount)}</td>
+              <td>{formatLandUseEuroDisplayValue(invoice.totalAmount)}</td>
               <td>{formatLandUseEuroDisplayValue(invoice.remainingAmount)}</td>
             </tr>
             {isOpen && (
@@ -449,13 +449,13 @@ const InvoiceTableRow: React.FC<InvoiceTableRowProps> = ({
                           />
                         </div>
                         <div className="landuse-grid__column-3 landuse-compensations-table__field--grey">
-                          <Field name={`${fieldName}.billedAmount`}>
-                            {({ input: billedAmountInput }) => (
+                          <Field name={`${fieldName}.totalAmount`}>
+                            {({ input: totalAmountInput }) => (
                               <NumericDecimalInput
-                                id={`landuse-billing-billed-amount-${index}`}
-                                label="Laskutettu"
+                                id={`landuse-billing-total-amount-${index}`}
+                                label="Laskun summa"
                                 isEditMode={false}
-                                value={billedAmountInput.value}
+                                value={totalAmountInput.value}
                                 unit="€"
                               />
                             )}
@@ -1124,7 +1124,7 @@ export const LandUseBilling: React.FC<LandUseBillingProps> = ({
                             <th>Laskunumero</th>
                             <th>Tyyppi</th>
                             <th>Laskun tila</th>
-                            <th>Laskutettu</th>
+                            <th>Laskun summa</th>
                             <th>Maksamatta</th>
                           </tr>
                         </thead>

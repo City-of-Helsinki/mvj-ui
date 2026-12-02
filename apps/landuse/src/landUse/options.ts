@@ -132,7 +132,7 @@ export interface Invoice {
   type: InvoiceType | undefined;
   status: InvoiceStatus | undefined;
   sentAt?: string;
-  billedAmount: string;
+  totalAmount: string;
   remainingAmount: string;
   invoiceItems?: InvoiceItem[];
   payments?: InvoicePayment[];
@@ -143,7 +143,7 @@ type PaymentScheduleInstallmentInvoiceOnlyFields =
   | "recipientSnapshot"
   | "status"
   | "sentAt"
-  | "billedAmount"
+  | "totalAmount"
   | "remainingAmount"
   | "payments"
   | "invoiceItems";
@@ -160,7 +160,7 @@ export type PaymentScheduleInstallmentInvoice = Pick<
   | "type"
   | "status"
   | "sentAt"
-  | "billedAmount"
+  | "totalAmount"
   | "remainingAmount"
   | "invoiceItems"
   | "payments"

@@ -321,7 +321,7 @@ type InvoiceResponse = {
   invoice_type: InvoiceTypeCode;
   status: InvoiceStatusCode;
   sent_at: string | null;
-  billed_amount: string | null;
+  total_amount: string;
   remaining_amount: string | null;
   recipient_snapshot: {
     name: string;
@@ -1205,7 +1205,7 @@ const mapInvoice = (
   type: invoice.invoice_type,
   status: invoice.status,
   sentAt: invoice.sent_at ?? undefined,
-  billedAmount: toText(invoice.billed_amount),
+  totalAmount: toText(invoice.total_amount),
   remainingAmount: toText(invoice.remaining_amount),
   recipientSnapshot: {
     name: invoice.recipient_snapshot.name,

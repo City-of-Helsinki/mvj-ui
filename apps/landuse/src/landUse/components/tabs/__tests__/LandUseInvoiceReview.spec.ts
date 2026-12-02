@@ -30,7 +30,7 @@ const createInvoice = (installmentNumber: string, id?: string): Invoice => ({
   invoiceNumber: undefined,
   type: "land_use_compensation",
   status: INVOICE_STATUSES.DRAFT,
-  billedAmount: "",
+  totalAmount: "",
   remainingAmount: "",
   invoiceItems: [],
 });
@@ -50,7 +50,7 @@ const createInstallmentInvoice = (
     invoiceNumber: invoice.invoiceNumber,
     type: invoice.type,
     status: invoice.status,
-    billedAmount: invoice.billedAmount,
+    totalAmount: invoice.totalAmount,
     remainingAmount: invoice.remainingAmount,
     invoiceItems: invoice.invoiceItems,
     payments: invoice.payments,

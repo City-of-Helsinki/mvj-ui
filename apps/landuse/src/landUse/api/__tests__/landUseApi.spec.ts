@@ -336,7 +336,7 @@ describe("land use API contract adapters", () => {
           invoice_identifier: 1_000_000_000,
           installment_sequence_number: 1,
           installment_count_total: 1,
-          billed_amount: "0.40",
+          total_amount: "0.40",
           remaining_amount: "0.00",
           source_payment_schedule_installment: 42,
           recipient_snapshot: {
@@ -370,6 +370,8 @@ describe("land use API contract adapters", () => {
         type: invoice_type,
         status: "paid",
         dueDate: "29.02.2024",
+        totalAmount: "0.40",
+        remainingAmount: "0.00",
         recipientSnapshot: {
           name: "Historical recipient",
           streetAddress: "Historic street 1",
