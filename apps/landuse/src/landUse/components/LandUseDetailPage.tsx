@@ -985,9 +985,14 @@ const LandUseDetailPage: React.FC = () => {
       showLanduseSuccessNotification(
         "Maksusuunnitelma lähetetty tarkastettavaksi.",
       );
-      await queryClient.invalidateQueries({
-        queryKey: ["land-use", agreementId, "paymentSchedule"],
-      });
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["land-use", agreementId, "paymentSchedule"],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["land-use", agreementId, "billing"],
+        }),
+      ]);
     } catch (error) {
       showLanduseApiErrorNotification(error);
     } finally {
@@ -1030,9 +1035,14 @@ const LandUseDetailPage: React.FC = () => {
     try {
       await rejectPaymentSchedule(schedule.id, rejectedReason);
       showLanduseSuccessNotification("Maksusuunnitelma hylätty.");
-      await queryClient.invalidateQueries({
-        queryKey: ["land-use", agreementId, "paymentSchedule"],
-      });
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["land-use", agreementId, "paymentSchedule"],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["land-use", agreementId, "billing"],
+        }),
+      ]);
     } catch (error) {
       showLanduseApiErrorNotification(error);
     } finally {
