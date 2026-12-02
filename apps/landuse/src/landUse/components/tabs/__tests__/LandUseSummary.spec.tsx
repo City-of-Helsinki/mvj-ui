@@ -155,6 +155,55 @@ it("selects and clears summary status using backend codes rather than labels", a
   );
 });
 
+it("saves cleared years and partially cleared addresses", async () => {
+  const form = createForm<LandUseSummaryFormValues>({
+    onSubmit: () => {},
+    initialValues: {
+      ...createEmptySummaryFormValues(),
+      arvioituEsittelyvuosi: "2026",
+      arvioituMaksuvuosi: "2027",
+      osoitteet: [
+        { katuosoite: "Street", postinumero: "00100", kaupunki: "Helsinki" },
+      ],
+    },
+    mutators: { ...arrayMutators },
+  });
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <LandUseSummary form={form} isEditMode />
+    </QueryClientProvider>,
+  );
+  for (const label of [
+    "Arvioitu esittelyvuosi",
+    "Arvioitu maksuvuosi",
+    "Katuosoite",
+  ]) {
+    fireEvent.change(screen.getByLabelText(label), { target: { value: "" } });
+  }
+  await updateSummary("1", form.getState().values);
+  expect(callApiPut).toHaveBeenLastCalledWith(
+    "agreements/1/summary/",
+    expect.objectContaining({
+      estimated_presentation_year: null,
+      estimated_payment_year: null,
+      addresses: [
+        { street_address: "", postal_code: "00100", city: "Helsinki" },
+      ],
+    }),
+  );
+  fireEvent.change(screen.getByLabelText("Postinumero"), {
+    target: { value: "" },
+  });
+  fireEvent.change(screen.getByLabelText("Kaupunki"), {
+    target: { value: "" },
+  });
+  await updateSummary("1", form.getState().values);
+  expect(callApiPut).toHaveBeenLastCalledWith(
+    "agreements/1/summary/",
+    expect.objectContaining({ addresses: [] }),
+  );
+});
+
 it("saves the selected signatory API ID rather than its option index", async () => {
   const form = createForm<LandUseSummaryFormValues>({
     onSubmit: () => {},

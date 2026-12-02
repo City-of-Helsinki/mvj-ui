@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createForm } from "final-form";
 import {
   callApiGet,
   callApiGetAllPages,
@@ -25,6 +26,7 @@ import {
   getPaymentSchedule,
   updatePaymentSchedule,
   updateDecisions,
+  updateContracts,
   updateSummary,
   updateCollaterals,
   updateCompensations,
@@ -423,6 +425,69 @@ describe("land use API contract adapters", () => {
     expect(vi.mocked(callApiPut).mock.calls[0][1][0]).not.toHaveProperty("id");
   });
 
+  it("writes cleared optional payment-schedule dates and amounts as null", async () => {
+    mockGetAllPages.mockResolvedValue([
+      {
+        id: 12,
+        created_at: "2026-01-01T00:00:00Z",
+        recipient_party: 73,
+        contract: 91,
+        status: "draft",
+        rejected_reason: "",
+        signing_date: "2026-01-01",
+        increase_percentage: "2.00",
+        base_interest_rate: "3.00",
+        interest_margin: "1.00",
+        installments: [
+          {
+            id: 42,
+            installment_sequence_number: 1,
+            installment_count_total: 1,
+            due_date: "2026-02-01",
+            interest_calculation_period_start_date: "2026-01-01",
+            interest_calculation_period_end_date: "2026-02-01",
+            items: [],
+          },
+        ],
+      },
+    ]);
+    const form = createForm({
+      onSubmit: () => {},
+      initialValues: await getPaymentSchedule("1"),
+    });
+    for (const name of [
+      "paymentSchedules[0].signedDate",
+      "paymentSchedules[0].korotusProsentti",
+      "paymentSchedules[0].korkoPeruskorko",
+      "paymentSchedules[0].korkoMarginaali",
+      "paymentSchedules[0].installments[0].dueDate",
+      "paymentSchedules[0].installments[0].laskentajaksonAlkupvm",
+      "paymentSchedules[0].installments[0].laskentajaksonLoppupvm",
+    ])
+      form.change(name, undefined);
+    await updatePaymentSchedule("1", form.getState().values);
+    const payload = JSON.parse(
+      JSON.stringify(vi.mocked(callApiPut).mock.lastCall?.[1]),
+    );
+    expect(payload).toEqual([
+      expect.objectContaining({
+        id: 12,
+        signing_date: null,
+        increase_percentage: null,
+        base_interest_rate: null,
+        interest_margin: null,
+        installments: [
+          expect.objectContaining({
+            id: 42,
+            due_date: null,
+            interest_calculation_period_start_date: null,
+            interest_calculation_period_end_date: null,
+          }),
+        ],
+      }),
+    ]);
+  });
+
   it("keeps schedule relationship IDs and normalizes installment API dates", async () => {
     const items = ["land_use_compensation", "increase", "interest"].map(
       (item_type) => ({ item_type, description: "", amount: "100.00" }),
@@ -629,6 +694,196 @@ describe("land use API contract adapters", () => {
     expect(callApiPut).toHaveBeenCalledWith("agreements/1/decisions/", [
       expect.objectContaining({ decision_date: "2026-02-31" }),
     ]);
+  });
+
+  it("writes cleared decision and condition text as empty strings", async () => {
+    mockGetAllPages.mockResolvedValue([
+      {
+        id: 51,
+        title: "Title",
+        decision_maker: "",
+        decision_type: "",
+        decision_date: null,
+        section: null,
+        diary_number: "Diary",
+        note: "Note",
+        conditions: [
+          {
+            condition_type: "other",
+            supervision_date: null,
+            supervised_date: null,
+            note: "Condition",
+          },
+        ],
+      },
+    ]);
+    const form = createForm({
+      onSubmit: () => {},
+      initialValues: await getDecisions("1"),
+    });
+    for (const name of [
+      "decisions[0].title",
+      "decisions[0].diaarinumero",
+      "decisions[0].huomautus",
+      "decisions[0].ehdot[0].note",
+    ])
+      form.change(name, undefined);
+    await updateDecisions("1", form.getState().values);
+    const payload = JSON.parse(
+      JSON.stringify(vi.mocked(callApiPut).mock.lastCall?.[1]),
+    );
+    expect(payload).toEqual([
+      expect.objectContaining({
+        title: "",
+        diary_number: "",
+        note: "",
+        conditions: [
+          expect.objectContaining({ condition_type: "other", note: "" }),
+        ],
+      }),
+    ]);
+  });
+
+  it("writes cleared contract, change and collateral text with the correct blank values", async () => {
+    mockGetAllPages.mockResolvedValue([
+      {
+        id: 91,
+        title: "Title",
+        contract_number: "Contract",
+        contract_type: "other",
+        signing_note: "Note",
+        executor: "Executor",
+        contract_changes: [
+          {
+            id: 92,
+            contract_number: "Change",
+            executor: "Executor",
+            description: "Note",
+          },
+        ],
+        mortgage_document_collaterals: [
+          {
+            id: 81,
+            collateral_type: "mortgage_document",
+            parties: [],
+            mortgage_document_number: "Document",
+            institution_identifier: "Institution",
+          },
+        ],
+        financial_guarantee_collaterals: [],
+        self_debtor_guarantee_collaterals: [],
+        pledge_of_funds_collaterals: [],
+        other_collaterals: [
+          {
+            id: 80,
+            collateral_type: "other",
+            parties: [],
+            additional_information: "Info",
+          },
+        ],
+      },
+    ]);
+    const form = createForm({
+      onSubmit: () => {},
+      initialValues: await getContracts("1"),
+    });
+    for (const name of [
+      "contracts[0].title",
+      "contracts[0].sopimusnumero",
+      "contracts[0].toimeenpanija",
+      "contracts[0].huomautus",
+      "contracts[0].muutokset[0].sopimusnumero",
+      "contracts[0].muutokset[0].toimeenpanija",
+      "contracts[0].muutokset[0].huomautus",
+      "contracts[0].vakuudet[0].panttikirjanNumero",
+      "contracts[0].vakuudet[0].laitostunnus",
+      "contracts[0].vakuudet[1].lisatiedot",
+    ])
+      form.change(name, undefined);
+    await updateContracts("1", form.getState().values);
+    const payload = JSON.parse(
+      JSON.stringify(vi.mocked(callApiPut).mock.lastCall?.[1]),
+    );
+    expect(payload).toEqual([
+      expect.objectContaining({
+        id: 91,
+        title: "",
+        contract_number: "",
+        executor: "",
+        signing_note: "",
+        contract_changes: [
+          expect.objectContaining({
+            id: 92,
+            contract_number: "",
+            executor: "",
+            description: "",
+          }),
+        ],
+        mortgage_document_collaterals: [
+          expect.objectContaining({
+            id: 81,
+            mortgage_document_number: "",
+            institution_identifier: null,
+          }),
+        ],
+        other_collaterals: [
+          expect.objectContaining({ id: 80, additional_information: "" }),
+        ],
+      }),
+    ]);
+  });
+
+  it("writes cleared compensation descriptions and site identifiers", async () => {
+    mockGet.mockImplementation(async (path) =>
+      path.endsWith("sites/")
+        ? {
+            agreement_sites: [
+              {
+                id: 41,
+                identifier: "Site",
+                tenure_types: [{ id: 23, name: "Tenure" }],
+                has_housing_obligation: false,
+              },
+            ],
+          }
+        : {
+            land_compensation_description: "Land",
+            other_compensation_description: "Other",
+          },
+    );
+    const form = createForm<LandUseCompensationsFormValues>({
+      onSubmit: () => {},
+      initialValues: await getCompensations("1"),
+    });
+    form.change("maakorvausSelite", undefined);
+    form.change("muuSelite", undefined);
+    const siteForm = createForm<
+      LandUseCompensationsFormValues["sites"][number]
+    >({
+      onSubmit: () => {},
+      initialValues: form.getState().values.sites[0],
+    });
+    siteForm.change("kohteenTunnus", undefined);
+    form.change("sites", [siteForm.getState().values]);
+    await updateCompensations("1", form.getState().values);
+    const payload = JSON.parse(
+      JSON.stringify(vi.mocked(callApiPut).mock.lastCall?.[1]),
+    );
+    expect(payload).toEqual(
+      expect.objectContaining({
+        compensation: expect.objectContaining({
+          land_compensation_description: "",
+          other_compensation_description: "",
+        }),
+        sites: [
+          expect.objectContaining({
+            id: 41,
+            identifier: "",
+            tenure_types: [23],
+          }),
+        ],
+      }),
+    );
   });
 
   it.each(["sr1", "sr2", "sr3", ""])(
