@@ -348,8 +348,8 @@ type InvoiceResponse = {
   }[];
 };
 
-const getOptionalYear = (value: string): number | null => {
-  const normalized = value.trim();
+const getOptionalYear = (value: string | undefined): number | null => {
+  const normalized = value?.trim() ?? "";
   if (!normalized) return null;
   if (!/^\d{4}$/.test(normalized)) {
     throw new Error("Invalid year");
@@ -488,14 +488,14 @@ export const updateSummary = async (
       ? Number(values.toimivaltainenPaattaja)
       : null,
     addresses: values.osoitteet
-      .filter(({ katuosoite, postinumero, kaupunki }) =>
-        [katuosoite, postinumero, kaupunki].some((value) => value.trim()),
-      )
       .map(({ katuosoite, postinumero, kaupunki }) => ({
-        street_address: katuosoite.trim(),
-        postal_code: postinumero.trim(),
-        city: kaupunki.trim(),
-      })),
+        street_address: katuosoite?.trim() ?? "",
+        postal_code: postinumero?.trim() ?? "",
+        city: kaupunki?.trim() ?? "",
+      }))
+      .filter(({ street_address, postal_code, city }) =>
+        [street_address, postal_code, city].some(Boolean),
+      ),
     preparers: values.valmistelijat
       .filter(({ value }) => value?.trim())
       .map(({ value }) => ({ preparer: Number(value) })),
@@ -560,26 +560,27 @@ type PartyWriteRequest = PartyDetailsWriteRequest & {
   invoice_recipient: PartyDetailsWriteRequest | null;
 };
 
+// Final Form removes cleared text fields, so serialize them explicitly as blank.
 const mapPartyDetailsToRequest = (
   details: LandUsePartiesFormValues["parties"][number]["party"]["details"],
 ) => ({
   party_type: (details.partyType ??
     "") as PartyDetailsWriteRequest["party_type"],
-  name: details.name,
+  name: details.name ?? "",
   national_identification_number:
     "nationalIdentificationNumber" in details
-      ? details.nationalIdentificationNumber
+      ? (details.nationalIdentificationNumber ?? "")
       : "",
-  business_id: "businessId" in details ? details.businessId : "",
+  business_id: "businessId" in details ? (details.businessId ?? "") : "",
   language: details.language ?? "",
-  street_address: details.streetAddress,
-  postal_code: details.postalCode,
-  city: details.city,
+  street_address: details.streetAddress ?? "",
+  postal_code: details.postalCode ?? "",
+  city: details.city ?? "",
   country: details.country ?? "",
-  care_of: details.careOf,
-  phone: details.phone,
-  email: details.email,
-  note: details.note,
+  care_of: details.careOf ?? "",
+  phone: details.phone ?? "",
+  email: details.email ?? "",
+  note: details.note ?? "",
 });
 
 export const updateParties = async (
@@ -592,13 +593,13 @@ export const updateParties = async (
     role: entry.party.details.partyRole ?? "",
     contact_persons: entry.contactPersons.map((person) => ({
       name: person.name ?? "",
-      phone: person.phone,
-      email: person.email,
+      phone: person.phone ?? "",
+      email: person.email ?? "",
     })),
     billing_details: {
-      ovt_code: entry.billingDetails.ovtCode,
-      sap_customer_number: entry.billingDetails.sapCustomerNumber,
-      customer_reference: entry.billingDetails.reference,
+      ovt_code: entry.billingDetails?.ovtCode ?? "",
+      sap_customer_number: entry.billingDetails?.sapCustomerNumber ?? "",
+      customer_reference: entry.billingDetails?.reference ?? "",
     },
     invoice_recipient: entry.invoiceRecipient
       ? mapPartyDetailsToRequest(entry.invoiceRecipient.details)
@@ -735,8 +736,8 @@ export const updateCompensations = async (
         values.maankayttokorvausYhteensa,
       ),
       base_price: parseOptionalDecimal(values.perushinta),
-      land_compensation_description: values.maakorvausSelite,
-      other_compensation_description: values.muuSelite,
+      land_compensation_description: values.maakorvausSelite ?? "",
+      other_compensation_description: values.muuSelite ?? "",
       value_before_detailed_plan_proposal: parseOptionalDecimal(
         values.kaavaehdotustaEdeltavaArvo,
       ),
@@ -755,7 +756,7 @@ export const updateCompensations = async (
     },
     sites: (values.sites ?? []).map((site): AgreementSiteWriteRequest => ({
       ...(Number.isInteger(Number(site.id)) ? { id: Number(site.id) } : {}),
-      identifier: site.kohteenTunnus,
+      identifier: site.kohteenTunnus ?? "",
       area_m2: parseOptionalDecimal(site.pintaAlaM2),
       floor_area_kem2: parseOptionalDecimal(site.kem2),
       intended_use: site.kayttotarkoitusId ?? null,
@@ -845,18 +846,18 @@ export const updateDecisions = async (
     `agreements/${agreementId}/decisions/`,
     (values.decisions ?? []).map((decision) => ({
       ...(decision.id ? { id: Number(decision.id) } : {}),
-      title: decision.title,
+      title: decision.title ?? "",
       decision_maker: decision.paattaja ?? "",
       decision_date: parseFinnishDateToIsoDate(decision.paatospvm),
       section: decision.pykala ? Number(decision.pykala) : null,
       decision_type: decision.paatoksenTyyppi ?? "",
-      diary_number: decision.diaarinumero,
-      note: decision.huomautus,
+      diary_number: decision.diaarinumero ?? "",
+      note: decision.huomautus ?? "",
       conditions: (decision.ehdot ?? []).map((condition) => ({
         condition_type: condition.conditionType ?? "",
         supervision_date: parseFinnishDateToIsoDate(condition.valvontapvm),
         supervised_date: parseFinnishDateToIsoDate(condition.valvottuPvm),
-        note: condition.note,
+        note: condition.note ?? "",
       })),
     })),
   );
@@ -1031,7 +1032,7 @@ export const updateContracts = async (
       ...(Number.isInteger(Number(contract.id))
         ? { id: Number(contract.id) }
         : {}),
-      contract_number: contract.sopimusnumero,
+      contract_number: contract.sopimusnumero ?? "",
       signing_date: parseFinnishDateToIsoDate(contract.allekirjoituspvm),
       signing_deadline: parseFinnishDateToIsoDate(
         contract.allekirjoitettavaMennessa,
@@ -1043,16 +1044,16 @@ export const updateContracts = async (
         contract.toinenKutsuLahetetty,
       ),
       third_call_sent: parseFinnishDateToIsoDate(contract.kolmasKutsuLahetetty),
-      executor: contract.toimeenpanija,
+      executor: contract.toimeenpanija ?? "",
       decision: contract.paatos ? Number(contract.paatos) : null,
-      signing_note: contract.huomautus,
-      title: contract.title,
+      signing_note: contract.huomautus ?? "",
+      title: contract.title ?? "",
       contract_type: contract.sopimuksenTyyppi ?? "",
       contract_changes: contract.muutokset.map((change) => ({
         ...(Number.isInteger(Number(change.id))
           ? { id: Number(change.id) }
           : {}),
-        contract_number: change.sopimusnumero,
+        contract_number: change.sopimusnumero ?? "",
         signing_date: parseFinnishDateToIsoDate(change.allekirjoituspvm),
         signing_deadline: parseFinnishDateToIsoDate(
           change.allekirjoitettavaMennessa,
@@ -1064,9 +1065,9 @@ export const updateContracts = async (
           change.toinenKutsuLahetetty,
         ),
         third_call_sent: parseFinnishDateToIsoDate(change.kolmasKutsuLahetetty),
-        executor: change.toimeenpanija,
+        executor: change.toimeenpanija ?? "",
         decision: change.paatos ? Number(change.paatos) : null,
-        description: change.huomautus,
+        description: change.huomautus ?? "",
       })),
       ...collateralsByKey(contract.vakuudet),
     })),

@@ -10,6 +10,8 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createEmptyPartiesFormValues } from "@/landUse/api/landUseFormValues";
+import { updateParties } from "@/landUse/api/landUseApi";
+import { landUseTokenizedFetchModule } from "@/landUse/auth/constants";
 import {
   LandUseParties,
   type LandUsePartiesFormValues,
@@ -36,6 +38,10 @@ vi.mock("@/landUse/hooks/useTableOfContents", () => ({
   useTocEntries: vi.fn(),
 }));
 
+vi.mock("@/landUse/auth/constants", () => ({
+  landUseTokenizedFetchModule: { tokenizedFetch: vi.fn() },
+}));
+
 beforeEach(() => {
   vi.stubGlobal(
     "ResizeObserver",
@@ -53,6 +59,114 @@ afterEach(() => {
 });
 
 describe("LandUseParties", () => {
+  it.each([
+    ["company", "Y-tunnus", "business_id"],
+    ["person", "Henkilötunnus", "national_identification_number"],
+  ])(
+    "sends cleared %s party, contact, billing and recipient fields",
+    async (partyType, idLabel, idField) => {
+      const initialValues = createEmptyPartiesFormValues();
+      const entry = initialValues.parties[0];
+      entry.party.details = {
+        ...entry.party.details,
+        partyType,
+        name: "Party",
+        ...(partyType === "person"
+          ? { nationalIdentificationNumber: "123" }
+          : { businessId: "123" }),
+        phone: "123",
+      };
+      entry.contactPersons = [
+        { name: "Contact", phone: "123", email: "a@b.fi" },
+      ];
+      entry.billingDetails = {
+        ovtCode: "ovt",
+        sapCustomerNumber: "sap",
+        reference: "ref",
+      };
+      entry.invoiceRecipient = { details: { ...entry.party.details } };
+      const form = createForm<LandUsePartiesFormValues>({
+        onSubmit: () => {},
+        initialValues,
+        mutators: { ...arrayMutators },
+      });
+      const fetch = vi.mocked(landUseTokenizedFetchModule.tokenizedFetch);
+      fetch.mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => [],
+      } as Response);
+
+      render(<LandUseParties form={form} isEditMode />);
+      for (const label of ["Nimi", "Puhelinnumero", idLabel]) {
+        for (const input of screen.getAllByLabelText(label)) {
+          fireEvent.change(input, { target: { value: "" } });
+        }
+      }
+      for (const label of [
+        "Sähköposti",
+        "Ovt-tunnus",
+        "SAP-asiakasnumero",
+        "Asiakkaan viite",
+      ]) {
+        for (const input of screen.getAllByLabelText(label)) {
+          fireEvent.change(input, { target: { value: "" } });
+        }
+      }
+
+      await updateParties("1", form.getState().values);
+      const body = fetch.mock.lastCall?.[1]?.body;
+      expect(typeof body).toBe("string");
+      const [payload] = JSON.parse(body as string);
+      expect(payload).toMatchObject({
+        name: "",
+        [idField]: "",
+        phone: "",
+        contact_persons: [{ name: "", phone: "", email: "" }],
+        billing_details: {
+          ovt_code: "",
+          sap_customer_number: "",
+          customer_reference: "",
+        },
+        invoice_recipient: { name: "", [idField]: "", phone: "" },
+      });
+    },
+  );
+
+  it("sends a cleared billing field without changing the others", async () => {
+    const initialValues = createEmptyPartiesFormValues();
+    initialValues.parties[0].billingDetails = {
+      ovtCode: "ovt",
+      sapCustomerNumber: "sap",
+      reference: "ref",
+    };
+    const form = createForm<LandUsePartiesFormValues>({
+      onSubmit: () => {},
+      initialValues,
+      mutators: { ...arrayMutators },
+    });
+    const fetch = vi.mocked(landUseTokenizedFetchModule.tokenizedFetch);
+    fetch.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => [],
+    } as Response);
+    render(<LandUseParties form={form} isEditMode />);
+
+    fireEvent.change(screen.getByLabelText("SAP-asiakasnumero"), {
+      target: { value: "" },
+    });
+    await updateParties("1", form.getState().values);
+    const body = fetch.mock.lastCall?.[1]?.body;
+    expect(typeof body).toBe("string");
+    const [payload] = JSON.parse(body as string);
+    expect(payload.billing_details).toEqual({
+      ovt_code: "ovt",
+      sap_customer_number: "",
+      customer_reference: "ref",
+    });
+  });
+
   it.each(["company", "person"])(
     "selects and clears code-valued language/country for both %s recipients",
     async (partyType) => {
