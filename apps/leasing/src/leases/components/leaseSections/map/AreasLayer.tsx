@@ -1,9 +1,24 @@
 import React, { useCallback } from "react";
+import L from "leaflet";
+import type { StyleFunction } from "leaflet";
 import LeafletGeoJSONLayer from "@/components/map/LeafletGeoJSONLayer";
+import { addSvgTextPattern } from "@/components/map/svgTextPattern";
 import useGeoJsonFeatureInteractions from "@/components/map/useGeoJsonFeatureInteractions";
+import { LeaseAreaState } from "@/leases/enums";
 import { formatNumber, getLabelOfOption } from "@/util/helpers";
 import { html } from "@/util/html";
 import type { LeafletGeoJson } from "types";
+
+const PREPARATION_PATTERN = {
+  textColor: "#000000",
+  backgroundColor: "#b9bfc2",
+  id: "lease-area-preparation-pattern",
+  text: "LUONNOS",
+};
+
+const isInPreparation = (feature?: GeoJSON.Feature) =>
+  feature?.properties?.state === LeaseAreaState.IN_PREPARATION;
+
 type Props = {
   areasGeoJson: LeafletGeoJson;
   color: string;
@@ -22,7 +37,11 @@ const AreasLayer = ({
   const getPopupContent = useCallback(
     (feature: GeoJSON.Feature) => {
       const { area, id, identifier, location, type } = feature.properties ?? {};
-      return html`<p class="title"><strong>Vuokrakohde</strong></p>
+      return html`<p class="title">
+          <strong>
+            Vuokrakohde${isInPreparation(feature) ? " (LUONNOS)" : ""}
+          </strong>
+        </p>
         <p><strong>Id:</strong> ${id}</p>
         <p><strong>Tunnus:</strong> ${identifier}</p>
         <p>
@@ -44,18 +63,36 @@ const AreasLayer = ({
     (feature: GeoJSON.Feature) => feature.properties?.id === defaultArea,
     [defaultArea],
   );
-  const onEachFeature = useGeoJsonFeatureInteractions({
+  const applyInteractions = useGeoJsonFeatureInteractions({
     getPopupContent,
     isHighlighted,
   });
+  const onEachFeature = useCallback(
+    (feature: GeoJSON.Feature, layer: L.Layer) => {
+      applyInteractions(feature, layer);
+      if (isInPreparation(feature) && layer instanceof L.Path) {
+        layer.once("add", () => addSvgTextPattern(layer, PREPARATION_PATTERN));
+      }
+    },
+    [applyInteractions],
+  );
+  const style = useCallback<StyleFunction>(
+    (feature) =>
+      isInPreparation(feature)
+        ? {
+            color: color,
+            fillColor: `url(#${PREPARATION_PATTERN.id})`,
+            fillOpacity: 0.5,
+          }
+        : { color },
+    [color],
+  );
 
   return (
     <LeafletGeoJSONLayer
       data={areasGeoJson}
       onEachFeature={onEachFeature}
-      style={{
-        color: color,
-      }}
+      style={style}
     />
   );
 };

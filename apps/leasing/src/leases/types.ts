@@ -1,5 +1,6 @@
 import {
   Classification,
+  LeaseAreaState,
   LeaseState,
   RelationTypes,
   ConstructabilityState,
@@ -166,6 +167,7 @@ export type LeaseArea = {
   addresses: Array<LeaseAreaAddress>;
   type: string;
   location: string;
+  state?: (typeof LeaseAreaState)[keyof typeof LeaseAreaState] | null;
   plots: Array<Record<string, any>>; // TODO type for Plot
   plan_units: Array<Record<string, any>>; // TODO type for PlanUnit
   preconstruction_state:
