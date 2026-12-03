@@ -157,6 +157,19 @@ export const ConstructabilityState = {
 };
 
 /**
+ * In Finnish: Vuokra-alueen olotila
+ */
+export const LeaseAreaState = {
+  ACTIVE: "active",
+  ENDED: "ended",
+  IN_PREPARATION: "in_preparation",
+  RESERVATION: "reservation",
+  RESERVATION_WITH_CONSTRUCTION_PERMISSION:
+    "reservation_with_construction_permission",
+  APPLICATION: "application",
+};
+
+/**
  * CreditInvoiceOptions enumerable.
  *
  * @type {{FULL: string, RECEIVABLE_TYPE: string, RECEIVABLE_TYPE_AMOUNT: string,}}

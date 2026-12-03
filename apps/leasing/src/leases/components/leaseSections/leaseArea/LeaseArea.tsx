@@ -23,6 +23,7 @@ import {
   LeaseAreaCustomDetailedPlanFieldPaths,
   LeasePlanUnitsFieldPaths,
   LeasePlotsFieldPaths,
+  LeaseAreaState,
 } from "@/leases/enums";
 import { getUiDataLeaseKey } from "@/uiData/helpers";
 import {
@@ -230,7 +231,10 @@ const LeaseArea: React.FC<Props> = ({ area }: Props) => {
             )}
           >
             {!archived && !isEmpty(area.geometry) && (
-              <Link to={mapLinkUrl}>{LeaseAreasFieldTitles.GEOMETRY}</Link>
+              <Link to={mapLinkUrl}>
+                {LeaseAreasFieldTitles.GEOMETRY}
+                {area.state === LeaseAreaState.IN_PREPARATION && " (LUONNOS)"}
+              </Link>
             )}
           </Authorization>
         </Column>

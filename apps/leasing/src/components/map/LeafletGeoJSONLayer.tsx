@@ -6,7 +6,7 @@ import { DEFAULT_LEAFLET_PATH_OPTIONS } from "@/components/map/mapStyles";
 
 type Props = {
   data: GeoJSON.GeoJSON;
-  style?: L.PathOptions;
+  style?: L.PathOptions | L.StyleFunction;
   onEachFeature?: (feature: GeoJSON.Feature, layer: L.Layer) => void;
 };
 
@@ -25,7 +25,13 @@ const LeafletGeoJSONLayer = ({ data, style, onEachFeature }: Props) => {
     }
 
     const layer = L.geoJSON(data, {
-      style: { ...DEFAULT_LEAFLET_PATH_OPTIONS, ...stableStyle },
+      style:
+        typeof stableStyle === "function"
+          ? (feature) => ({
+              ...DEFAULT_LEAFLET_PATH_OPTIONS,
+              ...stableStyle(feature),
+            })
+          : { ...DEFAULT_LEAFLET_PATH_OPTIONS, ...stableStyle },
       onEachFeature: (feature, featureLayer) => {
         onEachFeature?.(feature, featureLayer);
       },

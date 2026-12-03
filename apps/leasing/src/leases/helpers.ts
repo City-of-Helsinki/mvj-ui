@@ -592,6 +592,7 @@ export const getContentLeaseArea = (area: LeaseArea): Record<string, any> => {
     archived_decision:
       get(area, "archived_decision.id") || get(area, "archived_decision"),
     custom_detailed_plan: getContentCustomDetailedPlan(area),
+    state: area.state,
   };
 };
 
@@ -2544,6 +2545,7 @@ export const getContentLeaseAreasFeatures = (
         area: area.area,
         identifier: area.identifier,
         location: area.location,
+        state: area.state,
         type: area.type,
       },
     };
