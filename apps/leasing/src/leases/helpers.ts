@@ -576,8 +576,6 @@ export const getContentLeaseArea = (area: LeaseArea): Record<string, any> => {
     area: area.area,
     section_area: area.section_area,
     addresses: getContentLeaseAreaAddresses(area),
-    postal_code: area.postal_code,
-    city: area.city,
     type: area.type,
     location: area.location,
     plots_current: plots.filter((plot) => !plot.in_contract),

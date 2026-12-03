@@ -27,7 +27,7 @@ const LeaseListLayer: React.FC<Props> = ({
       const { end_date, id, identifier, start_date, state } =
         feature.properties ?? {};
       const getLeaseLink = () => {
-        return `${getRouteById(Routes.LEASES)}/${id}/${search}`;
+        return `${getRouteById(Routes.LEASE)}/${identifier}/${search}`;
       };
 
       return html`<p class="title">
