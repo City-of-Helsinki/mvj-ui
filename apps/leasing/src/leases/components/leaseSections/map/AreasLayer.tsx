@@ -11,7 +11,7 @@ import type { LeafletGeoJson } from "types";
 
 const PREPARATION_PATTERN = {
   textColor: "#000000",
-  backgroundColor: "#b9bfc2",
+  backgroundColor: "#d7e237",
   id: "lease-area-preparation-pattern",
   text: "LUONNOS",
 };
