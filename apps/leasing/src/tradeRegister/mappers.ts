@@ -19,17 +19,26 @@ const ENTRY_TYPES = {
 
 type CodeValue = {
   code?: string | null;
+  codeClass?: string | null;
+  subjectMatter?: string | null;
 };
 
 type ValueWithCode = string | CodeValue | null | undefined;
 
 type Address = {
+  addressTypeCode?: CodeValue | null;
   coAddress?: string | null;
   streetName?: string | null;
   houseNumber?: string | null;
+  flatNumber?: string | null;
+  flatDivisionLetter?: string | null;
+  stair?: string | null;
+  poBox?: string | null;
   postcode?: ValueWithCode;
   city?: string | null;
   countryCode?: ValueWithCode;
+  addressAbroad?: string | null;
+  structuredAddress?: boolean | null;
 };
 
 type ContactDetails = {
@@ -38,6 +47,8 @@ type ContactDetails = {
   telephoneNumber?: string | null;
   mobilePhoneNumber?: string | null;
   faxNumber?: string | null;
+  startTime?: string | null;
+  endTime?: string | null;
   companyAddress?: {
     postalAddress?: Address;
     streetAddress?: Address;
@@ -60,7 +71,25 @@ type CompanyNameHistoryItem = {
 };
 
 type FinancialStatement = {
+  accountingPeriodStartDate?: string | null;
   accountingPeriodEndDate?: string | null;
+  includeConsolidated?: boolean | null;
+};
+
+type NaturalPerson = {
+  personalId?: string | null;
+  lastName?: string | null;
+  firstName?: string | null;
+  citizenshipCode?: CodeValue | null;
+  homeMunicipalCode?: CodeValue | null;
+  residenceCountryCode?: CodeValue | null;
+  dateOfDeath?: string | null;
+  dateOfBirth?: string | null;
+  personRestrictionList?: Array<{
+    restrictionTypeCode?: CodeValue | null;
+    validityStart?: string | null;
+    validityEnd?: string | null;
+  }>;
 };
 
 type PersonLike = {
@@ -70,16 +99,45 @@ type PersonLike = {
   dateOfBirth?: string | null;
   representingWayCode?: ValueWithCode;
   groupnumber?: number | null;
+  grouptype?: number | null;
+};
+
+type Manager = {
+  register?: CodeValue | null;
+  registerCountry?: CodeValue | null;
+  holdertype?: number | null;
+  name?: string | null;
+  identification?: string | null;
+  respId?: string | null;
+  respName?: string | null;
+  rolecode?: CodeValue | null;
+  respRolecode?: CodeValue | null;
+};
+
+type Auditor = {
+  notSelected?: number | null;
+  register?: CodeValue | null;
+  registerCountry?: CodeValue | null;
+  rolecode?: CodeValue | null;
+  rolecodeSro?: CodeValue | null;
+  identification?: string | null;
+  name?: string | null;
+  holdertype?: number | null;
+  respId?: string | null;
+  respName?: string | null;
 };
 
 type JuridicPerson = {
   businessId?: string | null;
   name?: string | null;
+  statusCode?: CodeValue | null;
   registerCode?: ValueWithCode;
+  dissolutionDate?: string | null;
 };
 
 type RegistryEntry = {
   "@type"?: string;
+  targetAreaCode?: CodeValue | null;
   startTime?: string | null;
   endTime?: string | null;
   companyName?: string | null;
@@ -95,18 +153,34 @@ type RegistryEntry = {
   companyStatus?: string | null;
   matterTypeCode?: ValueWithCode;
   notificationTypeCode?: ValueWithCode;
+  bodyRemoved?: number | null;
+  notSelected?: number | null;
   personList?: PersonLike[];
   identificationNameList?: PersonLike[];
   groupedPersonList?: PersonLike[];
+  managerList?: Manager[];
+  auditorList?: Auditor[];
 };
 
 type StructuredExtractQueryResult = {
+  extractDetails?: {
+    reportTime?: string | null;
+    extractType?: string | null;
+    originalRegister?: CodeValue | null;
+    personalId?: boolean | null;
+  };
   companyDetails?: CompanyDetails;
   contactDetails?: ContactDetails;
   companyNameHistoryList?: CompanyNameHistoryItem[];
   financialStatementList?: FinancialStatement[];
   registryEntryList?: RegistryEntry[];
+  naturalPersonList?: NaturalPerson[];
   juridicPersonList?: JuridicPerson[];
+  hasRegisteredBeneficiary?: boolean | null;
+  companySituationList?: Array<{
+    phaseCode?: CodeValue | null;
+    registrationDate?: string | null;
+  }>;
 };
 
 type NotificationItem = {
@@ -396,8 +470,8 @@ const mapGroupedPersons = (
   items: PersonLike[],
   juridicPeople: JuridicPerson[],
 ) => {
-  const naturalPerson: Array<Record<string, unknown>> = [];
-  const juristicPerson: Array<Record<string, unknown>> = [];
+  const naturalPerson: Array<ReturnType<typeof mapRyytiPersonToNatural>> = [];
+  const juristicPerson: Array<ReturnType<typeof mapRyytiPersonToJuristic>> = [];
 
   items.forEach((item) => {
     const identification = item.identification || "";
@@ -472,7 +546,7 @@ const mapLegalRepresentation = (entries: RegistryEntry[]) =>
 
 export const mapRyytiStructuredExtractToCompanyExtended = (
   queryResult: StructuredExtractQueryResult | null | undefined,
-): Record<string, any> | null => {
+) => {
   if (!queryResult) return null;
 
   const companyDetails = queryResult.companyDetails || {};
@@ -554,7 +628,7 @@ export const mapRyytiStructuredExtractToCompanyExtended = (
 
 export const mapRyytiStructuredExtractToCompanyRepresent = (
   queryResult: StructuredExtractQueryResult | null | undefined,
-): Record<string, any> | null => {
+) => {
   if (!queryResult) return null;
 
   const entries = queryResult.registryEntryList || [];
@@ -583,7 +657,7 @@ export const mapRyytiStructuredExtractToCompanyRepresent = (
 
 export const mapRyytiNotificationsToCompanyNotice = (
   queryResult: NotificationsQueryResult | null | undefined,
-): Record<string, any> => {
+) => {
   if (!queryResult) {
     return {
       notice: [],
@@ -622,7 +696,7 @@ export const mapRyytiNotificationsToCompanyNotice = (
 
 export const mapRyytiStructuredExtractToCompanyNoticeFallback = (
   queryResult: StructuredExtractQueryResult | null | undefined,
-): Record<string, any> => {
+) => {
   if (!queryResult) {
     return {
       notice: [],

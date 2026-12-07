@@ -10,6 +10,12 @@ describe("tradeRegister mappers", () => {
   describe("mapStructuredExtractToCompanyExtended", () => {
     it("maps key company and contact fields", () => {
       const result = mapRyytiStructuredExtractToCompanyExtended({
+        extractDetails: {
+          reportTime: "2026-01-02T00:00:00Z",
+          extractType: "TRADE_REGISTER_EXTRACT",
+          personalId: false,
+          originalRegister: { code: "KR" },
+        },
         companyDetails: {
           businessId: "1234567-8",
           tradeRegisterNumber: "1.234.567",
@@ -29,6 +35,9 @@ describe("tradeRegister mappers", () => {
               coAddress: "c/o Test",
               streetName: "Street",
               houseNumber: "1",
+              flatNumber: "1",
+              stair: "A",
+              structuredAddress: true,
               postcode: { code: "00100" },
               city: "Helsinki",
               countryCode: { code: "FI" },
@@ -54,6 +63,16 @@ describe("tradeRegister mappers", () => {
             startTime: "2025-01-01T00:00:00Z",
           },
           {
+            "@type": "ISAN",
+            bodyRemoved: 0,
+            managerList: [{ name: "Example Manager", holdertype: 1 }],
+          },
+          {
+            "@type": "TILTAR",
+            notSelected: 0,
+            auditorList: [{ name: "Example Auditor", holdertype: 1 }],
+          },
+          {
             "@type": "OPO",
             amount: 1000,
             startTime: "2025-01-01T00:00:00Z",
@@ -71,6 +90,16 @@ describe("tradeRegister mappers", () => {
             endDate: "2021-01-01",
           },
         ],
+        naturalPersonList: [
+          {
+            lastName: "Meikalainen",
+            firstName: "Matti",
+            dateOfBirth: "1980-02-01",
+            homeMunicipalCode: { code: "091" },
+          },
+        ],
+        hasRegisteredBeneficiary: false,
+        companySituationList: [{ phaseCode: { code: "PALA" } }],
       });
 
       expect(result?.businessId).to.equal("1234567-8");
