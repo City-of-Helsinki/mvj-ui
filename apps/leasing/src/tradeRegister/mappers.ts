@@ -96,6 +96,8 @@ type PersonLike = {
   identification?: string | null;
   name?: string | null;
   rolecode?: ValueWithCode;
+  holdertype?: number | null;
+  register?: ValueWithCode;
   dateOfBirth?: string | null;
   representingWayCode?: ValueWithCode;
   groupnumber?: number | null;
@@ -388,6 +390,9 @@ const isJuristicPerson = (
   person: PersonLike,
   juridicPeople: JuridicPerson[],
 ) => {
+  if (person.holdertype === 1) return false;
+  if (person.holdertype === 2 || person.holdertype === 3) return true;
+
   const identification = person.identification || "";
   return (
     BUSINESS_ID_REGEX.test(identification) ||
@@ -401,6 +406,32 @@ const isJuristicPerson = (
 const getEntryPersons = (entry: RegistryEntry): PersonLike[] => [
   ...(entry.personList || []),
   ...(entry.identificationNameList || []),
+  ...(entry.managerList || []).flatMap((manager) => [
+    ...(manager.name || manager.identification ? [manager] : []),
+    ...(manager.respName || manager.respId
+      ? [
+          {
+            name: manager.respName,
+            identification: manager.respId,
+            rolecode: manager.respRolecode,
+            holdertype: 1,
+          },
+        ]
+      : []),
+  ]),
+  ...(entry.auditorList || []).flatMap((auditor) => [
+    ...(auditor.name || auditor.identification ? [auditor] : []),
+    ...(auditor.respName || auditor.respId
+      ? [
+          {
+            name: auditor.respName,
+            identification: auditor.respId,
+            rolecode: auditor.rolecodeSro,
+            holdertype: 1,
+          },
+        ]
+      : []),
+  ]),
 ];
 
 const groupByGroupNumber = (groupedPersons: PersonLike[]) =>
@@ -447,7 +478,10 @@ const mapRyytiPersonToJuristic = (
     businessId:
       match?.businessId ||
       (BUSINESS_ID_REGEX.test(identification) ? identification : null),
-    register: toCodeOrValue(match?.registerCode) || null,
+    register:
+      toCodeOrValue(person.register) ||
+      toCodeOrValue(match?.registerCode) ||
+      null,
     registrationNumber: null,
   };
 };
@@ -642,7 +676,9 @@ export const mapRyytiStructuredExtractToCompanyRepresent = (
     .filter(
       (entry) =>
         Array.isArray(entry.personList) ||
-        Array.isArray(entry.identificationNameList),
+        Array.isArray(entry.identificationNameList) ||
+        Array.isArray(entry.managerList) ||
+        Array.isArray(entry.auditorList),
     )
     .map((entry) => mapBodyEntry(entry, juridicPeople));
 

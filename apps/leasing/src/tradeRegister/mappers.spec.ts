@@ -278,6 +278,76 @@ describe("tradeRegister mappers", () => {
   });
 
   describe("mapStructuredExtractToCompanyRepresent", () => {
+    it("maps managers, auditors and responsible persons into decision makers", () => {
+      const result = mapRyytiStructuredExtractToCompanyRepresent({
+        registryEntryList: [
+          {
+            "@type": "ISAN",
+            managerList: [
+              {
+                holdertype: 2,
+                name: "Management Oy",
+                identification: "1234567-8",
+                register: { code: "FIN" },
+                rolecode: { code: "IS" },
+                respName: "Meikalainen Maija",
+                respId: "29.05.1972",
+                respRolecode: { code: "PIS" },
+              },
+            ],
+          },
+          {
+            "@type": "TILTAR",
+            auditorList: [
+              {
+                holdertype: 3,
+                name: "Audit Oy",
+                rolecode: { code: "T" },
+                rolecodeSro: { code: "PTI" },
+                respName: "Testinen Teppo",
+              },
+              {
+                holdertype: 1,
+                name: "Sijainen Sanni",
+                rolecode: { code: "VT" },
+              },
+              { notSelected: 1 },
+            ],
+          },
+        ],
+      });
+
+      expect(result?.body[0].type).to.equal("ISAN");
+      expect(result?.body[0]._value_1[0].juristicPerson).to.include({
+        role: "IS",
+        name: "Management Oy",
+        businessId: "1234567-8",
+        register: "FIN",
+      });
+      expect(result?.body[0]._value_1[1].naturalPerson).to.include({
+        role: "PIS",
+        firstname: "Maija",
+        surname: "Meikalainen",
+        dateOfBirth: "1972-05-29",
+      });
+      expect(result?.body[1].type).to.equal("TILTAR");
+      expect(result?.body[1]._value_1).to.have.length(3);
+      expect(result?.body[1]._value_1[0].juristicPerson).to.include({
+        role: "T",
+        name: "Audit Oy",
+      });
+      expect(result?.body[1]._value_1[1].naturalPerson).to.include({
+        role: "PTI",
+        firstname: "Teppo",
+        surname: "Testinen",
+      });
+      expect(result?.body[1]._value_1[2].naturalPerson).to.include({
+        role: "VT",
+        firstname: "Sanni",
+        surname: "Sijainen",
+      });
+    });
+
     it("maps surname-first names in body and representation groups", () => {
       const result = mapRyytiStructuredExtractToCompanyRepresent({
         registryEntryList: [
