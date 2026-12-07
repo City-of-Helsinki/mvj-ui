@@ -266,7 +266,10 @@ const mapContactInformationSection = (contactDetails: ContactDetails) => ({
 });
 
 const mapDomicileSection = (latestDomicile: RegistryEntry | null) => ({
-  code: toCodeOrValue(latestDomicile?.municipalCode) || null,
+  code:
+    toCodeOrValue(latestDomicile?.municipalCode) ||
+    latestDomicile?.convertedRegistryEntryText?.trim() ||
+    null,
   registrationDate: latestDomicile?.startTime || null,
   expirationDate: latestDomicile?.endTime || null,
 });

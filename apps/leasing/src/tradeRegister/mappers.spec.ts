@@ -88,6 +88,34 @@ describe("tradeRegister mappers", () => {
       expect(result?.shareCapital?.value).to.equal(1000);
       expect(result?.shareCapital?.amountOfShares).to.equal(100);
     });
+
+    it("maps the latest domicile registry text when no municipal code is available", () => {
+      const result = mapRyytiStructuredExtractToCompanyExtended({
+        registryEntryList: [
+          {
+            "@type": "KOTIM",
+            municipalCode: { code: "091" },
+            startTime: "2003-08-24T21:00:00.000Z",
+          },
+          {
+            "@type": "KOTI",
+            targetAreaCode: {
+              code: "KOTI",
+              codeClass: "kal",
+              subjectMatter: "Kaupparekisteri",
+            },
+            convertedRegistryEntryText: "Helsinki.\n",
+            startTime: "2004-08-24T21:00:00.000Z",
+          },
+        ],
+      });
+
+      expect(result?.domicile).to.deep.equal({
+        code: "Helsinki.",
+        registrationDate: "2004-08-24T21:00:00.000Z",
+        expirationDate: null,
+      });
+    });
   });
 
   describe("mapNotificationsToCompanyNotice", () => {
