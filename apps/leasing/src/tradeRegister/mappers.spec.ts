@@ -119,6 +119,62 @@ describe("tradeRegister mappers", () => {
       expect(result?.shareCapital?.amountOfShares).to.equal(100);
     });
 
+    it("maps text-only share capital without inferring numeric values", () => {
+      const result = mapRyytiStructuredExtractToCompanyExtended({
+        registryEntryList: [
+          {
+            "@type": "OPO",
+            convertedRegistryEntryText:
+              "Osakepääoma 18.869,12 euroa, täysin maksettu.\nOsakkeet 1.000 kpl.\n",
+            startTime: "2010-07-02T21:00:00.000Z",
+          },
+        ],
+      });
+
+      expect(result?.shareCapital).to.deep.equal({
+        amountOfShares: null,
+        currency: null,
+        value: null,
+        paidValue: null,
+        nominalValue: null,
+        text: "Osakepääoma 18.869,12 euroa, täysin maksettu.\nOsakkeet 1.000 kpl.",
+        registrationDate: "2010-07-02T21:00:00.000Z",
+        expirationDate: null,
+      });
+    });
+
+    it("preserves share capital registry text and structured values", () => {
+      const result = mapRyytiStructuredExtractToCompanyExtended({
+        registryEntryList: [
+          {
+            "@type": "OPO",
+            convertedRegistryEntryText: "Old entry",
+            startTime: "2009-01-01T00:00:00Z",
+          },
+          {
+            "@type": "OPO",
+            amount: 0,
+            convertedRegistryEntryText:
+              "Osakepääoma 18.869,12 euroa, täysin maksettu.\nOsakkeet 1.000 kpl.\n",
+            startTime: "2010-07-02T21:00:00.000Z",
+          },
+          { "@type": "OSLUKU", count: 0 },
+          { "@type": "NIMAR", nominalValue: 0 },
+        ],
+      });
+
+      expect(result?.shareCapital).to.deep.equal({
+        amountOfShares: 0,
+        currency: null,
+        value: 0,
+        paidValue: null,
+        nominalValue: 0,
+        text: "Osakepääoma 18.869,12 euroa, täysin maksettu.\nOsakkeet 1.000 kpl.",
+        registrationDate: "2010-07-02T21:00:00.000Z",
+        expirationDate: null,
+      });
+    });
+
     it("falls back to registry text for the latest business line", () => {
       const result = mapRyytiStructuredExtractToCompanyExtended({
         registryEntryList: [

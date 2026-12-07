@@ -478,6 +478,31 @@ const CompanyExtended = ({ businessId }: Props) => {
                 {CompanyExtendedFieldTitles.SHARE_CAPITAL}
               </SubTitle>
 
+              {get(
+                companyExtended,
+                CompanyExtendedFieldPaths.SHARE_CAPITAL_TEXT,
+              ) && (
+                <Row>
+                  <Column small={12}>
+                    <FormTextTitle
+                      enableUiDataEdit
+                      uiDataKey={getUiDataTradeRegisterCompanyExtendedKey(
+                        CompanyExtendedFieldPaths.SHARE_CAPITAL_TEXT,
+                      )}
+                    >
+                      {CompanyExtendedFieldTitles.SHARE_CAPITAL_TEXT}
+                    </FormTextTitle>
+                    <ShowMore
+                      className="no-margin"
+                      text={get(
+                        companyExtended,
+                        CompanyExtendedFieldPaths.SHARE_CAPITAL_TEXT,
+                      )}
+                    />
+                  </Column>
+                </Row>
+              )}
+
               <Row>
                 <Column small={12} medium={4} large={2}>
                   <FormTextTitle

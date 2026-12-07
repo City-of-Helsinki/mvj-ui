@@ -365,11 +365,12 @@ const mapShareCapitalSection = (
   latestShareCapital: RegistryEntry | null,
   latestNominalValue: RegistryEntry | null,
 ) => ({
-  amountOfShares: latestShareCount?.count || null,
+  amountOfShares: latestShareCount?.count ?? null,
   currency: null,
-  value: latestShareCapital?.amount || null,
+  value: latestShareCapital?.amount ?? null,
   paidValue: null,
-  nominalValue: latestNominalValue?.nominalValue || null,
+  nominalValue: latestNominalValue?.nominalValue ?? null,
+  text: latestShareCapital?.convertedRegistryEntryText?.trim() || null,
   registrationDate: latestShareCapital?.startTime || null,
   expirationDate: latestShareCapital?.endTime || null,
 });
