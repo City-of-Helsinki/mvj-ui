@@ -143,6 +143,40 @@ describe("tradeRegister mappers", () => {
   });
 
   describe("mapStructuredExtractToCompanyRepresent", () => {
+    it("maps surname-first names in body and representation groups", () => {
+      const result = mapRyytiStructuredExtractToCompanyRepresent({
+        registryEntryList: [
+          {
+            personList: [
+              { name: "  Meikalainen   Matti  Antero  " },
+              { name: "Single" },
+              { name: "   " },
+              { name: null },
+            ],
+            groupedPersonList: [{ name: "Testinen Teppo" }],
+          },
+        ],
+      });
+
+      expect(
+        result?.body[0]._value_1.map((item) => item.naturalPerson),
+      ).to.deep.equal([
+        {
+          role: null,
+          firstname: "Matti Antero",
+          surname: "Meikalainen",
+          dateOfBirth: null,
+        },
+        { role: null, firstname: null, surname: "Single", dateOfBirth: null },
+        { role: null, firstname: null, surname: null, dateOfBirth: null },
+        { role: null, firstname: null, surname: null, dateOfBirth: null },
+      ]);
+      expect(result?.representation[0].group.naturalPerson[0]).to.include({
+        firstname: "Teppo",
+        surname: "Testinen",
+      });
+    });
+
     it("maps body and representation sections", () => {
       const result = mapRyytiStructuredExtractToCompanyRepresent({
         registryEntryList: [

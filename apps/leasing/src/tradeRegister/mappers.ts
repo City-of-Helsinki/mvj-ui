@@ -137,8 +137,8 @@ const splitName = (name: string | null | undefined) => {
   }
 
   return {
-    firstname: parts[0] || null,
-    surname: parts.slice(1).join(" ") || null,
+    firstname: parts.slice(1).join(" ") || null,
+    surname: parts[0] || null,
   };
 };
 
