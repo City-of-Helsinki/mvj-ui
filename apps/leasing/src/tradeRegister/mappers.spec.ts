@@ -60,6 +60,7 @@ describe("tradeRegister mappers", () => {
           {
             "@type": "TAL",
             businessLine: "Software development",
+            convertedRegistryEntryText: "Other description\n",
             startTime: "2025-01-01T00:00:00Z",
           },
           {
@@ -116,6 +117,27 @@ describe("tradeRegister mappers", () => {
       expect(result?.domicile?.code).to.equal("091");
       expect(result?.shareCapital?.value).to.equal(1000);
       expect(result?.shareCapital?.amountOfShares).to.equal(100);
+    });
+
+    it("falls back to registry text for the latest business line", () => {
+      const result = mapRyytiStructuredExtractToCompanyExtended({
+        registryEntryList: [
+          {
+            "@type": "TAL",
+            businessLine: "Older business line",
+            startTime: "2003-01-01T00:00:00Z",
+          },
+          {
+            "@type": "TAL",
+            convertedRegistryEntryText: "First line\nsecond line.\n",
+            startTime: "2004-01-01T00:00:00Z",
+          },
+        ],
+      });
+
+      expect(result?.companyName.lineOfBusiness.value).to.equal(
+        "First line\nsecond line.",
+      );
     });
 
     it("maps the latest domicile registry text when no municipal code is available", () => {

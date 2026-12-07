@@ -292,7 +292,10 @@ const mapCompanyNameSection = (
 ) => ({
   name: companyDetails.name || null,
   lineOfBusiness: {
-    value: latestBusinessLine?.businessLine || null,
+    value:
+      latestBusinessLine?.businessLine ||
+      latestBusinessLine?.convertedRegistryEntryText?.trim() ||
+      null,
   },
   registrationDate: companyDetails.registerTime || null,
   expirationDate: latestNameHistory?.endDate || null,
