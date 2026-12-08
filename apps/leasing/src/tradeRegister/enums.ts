@@ -211,6 +211,7 @@ export const CompanyRepresentFieldPaths = {
     "body._value_1.naturalPerson.dateOfBirth",
   BODY_VALUE_1_NATURAL_PERSON_FIRSTNAME:
     "body._value_1.naturalPerson.firstname",
+  BODY_VALUE_1_NATURAL_PERSON_NAME: "body._value_1.naturalPerson.name",
   BODY_VALUE_1_NATURAL_PERSON_ROLE: "body._value_1.naturalPerson.role",
   BODY_VALUE_1_NATURAL_PERSON_SURNAME: "body._value_1.naturalPerson.surname",
   BODY_VALUE_1_JURISTIC_PERSON: "body._value_1.juristicPerson",
@@ -247,6 +248,7 @@ export const CompanyRepresentFieldTitles = {
   BODY_VALUE_1_NATURAL_PERSON: "Luonnollinen henkilö",
   BODY_VALUE_1_NATURAL_PERSON_DATE_OF_BIRTH: "Syntynäaika",
   BODY_VALUE_1_NATURAL_PERSON_FIRSTNAME: "Etunimi",
+  BODY_VALUE_1_NATURAL_PERSON_NAME: "Nimi",
   BODY_VALUE_1_NATURAL_PERSON_ROLE: "Rooli",
   BODY_VALUE_1_NATURAL_PERSON_SURNAME: "Sukunimi",
   BODY_VALUE_1_JURISTIC_PERSON: "Juridinen henkilö",
