@@ -18,6 +18,7 @@ import {
   CompanyRepresentFieldTitles,
 } from "@/tradeRegister/enums";
 import { formatDate } from "@/util/helpers";
+import { FLAG_TRADE_REGISTER_RYYTI } from "@/featureFlags";
 import { getUiDataTradeRegisterCompanyRepresentKey } from "@/uiData/helpers";
 import {
   getCollapseStateByKey,
@@ -112,28 +113,46 @@ const NaturalPerson = ({ person }: NaturalPersonProps) => {
         </FormTextTitle>
         <FormText>{person.role || "-"}</FormText>
       </Column>
-      <Column small={6} medium={4} large={2}>
-        <FormTextTitle
-          enableUiDataEdit
-          uiDataKey={getUiDataTradeRegisterCompanyRepresentKey(
-            CompanyRepresentFieldPaths.BODY_VALUE_1_NATURAL_PERSON_FIRSTNAME,
-          )}
-        >
-          {CompanyRepresentFieldTitles.BODY_VALUE_1_NATURAL_PERSON_FIRSTNAME}
-        </FormTextTitle>
-        <FormText>{person.firstname || "-"}</FormText>
-      </Column>
-      <Column small={6} medium={4} large={2}>
-        <FormTextTitle
-          enableUiDataEdit
-          uiDataKey={getUiDataTradeRegisterCompanyRepresentKey(
-            CompanyRepresentFieldPaths.BODY_VALUE_1_NATURAL_PERSON_SURNAME,
-          )}
-        >
-          {CompanyRepresentFieldTitles.BODY_VALUE_1_NATURAL_PERSON_SURNAME}
-        </FormTextTitle>
-        <FormText>{person.surname || "-"}</FormText>
-      </Column>
+      {FLAG_TRADE_REGISTER_RYYTI ? (
+        <Column small={6} medium={4} large={2}>
+          <FormTextTitle
+            enableUiDataEdit
+            uiDataKey={getUiDataTradeRegisterCompanyRepresentKey(
+              CompanyRepresentFieldPaths.BODY_VALUE_1_NATURAL_PERSON_NAME,
+            )}
+          >
+            {CompanyRepresentFieldTitles.BODY_VALUE_1_NATURAL_PERSON_NAME}
+          </FormTextTitle>
+          <FormText>{person.name || "-"}</FormText>
+        </Column>
+      ) : (
+        <>
+          <Column small={6} medium={4} large={2}>
+            <FormTextTitle
+              enableUiDataEdit
+              uiDataKey={getUiDataTradeRegisterCompanyRepresentKey(
+                CompanyRepresentFieldPaths.BODY_VALUE_1_NATURAL_PERSON_FIRSTNAME,
+              )}
+            >
+              {
+                CompanyRepresentFieldTitles.BODY_VALUE_1_NATURAL_PERSON_FIRSTNAME
+              }
+            </FormTextTitle>
+            <FormText>{person.firstname || "-"}</FormText>
+          </Column>
+          <Column small={6} medium={4} large={2}>
+            <FormTextTitle
+              enableUiDataEdit
+              uiDataKey={getUiDataTradeRegisterCompanyRepresentKey(
+                CompanyRepresentFieldPaths.BODY_VALUE_1_NATURAL_PERSON_SURNAME,
+              )}
+            >
+              {CompanyRepresentFieldTitles.BODY_VALUE_1_NATURAL_PERSON_SURNAME}
+            </FormTextTitle>
+            <FormText>{person.surname || "-"}</FormText>
+          </Column>
+        </>
+      )}
       <Column small={6} medium={4} large={2}>
         <FormTextTitle
           enableUiDataEdit

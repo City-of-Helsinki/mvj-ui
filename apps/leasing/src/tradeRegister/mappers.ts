@@ -202,22 +202,6 @@ type NotificationsQueryResult = {
 const getCode = (value: CodeValue | null | undefined): string | null =>
   get(value, "code", null);
 
-const splitName = (name: string | null | undefined) => {
-  if (!name) {
-    return { firstname: null, surname: null };
-  }
-
-  const parts = name.trim().split(/\s+/);
-  if (!parts.length) {
-    return { firstname: null, surname: null };
-  }
-
-  return {
-    firstname: parts.slice(1).join(" ") || null,
-    surname: parts[0] || null,
-  };
-};
-
 const normalizeBirthDate = (
   identification: string | null | undefined,
 ): string | null => {
@@ -446,13 +430,9 @@ const mapRyytiPersonToNatural = (
   person: PersonLike,
   roleOverride: string | null = null,
 ) => {
-  const name = person.name;
-  const { firstname, surname } = splitName(name);
-
   return {
     role: roleOverride || toCodeOrValue(person.rolecode) || null,
-    firstname,
-    surname,
+    name: person.name || null,
     dateOfBirth:
       normalizeBirthDate(person.identification) || person.dateOfBirth || null,
   };

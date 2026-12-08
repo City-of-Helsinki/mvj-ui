@@ -278,6 +278,64 @@ describe("tradeRegister mappers", () => {
   });
 
   describe("mapStructuredExtractToCompanyRepresent", () => {
+    it("preserves full names for body and grouped representatives", () => {
+      const result = mapRyytiStructuredExtractToCompanyRepresent({
+        naturalPersonList: [
+          {
+            lastName: "von Kugelgentes",
+            firstName: "Kaisa",
+            dateOfBirth: "1953-05-03",
+          },
+        ],
+        registryEntryList: [
+          {
+            managerList: [{ holdertype: 1, name: "von Kugelgentes Kaisa" }],
+            groupedPersonList: [{ name: "von Kugelgentes Kaisa" }],
+          },
+        ],
+      });
+      expect(result?.body[0]._value_1[0].naturalPerson).to.include({
+        name: "von Kugelgentes Kaisa",
+      });
+      expect(result?.representation[0].group.naturalPerson[0]).to.include({
+        name: "von Kugelgentes Kaisa",
+      });
+    });
+
+    it("preserves responsible persons and ambiguous names without splitting", () => {
+      const result = mapRyytiStructuredExtractToCompanyRepresent({
+        naturalPersonList: [
+          { lastName: "von Kugelgentes", firstName: "Kaisa" },
+          { lastName: "De la", firstName: "Cruz Maria" },
+          { lastName: "De la Cruz", firstName: "Maria" },
+        ],
+        registryEntryList: [
+          {
+            managerList: [
+              {
+                holdertype: 2,
+                name: "Management Oy",
+                respName: "  von   Kugelgentes Kaisa  ",
+              },
+            ],
+            personList: [
+              { name: "De la Cruz Maria" },
+              { name: "Unknown Person" },
+            ],
+          },
+        ],
+      });
+      expect(result?.body[0]._value_1[0].naturalPerson).to.include({
+        name: "De la Cruz Maria",
+      });
+      expect(result?.body[0]._value_1[1].naturalPerson).to.include({
+        name: "Unknown Person",
+      });
+      expect(result?.body[0]._value_1[3].naturalPerson).to.include({
+        name: "  von   Kugelgentes Kaisa  ",
+      });
+    });
+
     it("maps managers, auditors and responsible persons into decision makers", () => {
       const result = mapRyytiStructuredExtractToCompanyRepresent({
         registryEntryList: [
@@ -326,8 +384,7 @@ describe("tradeRegister mappers", () => {
       });
       expect(result?.body[0]._value_1[1].naturalPerson).to.include({
         role: "PIS",
-        firstname: "Maija",
-        surname: "Meikalainen",
+        name: "Meikalainen Maija",
         dateOfBirth: "1972-05-29",
       });
       expect(result?.body[1].type).to.equal("TILTAR");
@@ -338,17 +395,15 @@ describe("tradeRegister mappers", () => {
       });
       expect(result?.body[1]._value_1[1].naturalPerson).to.include({
         role: "PTI",
-        firstname: "Teppo",
-        surname: "Testinen",
+        name: "Testinen Teppo",
       });
       expect(result?.body[1]._value_1[2].naturalPerson).to.include({
         role: "VT",
-        firstname: "Sanni",
-        surname: "Sijainen",
+        name: "Sijainen Sanni",
       });
     });
 
-    it("maps surname-first names in body and representation groups", () => {
+    it("preserves names in body and representation groups", () => {
       const result = mapRyytiStructuredExtractToCompanyRepresent({
         registryEntryList: [
           {
@@ -368,17 +423,15 @@ describe("tradeRegister mappers", () => {
       ).to.deep.equal([
         {
           role: null,
-          firstname: "Matti Antero",
-          surname: "Meikalainen",
+          name: "  Meikalainen   Matti  Antero  ",
           dateOfBirth: null,
         },
-        { role: null, firstname: null, surname: "Single", dateOfBirth: null },
-        { role: null, firstname: null, surname: null, dateOfBirth: null },
-        { role: null, firstname: null, surname: null, dateOfBirth: null },
+        { role: null, name: "Single", dateOfBirth: null },
+        { role: null, name: "   ", dateOfBirth: null },
+        { role: null, name: null, dateOfBirth: null },
       ]);
       expect(result?.representation[0].group.naturalPerson[0]).to.include({
-        firstname: "Teppo",
-        surname: "Testinen",
+        name: "Testinen Teppo",
       });
     });
 
