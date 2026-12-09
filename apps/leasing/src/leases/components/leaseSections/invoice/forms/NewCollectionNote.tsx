@@ -31,8 +31,195 @@ import {
 import { useFieldValue } from "@/components/helpers";
 import { getInvoiceLabel, sortInvoices } from "@/collectionNote/helpers";
 
-import type { Attributes } from "types";
+import type { Attributes, SelectListOption } from "types";
 import { stagesWithSentDate } from "@/collectionNote/constants";
+import type { Invoice } from "@/invoices/types";
+import type { CollectionStageOption } from "@/collectionNote/types";
+
+type NewCollectionNoteFieldsProps = {
+  collectionNoteAttributes: Attributes;
+  collectionStage: CollectionStageOption;
+  sortedInvoices: Array<Invoice>;
+  stateOptions: Array<SelectListOption>;
+  onCollectionStageChange: (value: CollectionStageOption) => void;
+};
+
+const NewCollectionNoteFields: React.FC<NewCollectionNoteFieldsProps> = ({
+  collectionNoteAttributes,
+  collectionStage,
+  sortedInvoices,
+  stateOptions,
+  onCollectionStageChange,
+}) => {
+  return (
+    <>
+      <Row style={{ marginTop: "1rem" }}>
+        <Column small={3}>
+          <Authorization
+            allow={isFieldAllowedToRead(
+              collectionNoteAttributes,
+              CollectionNoteFieldPaths.COLLECTION_STAGE,
+            )}
+          >
+            <FormField
+              fieldAttributes={getFieldAttributes(
+                collectionNoteAttributes,
+                CollectionNoteFieldPaths.COLLECTION_STAGE,
+              )}
+              name="collection_stage"
+              overrideValues={{
+                label: CollectionNoteFieldTitles.COLLECTION_STAGE,
+                required: true,
+              }}
+              onChange={onCollectionStageChange}
+            />
+          </Authorization>
+        </Column>
+      </Row>
+      {collectionStage && (
+        <Row>
+          <Column small={3}>
+            <Authorization
+              allow={isFieldAllowedToRead(
+                collectionNoteAttributes,
+                CollectionNoteFieldPaths.INVOICES,
+              )}
+            >
+              <FormField
+                // Key forces re-validation on collection stage change
+                key={collectionStage}
+                fieldAttributes={getFieldAttributes(
+                  collectionNoteAttributes,
+                  CollectionNoteFieldPaths.INVOICES,
+                )}
+                name="invoices"
+                overrideValues={{
+                  label: CollectionNoteFieldTitles.INVOICES,
+                  options: sortedInvoices.map((invoice) => ({
+                    label: getInvoiceLabel(invoice, stateOptions),
+                    value: invoice.id,
+                  })),
+                  required: collectionStage !== CollectionStageOptions.NOTICE,
+                  fieldType:
+                    collectionStage === CollectionStageOptions.PAYMENT_DEFERRAL
+                      ? FieldTypes.CHOICE
+                      : FieldTypes.MULTISELECT,
+                }}
+              />
+            </Authorization>
+          </Column>
+          {stagesWithSentDate.includes(collectionStage) && (
+            <Column small={3}>
+              <Authorization
+                allow={isFieldAllowedToRead(
+                  collectionNoteAttributes,
+                  CollectionNoteFieldPaths.SENT_DATE,
+                )}
+              >
+                <FormField
+                  fieldAttributes={getFieldAttributes(
+                    collectionNoteAttributes,
+                    CollectionNoteFieldPaths.SENT_DATE,
+                  )}
+                  name="sent_date"
+                  overrideValues={{
+                    label: CollectionNoteFieldTitles.SENT_DATE,
+                  }}
+                />
+              </Authorization>
+            </Column>
+          )}
+          {collectionStage === CollectionStageOptions.PAYMENT_DEFERRAL && (
+            <Column small={3}>
+              <Authorization
+                allow={isFieldAllowedToRead(
+                  collectionNoteAttributes,
+                  CollectionNoteFieldPaths.POSTPONE_DATE,
+                )}
+              >
+                <FormField
+                  fieldAttributes={getFieldAttributes(
+                    collectionNoteAttributes,
+                    CollectionNoteFieldPaths.POSTPONE_DATE,
+                  )}
+                  name="postpone_date"
+                  overrideValues={{
+                    label: CollectionNoteFieldTitles.POSTPONE_DATE,
+                    required: true,
+                  }}
+                />
+              </Authorization>
+            </Column>
+          )}
+          {collectionStage === CollectionStageOptions.CONTRACT_CHANGE && (
+            <>
+              <Column small={3}>
+                <Authorization
+                  allow={isFieldAllowedToRead(
+                    collectionNoteAttributes,
+                    CollectionNoteFieldPaths.INSPECTION_DATE,
+                  )}
+                >
+                  <FormField
+                    fieldAttributes={getFieldAttributes(
+                      collectionNoteAttributes,
+                      CollectionNoteFieldPaths.INSPECTION_DATE,
+                    )}
+                    name="inspection_date"
+                    overrideValues={{
+                      label: CollectionNoteFieldTitles.INSPECTION_DATE,
+                    }}
+                  />
+                </Authorization>
+              </Column>
+              <Column small={3}>
+                <Authorization
+                  allow={isFieldAllowedToRead(
+                    collectionNoteAttributes,
+                    CollectionNoteFieldPaths.ENTIRE_LEASE,
+                  )}
+                >
+                  <FormField
+                    fieldAttributes={getFieldAttributes(
+                      collectionNoteAttributes,
+                      CollectionNoteFieldPaths.ENTIRE_LEASE,
+                    )}
+                    name="entire_lease"
+                    overrideValues={{
+                      label: CollectionNoteFieldTitles.ENTIRE_LEASE,
+                    }}
+                  />
+                </Authorization>
+              </Column>
+            </>
+          )}
+          <Column small={12}>
+            <Authorization
+              allow={isFieldAllowedToRead(
+                collectionNoteAttributes,
+                CollectionNoteFieldPaths.NOTE,
+              )}
+            >
+              <FormField
+                fieldAttributes={{
+                  ...getFieldAttributes(
+                    collectionNoteAttributes,
+                    CollectionNoteFieldPaths.NOTE,
+                  ),
+                  type: "textarea",
+                }}
+                name="note"
+                overrideValues={{
+                  label: CollectionNoteFieldTitles.NOTE,
+                }}
+              />
+            </Authorization>
+          </Column>
+        </Row>
+      )}
+    </>
+  );
+};
 
 type Props = {
   onSave: (...args: Array<any>) => any;
@@ -54,7 +241,8 @@ const NewCollectionNote: React.FC<Props> = ({ onSave }) => {
     invoiceAttributes,
     InvoiceFieldPaths.STATE,
   );
-  const collectionStage = useFieldValue("collection_stage");
+  const collectionStage: CollectionStageOption =
+    useFieldValue("collection_stage");
 
   const handleCollectionStageChange = () => {
     // Resets fields which might not exist on another type of note
@@ -87,191 +275,8 @@ const NewCollectionNote: React.FC<Props> = ({ onSave }) => {
     setIsAddingNote(false);
   };
 
-  return (
-    <>
-      {isAddingNote && (
-        <>
-          <Row style={{ marginTop: "1rem" }}>
-            <Column small={3}>
-              <Authorization
-                allow={isFieldAllowedToRead(
-                  collectionNoteAttributes,
-                  CollectionNoteFieldPaths.COLLECTION_STAGE,
-                )}
-              >
-                <FormField
-                  fieldAttributes={getFieldAttributes(
-                    collectionNoteAttributes,
-                    CollectionNoteFieldPaths.COLLECTION_STAGE,
-                  )}
-                  name="collection_stage"
-                  overrideValues={{
-                    label: CollectionNoteFieldTitles.COLLECTION_STAGE,
-                    required: true,
-                  }}
-                  onChange={handleCollectionStageChange}
-                />
-              </Authorization>
-            </Column>
-          </Row>
-          {collectionStage && (
-            <Row>
-              <Column small={3}>
-                <Authorization
-                  allow={isFieldAllowedToRead(
-                    collectionNoteAttributes,
-                    CollectionNoteFieldPaths.INVOICES,
-                  )}
-                >
-                  <FormField
-                    // Key forces re-validation on collection stage change
-                    key={collectionStage}
-                    fieldAttributes={getFieldAttributes(
-                      collectionNoteAttributes,
-                      CollectionNoteFieldPaths.INVOICES,
-                    )}
-                    name="invoices"
-                    overrideValues={{
-                      label: CollectionNoteFieldTitles.INVOICES,
-                      options: sortedInvoices.map((invoice) => ({
-                        label: getInvoiceLabel(invoice, stateOptions),
-                        value: invoice.id,
-                      })),
-                      required:
-                        collectionStage !== CollectionStageOptions.NOTICE,
-                      fieldType:
-                        collectionStage ===
-                        CollectionStageOptions.PAYMENT_DEFERRAL
-                          ? FieldTypes.CHOICE
-                          : FieldTypes.MULTISELECT,
-                    }}
-                  />
-                </Authorization>
-              </Column>
-              {stagesWithSentDate.includes(collectionStage) && (
-                <Column small={3}>
-                  <Authorization
-                    allow={isFieldAllowedToRead(
-                      collectionNoteAttributes,
-                      CollectionNoteFieldPaths.SENT_DATE,
-                    )}
-                  >
-                    <FormField
-                      fieldAttributes={getFieldAttributes(
-                        collectionNoteAttributes,
-                        CollectionNoteFieldPaths.SENT_DATE,
-                      )}
-                      name="sent_date"
-                      overrideValues={{
-                        label: CollectionNoteFieldTitles.SENT_DATE,
-                      }}
-                    />
-                  </Authorization>
-                </Column>
-              )}
-              {collectionStage === CollectionStageOptions.PAYMENT_DEFERRAL && (
-                <Column small={3}>
-                  <Authorization
-                    allow={isFieldAllowedToRead(
-                      collectionNoteAttributes,
-                      CollectionNoteFieldPaths.POSTPONE_DATE,
-                    )}
-                  >
-                    <FormField
-                      fieldAttributes={getFieldAttributes(
-                        collectionNoteAttributes,
-                        CollectionNoteFieldPaths.POSTPONE_DATE,
-                      )}
-                      name="postpone_date"
-                      overrideValues={{
-                        label: CollectionNoteFieldTitles.POSTPONE_DATE,
-                        required: true,
-                      }}
-                    />
-                  </Authorization>
-                </Column>
-              )}
-              {collectionStage === CollectionStageOptions.CONTRACT_CHANGE && (
-                <>
-                  <Column small={3}>
-                    <Authorization
-                      allow={isFieldAllowedToRead(
-                        collectionNoteAttributes,
-                        CollectionNoteFieldPaths.INSPECTION_DATE,
-                      )}
-                    >
-                      <FormField
-                        fieldAttributes={getFieldAttributes(
-                          collectionNoteAttributes,
-                          CollectionNoteFieldPaths.INSPECTION_DATE,
-                        )}
-                        name="inspection_date"
-                        overrideValues={{
-                          label: CollectionNoteFieldTitles.INSPECTION_DATE,
-                        }}
-                      />
-                    </Authorization>
-                  </Column>
-                  <Column small={3}>
-                    <Authorization
-                      allow={isFieldAllowedToRead(
-                        collectionNoteAttributes,
-                        CollectionNoteFieldPaths.ENTIRE_LEASE,
-                      )}
-                    >
-                      <FormField
-                        fieldAttributes={getFieldAttributes(
-                          collectionNoteAttributes,
-                          CollectionNoteFieldPaths.ENTIRE_LEASE,
-                        )}
-                        name="entire_lease"
-                        overrideValues={{
-                          label: CollectionNoteFieldTitles.ENTIRE_LEASE,
-                        }}
-                      />
-                    </Authorization>
-                  </Column>
-                </>
-              )}
-              <Column small={12}>
-                <Authorization
-                  allow={isFieldAllowedToRead(
-                    collectionNoteAttributes,
-                    CollectionNoteFieldPaths.NOTE,
-                  )}
-                >
-                  <FormField
-                    fieldAttributes={{
-                      ...getFieldAttributes(
-                        collectionNoteAttributes,
-                        CollectionNoteFieldPaths.NOTE,
-                      ),
-                      type: "textarea",
-                    }}
-                    name="note"
-                    overrideValues={{
-                      label: CollectionNoteFieldTitles.NOTE,
-                    }}
-                  />
-                </Authorization>
-              </Column>
-            </Row>
-          )}
-          <div className="invoice__new-collection-note_button-wrapper">
-            <Button
-              className={ButtonColors.SECONDARY}
-              onClick={handleCancel}
-              text="Peruuta"
-            />
-            <Button
-              className={ButtonColors.SUCCESS}
-              disabled={!valid}
-              onClick={handleSave}
-              text="Tallenna"
-            />
-          </div>
-        </>
-      )}
+  if (!isAddingNote) {
+    return (
       <Authorization
         allow={hasPermissions(
           usersPermissions,
@@ -282,6 +287,31 @@ const NewCollectionNote: React.FC<Props> = ({ onSave }) => {
           <AddButtonThird label="Lisää huomautus" onClick={handleAdd} />
         )}
       </Authorization>
+    );
+  }
+
+  return (
+    <>
+      <NewCollectionNoteFields
+        collectionNoteAttributes={collectionNoteAttributes}
+        collectionStage={collectionStage}
+        sortedInvoices={sortedInvoices}
+        stateOptions={stateOptions}
+        onCollectionStageChange={handleCollectionStageChange}
+      />
+      <div className="invoice__new-collection-note_button-wrapper">
+        <Button
+          className={ButtonColors.SECONDARY}
+          onClick={handleCancel}
+          text="Peruuta"
+        />
+        <Button
+          className={ButtonColors.SUCCESS}
+          disabled={!valid}
+          onClick={handleSave}
+          text="Tallenna"
+        />
+      </div>
     </>
   );
 };
