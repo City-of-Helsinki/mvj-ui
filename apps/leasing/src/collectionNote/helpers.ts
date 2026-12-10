@@ -1,10 +1,12 @@
 import { formatDateRange, getLabelOfOption } from "@/util/helpers";
 import { InvoiceState } from "@/invoices/enums";
+import { stagesByField } from "@/collectionNote/constants";
 
 import type { Invoice, InvoiceId } from "@/invoices/types";
 import type {
   CollectionNote,
   CollectionNotePayload,
+  CollectionStageOption,
 } from "@/collectionNote/types";
 import type { SelectListOption } from "@/types";
 
@@ -68,3 +70,8 @@ export const sortInvoices = (invoices: Invoice[]): Invoice[] => {
   });
   return sorted;
 };
+
+export const currentStageHasField = (
+  stage: CollectionStageOption,
+  field: keyof typeof stagesByField,
+) => stagesByField[field].includes(stage);

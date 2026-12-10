@@ -29,10 +29,13 @@ import {
   isFieldAllowedToRead,
 } from "@/util/helpers";
 import { useFieldValue } from "@/components/helpers";
-import { getInvoiceLabel, sortInvoices } from "@/collectionNote/helpers";
+import {
+  getInvoiceLabel,
+  currentStageHasField,
+  sortInvoices,
+} from "@/collectionNote/helpers";
 
 import type { Attributes, SelectListOption } from "types";
-import { stagesWithSentDate } from "@/collectionNote/constants";
 import type { Invoice } from "@/invoices/types";
 import type { CollectionStageOption } from "@/collectionNote/types";
 
@@ -108,7 +111,10 @@ const NewCollectionNoteFields: React.FC<NewCollectionNoteFieldsProps> = ({
               />
             </Authorization>
           </Column>
-          {stagesWithSentDate.includes(collectionStage) && (
+          {currentStageHasField(
+            collectionStage,
+            CollectionNoteFieldPaths.SENT_DATE,
+          ) && (
             <Column small={3}>
               <Authorization
                 allow={isFieldAllowedToRead(
@@ -129,7 +135,10 @@ const NewCollectionNoteFields: React.FC<NewCollectionNoteFieldsProps> = ({
               </Authorization>
             </Column>
           )}
-          {collectionStage === CollectionStageOptions.PAYMENT_DEFERRAL && (
+          {currentStageHasField(
+            collectionStage,
+            CollectionNoteFieldPaths.POSTPONE_DATE,
+          ) && (
             <Column small={3}>
               <Authorization
                 allow={isFieldAllowedToRead(
@@ -151,7 +160,10 @@ const NewCollectionNoteFields: React.FC<NewCollectionNoteFieldsProps> = ({
               </Authorization>
             </Column>
           )}
-          {collectionStage === CollectionStageOptions.CONTRACT_CHANGE && (
+          {currentStageHasField(
+            collectionStage,
+            CollectionNoteFieldPaths.INSPECTION_DATE,
+          ) && (
             <>
               <Column small={3}>
                 <Authorization

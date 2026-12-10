@@ -23,6 +23,7 @@ import {
   getInvoiceLabel,
   sortInvoices,
   getPayloadCollectionNote,
+  currentStageHasField,
 } from "@/collectionNote/helpers";
 import { getAttributes as getCollectionNoteAttributes } from "@/collectionNote/selectors";
 import {
@@ -30,7 +31,6 @@ import {
   getAttributes as getInvoiceAttributes,
 } from "@/invoices/selectors";
 import { getCurrentLease } from "@/leases/selectors";
-import { stagesWithSentDate } from "../constants";
 
 import type { Attributes } from "types";
 import type { CollectionNote, CollectionNotePayload } from "../types";
@@ -149,7 +149,10 @@ const CollectionNoteEdit: React.FC<Props> = ({
                   </Authorization>
                 </Column>
 
-                {stagesWithSentDate.includes(values.collection_stage) && (
+                {currentStageHasField(
+                  values.collection_stage,
+                  CollectionNoteFieldPaths.SENT_DATE,
+                ) && (
                   <Column small={3}>
                     <Authorization
                       allow={isFieldAllowedToRead(
@@ -171,8 +174,10 @@ const CollectionNoteEdit: React.FC<Props> = ({
                   </Column>
                 )}
 
-                {values.collection_stage ===
-                  CollectionStageOptions.PAYMENT_DEFERRAL && (
+                {currentStageHasField(
+                  values.collection_stage,
+                  CollectionNoteFieldPaths.POSTPONE_DATE,
+                ) && (
                   <Column small={3}>
                     <Authorization
                       allow={isFieldAllowedToRead(
@@ -195,8 +200,10 @@ const CollectionNoteEdit: React.FC<Props> = ({
                   </Column>
                 )}
 
-                {values.collection_stage ===
-                  CollectionStageOptions.CONTRACT_CHANGE && (
+                {currentStageHasField(
+                  values.collection_stage,
+                  CollectionNoteFieldPaths.INSPECTION_DATE,
+                ) && (
                   <>
                     <Column small={3}>
                       <Authorization
