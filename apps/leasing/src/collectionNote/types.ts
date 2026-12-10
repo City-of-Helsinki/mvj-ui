@@ -17,7 +17,7 @@ export type CollectionNote = {
   user: Record<string, any>;
   created_at: string;
   modified_at: string;
-  collection_stage?: string;
+  collection_stage?: CollectionStageOption;
   invoices?: Array<InvoiceId>;
   sent_date?: string;
   inspection_date?: string;
@@ -28,7 +28,7 @@ export type CollectionNotePayload = {
   id?: CollectionNoteId;
   lease: LeaseId;
   note?: string;
-  collection_stage?: string;
+  collection_stage?: CollectionStageOption;
   invoices?: Array<InvoiceId>;
   sent_date?: string;
   inspection_date?: string;

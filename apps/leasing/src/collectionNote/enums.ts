@@ -16,7 +16,7 @@ export const CollectionNoteFieldPaths = {
   INSPECTION_DATE: "inspection_date",
   POSTPONE_DATE: "postpone_date",
   ENTIRE_LEASE: "entire_lease",
-};
+} as const;
 
 /**
  * Collection note field titles enumerable.
@@ -54,4 +54,4 @@ export const CollectionStageOptions = {
   DISTRAINT_NOTICE: "distraint_notice",
   NOTICE: "notice",
   COMPLAINT_OR_OTHER_OBSTRUCTION: "complaint_or_other_obstruction",
-};
+} as const;
