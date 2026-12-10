@@ -9,7 +9,7 @@ import {
 } from "@/leases/enums";
 import {
   formatDate,
-  formatNumber,
+  formatIntegerNumber,
   getLabelOfOption,
   isEmptyValue,
 } from "@/util/helpers";
@@ -80,7 +80,7 @@ const InfillDevelopmentLeaseLayer = ({
             </p>
             <p>
               <strong>${LeaseAreasFieldTitles.AREA}:</strong>
-              ${!isEmptyValue(area) ? `${formatNumber(area)} m²` : ""}
+              ${!isEmptyValue(area) ? `${formatIntegerNumber(area)} m²` : ""}
             </p>
             <p>
               <strong>${LeaseAreasFieldTitles.LOCATION}:</strong>
@@ -97,11 +97,11 @@ const InfillDevelopmentLeaseLayer = ({
             </p>
             <p>
               <strong>${LeasePlanUnitsFieldTitles.AREA}:</strong>
-              ${!isEmptyValue(area) ? `${formatNumber(area)} m²` : ""}
+              ${!isEmptyValue(area) ? `${formatIntegerNumber(area)} m²` : ""}
             </p>
             <p>
               <strong>${LeasePlanUnitsFieldTitles.SECTION_AREA}:</strong>
-              ${!isEmptyValue(section_area) ? `${formatNumber(section_area)} m²` : ""}
+              ${!isEmptyValue(section_area) ? `${formatIntegerNumber(section_area)} m²` : ""}
             </p>
             <p>
               <strong
@@ -165,11 +165,11 @@ const InfillDevelopmentLeaseLayer = ({
             </p>
             <p>
               <strong>${LeasePlotsFieldTitles.AREA}:</strong>
-              ${!isEmptyValue(area) ? `${formatNumber(area)} m²` : ""}
+              ${!isEmptyValue(area) ? `${formatIntegerNumber(area)} m²` : ""}
             </p>
             <p>
               <strong>${LeasePlotsFieldTitles.SECTION_AREA}:</strong>
-              ${!isEmptyValue(section_area) ? `${formatNumber(section_area)} m²` : ""}
+              ${!isEmptyValue(section_area) ? `${formatIntegerNumber(section_area)} m²` : ""}
             </p>
             <p>
               <strong>${LeasePlotsFieldTitles.REGISTRATION_DATE}:</strong>

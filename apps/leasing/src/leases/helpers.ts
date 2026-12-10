@@ -2793,6 +2793,12 @@ const getPayloadLeaseAreaAddresses = (area: Record<string, any>) =>
     };
   });
 
+const toLandAreaInteger = (value: unknown): number | null => {
+  const number = convertStrToDecimalNumber(value);
+  // The form validates integers; we can safely truncate any decimal part here.
+  return isEmptyValue(number) ? null : Math.trunc(number);
+};
+
 /**
  * Get lease plots payload
  * @param {Object} area
@@ -2812,8 +2818,8 @@ const getPayloadPlots = (
     return {
       id: plot.id,
       identifier: plot.identifier,
-      area: convertStrToDecimalNumber(plot.area),
-      section_area: convertStrToDecimalNumber(plot.section_area),
+      area: toLandAreaInteger(plot.area),
+      section_area: toLandAreaInteger(plot.section_area),
       type: plot.type,
       location: plot.location,
       registration_date: plot.registration_date,
@@ -2854,8 +2860,8 @@ const getPayloadPlanUnits = (
     return {
       id: planunit.id,
       identifier: planunit.identifier,
-      area: convertStrToDecimalNumber(planunit.area),
-      section_area: convertStrToDecimalNumber(planunit.section_area),
+      area: toLandAreaInteger(planunit.area),
+      section_area: toLandAreaInteger(planunit.section_area),
       in_contract: planunit.in_contract,
       plot_division_identifier: planunit.plot_division_identifier,
       plot_division_effective_date: planunit.plot_division_effective_date,
@@ -2891,8 +2897,8 @@ export const addAreasFormValuesToPayload = (
     return {
       id: area.id,
       identifier: area.identifier,
-      area: convertStrToDecimalNumber(area.area),
-      section_area: convertStrToDecimalNumber(area.area),
+      area: toLandAreaInteger(area.area),
+      section_area: toLandAreaInteger(area.section_area),
       addresses: getPayloadLeaseAreaAddresses(area),
       type: area.type,
       location: area.location,

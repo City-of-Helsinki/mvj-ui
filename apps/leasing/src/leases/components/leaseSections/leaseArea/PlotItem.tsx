@@ -17,7 +17,7 @@ import {
 import { getUiDataLeaseKey } from "@/uiData/helpers";
 import {
   formatDate,
-  formatNumber,
+  formatIntegerNumber,
   getFieldOptions,
   getLabelOfOption,
   getSearchQuery,
@@ -113,7 +113,7 @@ const PlotItem: React.FC<Props> = ({ areaArchived, plot }) => {
               </FormTextTitle>
               <FormText>
                 {!isEmptyValue(plot.area)
-                  ? `${formatNumber(plot.area)} m²`
+                  ? `${formatIntegerNumber(plot.area)} m²`
                   : "-"}
               </FormText>
             </>
@@ -134,7 +134,7 @@ const PlotItem: React.FC<Props> = ({ areaArchived, plot }) => {
               </FormTextTitle>
               <FormText>
                 {!isEmptyValue(plot.section_area)
-                  ? `${formatNumber(plot.section_area)} m²`
+                  ? `${formatIntegerNumber(plot.section_area)} m²`
                   : "-"}
               </FormText>
             </>

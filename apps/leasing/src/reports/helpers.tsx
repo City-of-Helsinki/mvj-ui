@@ -1,7 +1,7 @@
 import React from "react";
 import { get } from "lodash-es";
 import format from "date-fns/format";
-import { formatDate, formatNumber } from "@/util/helpers";
+import { formatDate, formatIntegerNumber, formatNumber } from "@/util/helpers";
 import { LeaseReportsFormatOptions } from "@/reports/enums";
 import type { Reports, SelectListOption } from "@/types";
 import { FieldTypes } from "@/enums";
@@ -102,6 +102,9 @@ export const getFormattedValue = (
 
     case LeaseReportsFormatOptions.AREA:
       return `${formatNumber(value, decimals)} m²`;
+
+    case LeaseReportsFormatOptions.INTEGER_AREA:
+      return `${formatIntegerNumber(value)} m²`;
 
     case LeaseReportsFormatOptions.URL: {
       if (typeof value === "object" && value !== null) {

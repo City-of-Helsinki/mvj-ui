@@ -12,7 +12,7 @@ import {
   getContentLeaseAreas,
   getDecisionOptions,
 } from "@/leases/helpers";
-import { formatNumber, isFieldAllowedToRead } from "@/util/helpers";
+import { formatIntegerNumber, isFieldAllowedToRead } from "@/util/helpers";
 import { getUiDataLeaseKey } from "@/uiData/helpers";
 import { getAttributes, getCurrentLease } from "@/leases/selectors";
 import type { Attributes } from "types";
@@ -42,7 +42,7 @@ const LeaseAreas: React.FC<Props> = () => {
         allow={isFieldAllowedToRead(attributes, LeaseAreasFieldPaths.AREA)}
       >
         <WarningContainer alignCenter hideIcon>
-          Kokonaispinta-ala {formatNumber(areasSum) || "-"} m<sup>2</sup>
+          Kokonaispinta-ala {formatIntegerNumber(areasSum) || "-"} m<sup>2</sup>
         </WarningContainer>
       </Authorization>
       <Divider />

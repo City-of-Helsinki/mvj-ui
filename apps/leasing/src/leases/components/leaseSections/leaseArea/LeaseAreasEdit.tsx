@@ -29,7 +29,7 @@ import {
 } from "@/leases/helpers";
 import { getUiDataLeaseKey } from "@/uiData/helpers";
 import {
-  formatNumber,
+  formatIntegerNumber,
   hasPermissions,
   isFieldAllowedToEdit,
   isFieldAllowedToRead,
@@ -472,7 +472,7 @@ const LeaseAreasEdit: React.FC<Props> = ({ formApi }) => {
                     )}
                   >
                     <>
-                      Kokonaispinta-ala {formatNumber(areasSum) || "-"} m
+                      Kokonaispinta-ala {formatIntegerNumber(areasSum) || "-"} m
                       <sup>2</sup>
                     </>
                   </Authorization>

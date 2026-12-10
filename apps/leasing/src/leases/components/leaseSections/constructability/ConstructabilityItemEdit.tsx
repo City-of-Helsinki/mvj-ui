@@ -46,7 +46,7 @@ import { getUiDataLeaseKey } from "@/uiData/helpers";
 import { getUserFullName } from "@/users/helpers";
 import {
   formatDate,
-  formatNumber,
+  formatIntegerNumber,
   getFieldAttributes,
   getLabelOfOption,
   hasPermissions,
@@ -577,7 +577,7 @@ const ConstructabilityItemEdit: React.FC<Props> = ({
             >
               <CollapseHeaderSubtitle>
                 {!isEmptyValue(savedArea.area)
-                  ? `${formatNumber(savedArea.area)} m²`
+                  ? `${formatIntegerNumber(savedArea.area)} m²`
                   : "-"}
                 {savedArea.location
                   ? ` / ${getLabelOfOption(locationOptions, savedArea.location) || ""}`

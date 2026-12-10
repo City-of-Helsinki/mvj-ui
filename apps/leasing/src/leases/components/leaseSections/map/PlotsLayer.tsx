@@ -1,7 +1,11 @@
 import React, { useCallback } from "react";
 import LeafletGeoJSONLayer from "@/components/map/LeafletGeoJSONLayer";
 import useGeoJsonFeatureInteractions from "@/components/map/useGeoJsonFeatureInteractions";
-import { formatDate, formatNumber, getLabelOfOption } from "@/util/helpers";
+import {
+  formatDate,
+  getLabelOfOption,
+  formatIntegerNumber,
+} from "@/util/helpers";
 import { html } from "@/util/html";
 import type { LeafletGeoJson } from "types";
 type Props = {
@@ -35,11 +39,11 @@ const PlotsLayer = ({
         <p><strong>Tunnus:</strong> ${identifier}</p>
         <p>
           <strong>Kokonaisala:</strong>
-          ${area || area === 0 ? `${formatNumber(area)} m²` : ""}
+          ${area || area === 0 ? `${formatIntegerNumber(area)} m²` : ""}
         </p>
         <p>
           <strong>Leikkausala:</strong>
-          ${section_area || section_area === 0 ? `${formatNumber(section_area)} m²` : ""}
+          ${section_area || section_area === 0 ? `${formatIntegerNumber(section_area)} m²` : ""}
         </p>
         <p>
           <strong>Rekisteröintipvm:</strong>

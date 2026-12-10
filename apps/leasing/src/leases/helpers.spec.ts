@@ -1,8 +1,39 @@
 import { describe, expect, it } from "vitest";
-import { getContentLeaseListLeaseAddresses } from "./helpers";
+import { getFormattedValue } from "@/reports/helpers";
+import {
+  addAreasFormValuesToPayload,
+  getContentLeaseListLeaseAddresses,
+} from "./helpers";
 import type { Lease } from "./types";
 
 describe("leases/helpers", () => {
+  it("formats integer report areas without decimal places", () => {
+    expect(getFormattedValue("integer_area", "1234")).toBe("1 234 m²");
+    expect(getFormattedValue("area", "1234")).toBe("1 234,00 m²");
+  });
+  describe("addAreasFormValuesToPayload", () => {
+    it("preserves distinct integer areas for leases, plots and plan units", () => {
+      const result = addAreasFormValuesToPayload(
+        {},
+        {
+          lease_areas_active: [
+            {
+              area: "1234",
+              section_area: "456",
+              plots_current: [{ area: "100", section_area: "0" }],
+              plan_units_current: [{ area: "200", section_area: null }],
+            },
+          ],
+        },
+      );
+      expect(result.lease_areas[0]).toMatchObject({
+        area: 1234,
+        section_area: 456,
+        plots: [{ area: 100, section_area: 0 }],
+        plan_units: [{ area: 200, section_area: null }],
+      });
+    });
+  });
   describe("getContentLeaseListLeaseAddresses", () => {
     it("should return empty array when lease is empty", () => {
       const lease = {} as Lease;
