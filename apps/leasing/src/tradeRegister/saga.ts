@@ -15,31 +15,97 @@ import {
   companyNoticeNotFoundById,
   receiveTradeRegisterCompanyRepresentById,
   companyRepresentNotFoundById,
-} from "./actions";
+} from "@/tradeRegister/actions";
 import {
   fetchCompanyExtended,
   fetchCompanyNotice,
   fetchCompanyRepresent,
   fetchRyytiStructuredTradeRegisterExtract,
   fetchRyytiNotifications,
-} from "./requests";
+} from "@/tradeRegister/requests";
 import {
   mapRyytiNotificationsToCompanyNotice,
   mapRyytiStructuredExtractToCompanyExtended,
   mapRyytiStructuredExtractToCompanyNoticeFallback,
   mapRyytiStructuredExtractToCompanyRepresent,
-} from "./mappers";
+} from "@/tradeRegister/mappers";
 import {
   getCompanyExtendedById,
   getCompanyNoticeById,
   getCompanyRepresentById,
-} from "./selectors";
+} from "@/tradeRegister/selectors";
 import { FLAG_TRADE_REGISTER_RYYTI } from "@/featureFlags";
+import { enqueueNotification } from "@/components/notification/notificationService";
 
 type TradeRegisterFetchAction = {
   payload: string;
   type: string;
 };
+
+const NOTIFICATIONS_FETCH_ERROR =
+  "Kaupparekisterin vireillä olevien ilmoitusten haku epäonnistui.";
+const STRUCTURED_EXTRACT_FETCH_ERROR =
+  "Kaupparekisteriotteen haku epäonnistui.";
+
+const notifyRyytiFailure = (body: string) => {
+  enqueueNotification(
+    {
+      title: "Kaupparekisteri",
+      body,
+    },
+    { type: "error", timeOut: 0 },
+  );
+};
+
+function* fetchRyytiNotificationsSaga(
+  businessId: string,
+): Generator<any, any, any> {
+  try {
+    const result = yield call(fetchRyytiNotifications, businessId);
+    if (result.response.status !== 200) {
+      console.error(
+        "Failed to fetch Ryyti notifications (HTTP %s)",
+        result.response.status,
+      );
+      notifyRyytiFailure(NOTIFICATIONS_FETCH_ERROR);
+      return null;
+    }
+    return result.bodyAsJson?.queryResult;
+  } catch (error) {
+    console.error('Failed to fetch Ryyti notifications with error "%s"', error);
+    yield put(receiveError(error));
+    notifyRyytiFailure(NOTIFICATIONS_FETCH_ERROR);
+    return null;
+  }
+}
+
+function* fetchRyytiStructuredExtractSaga(
+  businessId: string,
+): Generator<any, any, any> {
+  try {
+    const result = yield call(
+      fetchRyytiStructuredTradeRegisterExtract,
+      businessId,
+    );
+    if (result.response.status !== 200) {
+      console.error(
+        "Failed to fetch Ryyti structured extract (HTTP %s)",
+        result.response.status,
+      );
+      notifyRyytiFailure(STRUCTURED_EXTRACT_FETCH_ERROR);
+      return null;
+    }
+    return result.bodyAsJson?.queryResult;
+  } catch (error) {
+    console.error(
+      'Failed to fetch Ryyti structured extract with error "%s"',
+      error,
+    );
+    yield put(receiveError(error));
+    notifyRyytiFailure(STRUCTURED_EXTRACT_FETCH_ERROR);
+    return null;
+  }
+}
 
 function* fetchCompanyExtendedByIdSagaLegacy({
   payload: businessId,
@@ -155,28 +221,15 @@ function* fetchRyytiDataSaga({
     return;
 
   try {
-    const [notificationsResponse, structuredResponse] = yield all([
-      call(fetchRyytiNotifications, businessId),
-      call(fetchRyytiStructuredTradeRegisterExtract, businessId),
+    const [notificationsQueryResult, structuredQueryResult] = yield all([
+      call(fetchRyytiNotificationsSaga, businessId),
+      call(fetchRyytiStructuredExtractSaga, businessId),
     ]);
 
-    const {
-      response: { status: notificationsStatusCode },
-      bodyAsJson: notificationsBodyAsJson,
-    } = notificationsResponse;
-
-    const {
-      response: { status: structuredStatusCode },
-      bodyAsJson: structuredBodyAsJson,
-    } = structuredResponse;
-
-    const queryResult = structuredBodyAsJson?.queryResult;
-
     // 1. Handle Extended Info
-    const mappedExtended =
-      structuredStatusCode === 200
-        ? mapRyytiStructuredExtractToCompanyExtended(queryResult)
-        : null;
+    const mappedExtended = mapRyytiStructuredExtractToCompanyExtended(
+      structuredQueryResult,
+    );
 
     if (mappedExtended) {
       yield put(
@@ -189,10 +242,9 @@ function* fetchRyytiDataSaga({
     }
 
     // 2. Handle Representatives
-    const mappedRepresent =
-      structuredStatusCode === 200
-        ? mapRyytiStructuredExtractToCompanyRepresent(queryResult)
-        : null;
+    const mappedRepresent = mapRyytiStructuredExtractToCompanyRepresent(
+      structuredQueryResult,
+    );
 
     if (mappedRepresent) {
       yield put(
@@ -205,17 +257,14 @@ function* fetchRyytiDataSaga({
     }
 
     // 3. Handle Notices (with fallback to structured extract)
-    let mappedNotice = null;
+    let mappedNotice = notificationsQueryResult
+      ? mapRyytiNotificationsToCompanyNotice(notificationsQueryResult)
+      : null;
 
-    if (notificationsStatusCode === 200) {
-      mappedNotice = mapRyytiNotificationsToCompanyNotice(
-        notificationsBodyAsJson?.queryResult,
+    if (!mappedNotice?.notice?.length && structuredQueryResult) {
+      mappedNotice = mapRyytiStructuredExtractToCompanyNoticeFallback(
+        structuredQueryResult,
       );
-    }
-
-    if (!mappedNotice?.notice?.length && structuredStatusCode === 200) {
-      mappedNotice =
-        mapRyytiStructuredExtractToCompanyNoticeFallback(queryResult);
     }
 
     if (mappedNotice) {
