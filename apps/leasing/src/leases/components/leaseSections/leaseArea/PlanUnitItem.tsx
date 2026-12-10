@@ -18,6 +18,7 @@ import { getUiDataLeaseKey } from "@/uiData/helpers";
 import {
   formatDate,
   formatNumber,
+  formatIntegerNumber,
   getFieldOptions,
   getLabelOfOption,
   getSearchQuery,
@@ -124,7 +125,7 @@ const PlanUnitItem: React.FC<OwnProps> = ({ areaArchived, planUnit }) => {
               </FormTextTitle>
               <FormText>
                 {!isEmptyValue(planUnit.area)
-                  ? `${formatNumber(planUnit.area)} m²`
+                  ? `${formatIntegerNumber(planUnit.area)} m²`
                   : "-"}
               </FormText>
             </>
@@ -147,7 +148,7 @@ const PlanUnitItem: React.FC<OwnProps> = ({ areaArchived, planUnit }) => {
               </FormTextTitle>
               <FormText>
                 {!isEmptyValue(planUnit.section_area)
-                  ? `${formatNumber(planUnit.section_area)} m²`
+                  ? `${formatIntegerNumber(planUnit.section_area)} m²`
                   : "-"}
               </FormText>
             </>

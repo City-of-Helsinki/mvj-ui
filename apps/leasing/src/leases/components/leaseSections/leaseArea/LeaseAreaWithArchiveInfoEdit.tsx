@@ -25,7 +25,7 @@ import {
 } from "@/leases/helpers";
 import {
   formatDate,
-  formatNumber,
+  formatIntegerNumber,
   getFieldAttributes,
   getFieldOptions,
   getLabelOfOption,
@@ -179,7 +179,7 @@ const LeaseAreaWithArchiveInfoEdit = ({
                 )}
               >
                 <CollapseHeaderSubtitle>
-                  {formatNumber(savedArea.area) || "-"} m<sup>2</sup>
+                  {formatIntegerNumber(savedArea.area) || "-"} m<sup>2</sup>
                 </CollapseHeaderSubtitle>
               </Authorization>
             </Column>

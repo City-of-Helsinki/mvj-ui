@@ -116,6 +116,7 @@ export const LeaseInvoicingReportPaths = {
  */
 export const LeaseReportsFormatOptions = {
   AREA: "area",
+  INTEGER_AREA: "integer_area",
   BOLD: "bold",
   BOLD_MONEY: "bold_money",
   BOOLEAN: "boolean",

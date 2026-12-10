@@ -25,7 +25,7 @@ import { getFullAddress } from "@/leases/helpers";
 import { getUiDataLeaseKey } from "@/uiData/helpers";
 import {
   formatDate,
-  formatNumber,
+  formatIntegerNumber,
   getLabelOfOption,
   isEmptyValue,
   isFieldAllowedToRead,
@@ -173,7 +173,7 @@ const ConstructabilityItem: React.FC<Props> = ({
             >
               <CollapseHeaderSubtitle>
                 {!isEmptyValue(area.area)
-                  ? `${formatNumber(area.area)} m²`
+                  ? `${formatIntegerNumber(area.area)} m²`
                   : "-"}
                 {area.location
                   ? ` / ${getLabelOfOption(locationOptions, area.location) || ""}`

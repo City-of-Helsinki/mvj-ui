@@ -27,7 +27,7 @@ import {
 } from "@/leases/enums";
 import { getUiDataLeaseKey } from "@/uiData/helpers";
 import {
-  formatNumber,
+  formatIntegerNumber,
   getFieldOptions,
   getLabelOfOption,
   getSearchQuery,
@@ -198,7 +198,7 @@ const LeaseArea: React.FC<Props> = ({ area }: Props) => {
               </FormTextTitle>
               <FormText>
                 {!isEmptyValue(area.area)
-                  ? `${formatNumber(area.area)} m²`
+                  ? `${formatIntegerNumber(area.area)} m²`
                   : "-"}
               </FormText>
             </>

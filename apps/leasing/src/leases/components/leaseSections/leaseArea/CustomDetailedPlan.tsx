@@ -17,6 +17,7 @@ import {
 import { getUiDataLeaseKey } from "@/uiData/helpers";
 import {
   formatDate,
+  formatIntegerNumber,
   formatNumber,
   getFieldOptions,
   getLabelOfOption,
@@ -135,7 +136,7 @@ const CustomDetailedPlan: React.FC<OwnProps> = ({
               </FormTextTitle>
               <FormText>
                 {!isEmptyValue(customDetailedPlan.area)
-                  ? `${formatNumber(customDetailedPlan.area)} m²`
+                  ? `${formatIntegerNumber(customDetailedPlan.area)} m²`
                   : "-"}
               </FormText>
             </>
@@ -273,7 +274,7 @@ const CustomDetailedPlan: React.FC<OwnProps> = ({
               </FormTextTitle>
               <FormText>
                 {!isEmptyValue(customDetailedPlan.rent_build_permission)
-                  ? `${formatNumber(customDetailedPlan.rent_build_permission)} k-m²`
+                  ? `${formatIntegerNumber(customDetailedPlan.rent_build_permission)} k-m²`
                   : "-"}
               </FormText>
             </>

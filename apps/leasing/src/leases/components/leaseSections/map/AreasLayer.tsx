@@ -5,7 +5,7 @@ import LeafletGeoJSONLayer from "@/components/map/LeafletGeoJSONLayer";
 import { addSvgTextPattern } from "@/components/map/svgTextPattern";
 import useGeoJsonFeatureInteractions from "@/components/map/useGeoJsonFeatureInteractions";
 import { LeaseAreaState } from "@/leases/enums";
-import { formatNumber, getLabelOfOption } from "@/util/helpers";
+import { formatIntegerNumber, getLabelOfOption } from "@/util/helpers";
 import { html } from "@/util/html";
 import type { LeafletGeoJson } from "types";
 
@@ -50,7 +50,7 @@ const AreasLayer = ({
         </p>
         <p>
           <strong>Kokonaisala:</strong>
-          ${area || area === 0 ? `${formatNumber(area)} m²` : ""}
+          ${area || area === 0 ? `${formatIntegerNumber(area)} m²` : ""}
         </p>
         <p>
           <strong>Sijainti:</strong>

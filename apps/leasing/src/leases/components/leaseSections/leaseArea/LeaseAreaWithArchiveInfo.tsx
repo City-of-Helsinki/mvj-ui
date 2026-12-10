@@ -20,7 +20,7 @@ import { getFullAddress } from "@/leases/helpers";
 import { getUiDataLeaseKey } from "@/uiData/helpers";
 import {
   formatDate,
-  formatNumber,
+  formatIntegerNumber,
   getFieldOptions,
   getLabelOfOption,
   isFieldAllowedToRead,
@@ -109,7 +109,7 @@ const LeaseAreaWithArchiveInfo: React.FC<Props> = ({
               )}
             >
               <CollapseHeaderSubtitle>
-                {formatNumber(area.area) || "-"} m<sup>2</sup>
+                {formatIntegerNumber(area.area) || "-"} m<sup>2</sup>
               </CollapseHeaderSubtitle>
             </Authorization>
           </Column>
