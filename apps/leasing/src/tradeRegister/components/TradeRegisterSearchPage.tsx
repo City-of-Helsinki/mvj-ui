@@ -90,7 +90,6 @@ const TradeRegisterSearchPage: React.FC = () => {
   return (
     <PageContainer>
       <Row>
-        <Column small={12} medium={6} large={8}></Column>
         <Column small={12} medium={6} large={4}>
           <Search
             onSearch={handleSearchChange}
