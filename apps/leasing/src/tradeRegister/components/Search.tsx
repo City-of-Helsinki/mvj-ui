@@ -1,14 +1,8 @@
 import React, { memo } from "react";
 import { Row, Column } from "@/components/grid/Grid";
 import { Form, Field } from "react-final-form";
-import Button from "@/components/button/Button";
-import FormField from "@/components/form/final-form/FormField";
-import SearchInputColumn from "@/components/search/SearchInputColumn";
-import SearchLabel from "@/components/search/SearchLabel";
-import SearchLabelColumn from "@/components/search/SearchLabelColumn";
+import { Button, ButtonVariant, TextInput } from "hds-react";
 import SearchRow from "@/components/search/SearchRow";
-import { FieldTypes } from "@/enums";
-import { ButtonColors } from "@/components/enums";
 
 type Props = {
   onSearch: (values: Record<string, any>) => void;
@@ -26,47 +20,37 @@ const Search: React.FC<Props> = ({ onSearch, initialValues }) => {
       initialValues={initialValues}
       render={({ handleSubmit }) => (
         <form onSubmit={handleSubmit}>
-          <Row>
-            <Column small={12}>
-              <SearchRow
-                style={{
-                  marginBottom: 15,
-                }}
+          <SearchRow style={{ marginBottom: 15 }}>
+            <Row>
+              <Column small={9}>
+                <Field name="business_id">
+                  {({
+                    input: { value, onBlur, onChange, onFocus },
+                    meta: { invalid },
+                  }) => (
+                    <TextInput
+                      id="business_id"
+                      label="Y-tunnus"
+                      value={value || ""}
+                      onBlur={onBlur}
+                      onChange={onChange}
+                      onFocus={onFocus}
+                      invalid={invalid}
+                      style={{ width: "100%" }}
+                    />
+                  )}
+                </Field>
+              </Column>
+              <Column
+                small={3}
+                style={{ display: "flex", alignItems: "flex-end" }}
               >
-                <SearchLabelColumn
-                  style={{
-                    width: "unset",
-                    marginRight: 10,
-                  }}
-                >
-                  <SearchLabel>Y-tunnus</SearchLabel>
-                </SearchLabelColumn>
-                <SearchInputColumn>
-                  <Field name="business_id">
-                    {({ input }) => (
-                      <FormField
-                        {...input}
-                        autoBlur
-                        disableDirty
-                        fieldAttributes={{
-                          label: "Y-tunnus",
-                          type: FieldTypes.STRING,
-                          read_only: false,
-                        }}
-                        invisibleLabel
-                        name="business_id"
-                      />
-                    )}
-                  </Field>
-                </SearchInputColumn>
-                <Button
-                  className={`${ButtonColors.SUCCESS} no-margin-right`}
-                  type="submit"
-                  text="Hae"
-                />
-              </SearchRow>
-            </Column>
-          </Row>
+                <Button variant={ButtonVariant.Primary} type="submit">
+                  Hae
+                </Button>
+              </Column>
+            </Row>
+          </SearchRow>
         </form>
       )}
     />
