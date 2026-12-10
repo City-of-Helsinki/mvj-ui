@@ -11,13 +11,17 @@ type CollectionStageField =
  * Collection note stages that utilize sent date field
  */
 export const stagesWithSentDate: CollectionStageOption[] = [
-  CollectionStageOptions.RISK_OF_DEMOLITION,
-  CollectionStageOptions.RISK_OF_DEMOLITION_AND_LITIGATION,
+  CollectionStageOptions.RISK_OF_RESCISSION,
+  CollectionStageOptions.RISK_OF_RESCISSION_AND_LITIGATION,
   CollectionStageOptions.RISK_OF_LITIGATION,
   CollectionStageOptions.RISK_OF_TERMINATION_AND_LITIGATION,
   CollectionStageOptions.SIMPLE_PAYMENT_REMINDER,
   CollectionStageOptions.PAYMENT_DEMAND,
   CollectionStageOptions.BANKRUPTCY_OR_REORGANIZATION,
+  CollectionStageOptions.TRANSFER_TO_LEGAL_SERVICES,
+  CollectionStageOptions.CONTRACT_PENALTY_PAYMENT_DEMAND,
+  CollectionStageOptions.ADMINISTRATIVE_PENALTY_PAYMENT_DEMAND,
+  CollectionStageOptions.PURCHASE_PRICE_PAYMENT_DEMAND,
 ];
 
 /**

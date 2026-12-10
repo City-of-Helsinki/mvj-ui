@@ -41,8 +41,8 @@ export const CollectionNoteFieldTitles = {
  * Collection note stage enumerable.
  */
 export const CollectionStageOptions = {
-  RISK_OF_DEMOLITION: "risk_of_demolition",
-  RISK_OF_DEMOLITION_AND_LITIGATION: "risk_of_demolition_and_litigation",
+  RISK_OF_RESCISSION: "risk_of_rescission",
+  RISK_OF_RESCISSION_AND_LITIGATION: "risk_of_rescission_and_litigation",
   RISK_OF_LITIGATION: "risk_of_litigation",
   RISK_OF_TERMINATION_AND_LITIGATION: "risk_of_termination_and_litigation",
   SIMPLE_PAYMENT_REMINDER: "simple_payment_reminder",
@@ -54,4 +54,9 @@ export const CollectionStageOptions = {
   DISTRAINT_NOTICE: "distraint_notice",
   NOTICE: "notice",
   COMPLAINT_OR_OTHER_OBSTRUCTION: "complaint_or_other_obstruction",
+  TRANSFER_TO_LEGAL_SERVICES: "transfer_to_legal_services",
+  CONTRACT_PENALTY_PAYMENT_DEMAND: "contract_penalty_payment_demand",
+  ADMINISTRATIVE_PENALTY_PAYMENT_DEMAND:
+    "administrative_penalty_payment_demand",
+  PURCHASE_PRICE_PAYMENT_DEMAND: "purchase_price_payment_demand",
 } as const;
