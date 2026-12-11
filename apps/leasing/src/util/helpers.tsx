@@ -280,7 +280,9 @@ export const formatNumber = (
     : "";
 
 export const formatIntegerNumber = (x: any): string =>
-  !isEmptyValue(x) ? formatNumberWithThousandSeparator(parseInt(x, 10)) : "";
+  !isEmptyValue(x)
+    ? formatNumberWithThousandSeparator(Number.parseInt(x, 10))
+    : "";
 
 /**
  * Test is is possible to convert string to a decimal number
