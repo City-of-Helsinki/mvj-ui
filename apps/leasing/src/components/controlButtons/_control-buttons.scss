@@ -1,4 +1,5 @@
 @use "foundation-sites/scss/foundation" as *;
+@use "hds-design-tokens/lib/all" as hds;
 @use "../../styles/variables";
 @use "../../styles/mixins";
 
@@ -53,9 +54,8 @@
 }
 
 .control-button-bar {
-  background-color: variables.$light-gray;
+  background-color: hds.$color-silver-light;
   width: 100%;
-  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.2);
 
   &__wrapper {
     display: flex;

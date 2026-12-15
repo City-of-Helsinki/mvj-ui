@@ -1,5 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import classNames from "classnames";
+import { IconAlertCircleFill, IconSize } from "hds-react";
 import { Row, Column } from "@/components/grid/Grid";
 import AccordionIcon from "@/components/icons/AccordionIcon";
 import ArchiveButton from "@/components/form/ArchiveButton";
@@ -212,7 +213,11 @@ const Collapse: React.FC<Props> = ({
           </Row>
           <div className="collapse__header_button-wrapper">
             {!isOpen && hasErrors && (
-              <span className="collapse__header_error-badge" />
+              <IconAlertCircleFill
+                className="collapse__header_error-badge"
+                aria-label="Virhe"
+                size={IconSize.Small}
+              />
             )}
 
             {onAttach && <AttachButton onClick={onAttach} />}

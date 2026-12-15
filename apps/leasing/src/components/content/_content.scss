@@ -387,6 +387,12 @@
   }
 }
 
+.content__page-container.with-control-bar-and-tabs
+  > [role="tabpanel"]
+  > .content-container {
+  padding-top: rem-calc(23px);
+}
+
 .content-container {
   position: relative;
   font-family: variables.$font-family-source;

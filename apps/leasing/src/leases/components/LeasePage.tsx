@@ -32,8 +32,8 @@ import SingleLeaseMap from "./leaseSections/map/SingleLeaseMap";
 import Summary from "./leaseSections/summary/Summary";
 import SummaryEdit from "./leaseSections/summary/SummaryEdit";
 import Tabs from "@/components/tabs/Tabs";
-import TabPane from "@/components/tabs/TabPane";
 import TabContent from "@/components/tabs/TabContent";
+import TabPane from "@/components/tabs/TabPane";
 import TenantsEdit from "./leaseSections/tenant/TenantsEdit";
 import Tenants from "./leaseSections/tenant/Tenants";
 import ErrorPage from "@/errorPage/ErrorPage";
@@ -1235,7 +1235,7 @@ const LeasePage: React.FC = () => {
     });
   };
 
-  const handleTabClick = (tabId: string) => {
+  const handleTabClick = (tabId: number) => {
     const query = getUrlParams(search);
     query.tab = tabId;
     return navigate({ ...location, search: getSearchQuery(query) });
@@ -1300,6 +1300,96 @@ const LeasePage: React.FC = () => {
       </PageContainer>
     );
   if (isEmpty(currentLease) || currentLease.id !== leaseId) return null;
+  const leaseTabs = [
+    {
+      label: "Yhteenveto",
+      allow: true,
+      isDirty: summaryFormState.dirty,
+      hasError: isSaveClicked && !summaryFormState.valid,
+    },
+    {
+      label: "Vuokra-alue",
+      allow: isFieldAllowedToRead(
+        leaseAttributes,
+        LeaseAreasFieldPaths.LEASE_AREAS,
+      ),
+      isDirty: leaseAreasFormState.dirty,
+      hasError: isSaveClicked && !leaseAreasFormState.valid,
+    },
+    {
+      label: "Vuokralaiset",
+      allow: isFieldAllowedToRead(
+        leaseAttributes,
+        LeaseTenantsFieldPaths.TENANTS,
+      ),
+      isDirty: tenantsFormState.dirty,
+      hasError: isSaveClicked && !tenantsFormState.valid,
+    },
+    {
+      label: "Vuokrat",
+      allow:
+        isFieldAllowedToRead(leaseAttributes, LeaseRentsFieldPaths.RENTS) ||
+        isFieldAllowedToRead(
+          leaseAttributes,
+          LeaseBasisOfRentsFieldPaths.BASIS_OF_RENTS,
+        ),
+      isDirty: rentsFormState.dirty || basisOfRentsFormState.dirty,
+      hasError:
+        isSaveClicked &&
+        (!rentsFormState.valid ||
+          !rentCalculatorFormState.valid ||
+          !basisOfRentsFormState.valid),
+    },
+    {
+      label: "Päätökset ja sopimukset",
+      allow:
+        isFieldAllowedToRead(
+          leaseAttributes,
+          LeaseDecisionsFieldPaths.DECISIONS,
+        ) ||
+        isFieldAllowedToRead(
+          leaseAttributes,
+          LeaseContractsFieldPaths.CONTRACTS,
+        ) ||
+        isFieldAllowedToRead(
+          leaseAttributes,
+          LeaseInspectionsFieldPaths.INSPECTIONS,
+        ),
+      isDirty:
+        contractsFormState.dirty ||
+        decisionsFormState.dirty ||
+        inspectionsFormState.dirty,
+      hasError:
+        isSaveClicked &&
+        (!contractsFormState.valid ||
+          !decisionsFormState.valid ||
+          !inspectionsFormState.valid),
+    },
+    {
+      label: "Rakentamiskelpoisuus",
+      allow: isFieldAllowedToRead(
+        leaseAttributes,
+        LeaseAreasFieldPaths.LEASE_AREAS,
+      ),
+      isDirty: constructabilityFormState.dirty,
+      hasError: isSaveClicked && !constructabilityFormState.valid,
+    },
+    {
+      label: "Laskutus",
+      allow: hasPermissions(usersPermissions, UsersPermissions.VIEW_INVOICE),
+    },
+    {
+      label: "Kartta",
+      allow: isMethodAllowed(leaseMethods, Methods.GET),
+    },
+    {
+      label: "Muutoshistoria",
+      allow: isMethodAllowed(leaseMethods, Methods.GET),
+    },
+  ];
+  const selectedTabIndex = leaseTabs[activeTab]?.allow
+    ? leaseTabs.slice(0, activeTab).filter((tab) => tab.allow).length
+    : -1;
   return (
     <FullWidthContainer>
       <PageNavigationWrapper>
@@ -1347,99 +1437,8 @@ const LeasePage: React.FC = () => {
         <Tabs
           active={activeTab}
           isEditMode={isEditMode}
-          tabs={[
-            {
-              label: "Yhteenveto",
-              allow: true,
-              isDirty: summaryFormState.dirty,
-              hasError: isSaveClicked && !summaryFormState.valid,
-            },
-            {
-              label: "Vuokra-alue",
-              allow: isFieldAllowedToRead(
-                leaseAttributes,
-                LeaseAreasFieldPaths.LEASE_AREAS,
-              ),
-              isDirty: leaseAreasFormState.dirty,
-              hasError: isSaveClicked && !leaseAreasFormState.valid,
-            },
-            {
-              label: "Vuokralaiset",
-              allow: isFieldAllowedToRead(
-                leaseAttributes,
-                LeaseTenantsFieldPaths.TENANTS,
-              ),
-              isDirty: tenantsFormState.dirty,
-              hasError: isSaveClicked && !tenantsFormState.valid,
-            },
-            {
-              label: "Vuokrat",
-              allow:
-                isFieldAllowedToRead(
-                  leaseAttributes,
-                  LeaseRentsFieldPaths.RENTS,
-                ) ||
-                isFieldAllowedToRead(
-                  leaseAttributes,
-                  LeaseBasisOfRentsFieldPaths.BASIS_OF_RENTS,
-                ),
-              isDirty: rentsFormState.dirty || basisOfRentsFormState.dirty,
-              hasError:
-                isSaveClicked &&
-                (!rentsFormState.valid ||
-                  !rentCalculatorFormState.valid ||
-                  !basisOfRentsFormState.valid),
-            },
-            {
-              label: "Päätökset ja sopimukset",
-              allow:
-                isFieldAllowedToRead(
-                  leaseAttributes,
-                  LeaseDecisionsFieldPaths.DECISIONS,
-                ) ||
-                isFieldAllowedToRead(
-                  leaseAttributes,
-                  LeaseContractsFieldPaths.CONTRACTS,
-                ) ||
-                isFieldAllowedToRead(
-                  leaseAttributes,
-                  LeaseInspectionsFieldPaths.INSPECTIONS,
-                ),
-              isDirty:
-                contractsFormState.dirty ||
-                decisionsFormState.dirty ||
-                inspectionsFormState.dirty,
-              hasError:
-                isSaveClicked &&
-                (!contractsFormState.valid ||
-                  !decisionsFormState.valid ||
-                  !inspectionsFormState.valid),
-            },
-            {
-              label: "Rakentamiskelpoisuus",
-              allow: isFieldAllowedToRead(
-                leaseAttributes,
-                LeaseAreasFieldPaths.LEASE_AREAS,
-              ),
-              isDirty: constructabilityFormState.dirty,
-              hasError: isSaveClicked && !constructabilityFormState.valid,
-            },
-            {
-              label: "Laskutus",
-              allow: hasPermissions(
-                usersPermissions,
-                UsersPermissions.VIEW_INVOICE,
-              ),
-            },
-            {
-              label: "Kartta",
-              allow: isMethodAllowed(leaseMethods, Methods.GET),
-            },
-            {
-              label: "Muutoshistoria",
-              allow: isMethodAllowed(leaseMethods, Methods.GET),
-            },
-          ]}
+          stretch
+          tabs={leaseTabs}
           onTabClick={handleTabClick}
         />
       </PageNavigationWrapper>
@@ -1468,7 +1467,7 @@ const LeasePage: React.FC = () => {
           onClose={toggleCommentPanel}
         />
 
-        <TabContent active={activeTab}>
+        <TabContent active={activeTab} selectedIndex={selectedTabIndex}>
           <TabPane>
             <ContentContainer>
               {isEditMode ? (

@@ -1,109 +1,55 @@
 @use "foundation-sites/scss/foundation" as *;
+@use "hds-design-tokens/lib/all" as hds;
 @use "../../styles/variables";
-@use "../../styles/mixins";
 
-.tabs {
-  background-color: variables.$light-gray;
-  width: 100%;
-  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.2);
+.hds-page-tabs {
+  background-color: hds.$color-silver-light;
+  box-shadow: 0 4px 4px -4px rgba(0, 0, 0, 0.2);
 
-  &__wrapper {
-    width: 100%;
+  > div {
+    max-width: calc(#{variables.$content-max-width} - #{rem-calc(40px)});
+    width: calc(100% - #{rem-calc(40px)});
+    box-sizing: border-box;
     margin: 0 auto;
-    max-width: variables.$content-max-width;
-    padding: rem-calc(0 20px);
+    background-color: hds.$color-white;
+    box-shadow: 0 -1px 3px -1px rgba(0, 0, 0, 0.1);
   }
 
-  ul {
-    margin: 0;
+  // Tabs fill spare width, and shrink to a small padding before the list scrolls.
+  // HDS sets the list width inline, hence !important.
+  &--stretch > div {
+    --tab-min-width: 0;
+    --tab-spacing: 8px;
 
-    > li {
-      float: none;
-      color: variables.$black;
-      background: variables.$light-gray;
-      display: inline-block;
-      vertical-align: top;
-      height: rem-calc(40px);
-
-      > a {
-        @include mixins.transition(none);
-
-        color: variables.$black !important;
-        text-decoration: none !important;
-        font-size: rem-calc(14px);
-        font-weight: 600;
-        padding: 0;
-        display: flex;
-        height: 40px;
-        align-items: center;
-        position: relative;
-        border: 2px solid variables.$light-gray;
-
-        &:focus {
-          border-color: variables.$blue !important;
-          outline: none;
-          border-style: dotted;
-        }
-
-        &:hover {
-          background-color: variables.$light-gray-secondary;
-          border-color: variables.$light-gray-secondary !important;
-        }
-      }
+    [role="tablist"] {
+      display: flex;
+      width: max-content !important;
+      min-width: 100%;
     }
-    > li.is-active {
-      background: variables.$white !important;
 
-      > a {
-        border-color: variables.$white;
-
-        &:hover {
-          background: variables.$white;
-          border-color: variables.$white !important;
-        }
-      }
+    [role="tab"] {
+      flex: 1 0 auto;
     }
   }
 
-  &__label {
-    padding: rem-calc(0 23px);
+  &__error,
+  &__dirty {
+    flex: none;
+    margin-left: 4px;
   }
 
-  &__error-badge {
-    background-image: url(/assets/icons/icon_error.svg);
-    height: 14px;
-    width: 14px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: 50%;
-    right: 3px;
-    top: calc(50% - 7px);
-    position: absolute;
-    z-index: 1;
+  &__error {
+    color: hds.$color-error;
   }
 
-  &__dirty-badge {
-    background-image: url(/assets/icons/icon_unsaved.svg);
-    height: 14px;
-    width: 14px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: 50%;
-    right: 3px;
-    top: calc(50% - 7px);
-    position: absolute;
-    z-index: 1;
-  }
-
-  &__content {
-    &_pane-container {
-      visibility: hidden;
-      max-height: 0;
-
-      &.active {
-        visibility: visible;
-        max-height: none;
-      }
-    }
+  &__dirty {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    padding: 3px;
+    border-radius: 50%;
+    background-color: hds.$color-info;
+    background-clip: content-box;
   }
 }

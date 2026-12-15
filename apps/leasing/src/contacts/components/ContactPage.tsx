@@ -355,6 +355,36 @@ const ContactPageView: React.FC<{
       </PageContainerHds>
     );
 
+  const tabs = [
+    {
+      label: "Perustiedot",
+      allow: true,
+      isDirty: isTabDirty(0),
+      hasError: isSaveClicked && !isContactFormValid,
+    },
+    {
+      label: "Kaupparekisteri",
+      allow:
+        hasPermissions(usersPermissions, UsersPermissions.VIEW_INVOICE) &&
+        !!contact.business_id &&
+        contact.type !== ContactTypes.PERSON,
+    },
+    {
+      label: "Asiakastieto",
+      allow: hasPermissions(
+        usersPermissions,
+        UsersPermissions.VIEW_CREDITDECISION,
+      ),
+    },
+    {
+      label: "Muutoshistoria",
+      allow: hasPermissions(usersPermissions, UsersPermissions.VIEW_CONTACT),
+    },
+  ];
+  const selectedTabIndex = tabs[activeTab]?.allow
+    ? tabs.slice(0, activeTab).filter((tab) => tab.allow).length
+    : -1;
+
   return (
     <>
       <PageNavigationWrapper>
@@ -393,38 +423,7 @@ const ContactPageView: React.FC<{
         <Tabs
           active={activeTab}
           isEditMode={isEditMode}
-          tabs={[
-            {
-              label: "Perustiedot",
-              allow: true,
-              isDirty: isTabDirty(0),
-              hasError: isSaveClicked && !isContactFormValid,
-            },
-            {
-              label: "Kaupparekisteri",
-              allow:
-                hasPermissions(
-                  usersPermissions,
-                  UsersPermissions.VIEW_INVOICE,
-                ) &&
-                !!contact.business_id &&
-                contact.type !== ContactTypes.PERSON,
-            },
-            {
-              label: "Asiakastieto",
-              allow: hasPermissions(
-                usersPermissions,
-                UsersPermissions.VIEW_CREDITDECISION,
-              ),
-            },
-            {
-              label: "Muutoshistoria",
-              allow: hasPermissions(
-                usersPermissions,
-                UsersPermissions.VIEW_CONTACT,
-              ),
-            },
-          ]}
+          tabs={tabs}
           onTabClick={handleTabClick}
         />
       </PageNavigationWrapper>
@@ -449,6 +448,7 @@ const ContactPageView: React.FC<{
         <ContactPageContent
           form={form}
           activeTab={activeTab}
+          selectedTabIndex={selectedTabIndex}
           setTabDirty={setTabDirty}
           isEditMode={isEditMode}
           contact={contact}
@@ -465,6 +465,7 @@ const ContactPageContent: React.FC<{
   form: FormApi<Contact>;
   setTabDirty: SetTabDirtyFunction;
   activeTab: number;
+  selectedTabIndex: number;
   isEditMode: boolean;
   contact: Contact;
   contactId: string;
@@ -474,6 +475,7 @@ const ContactPageContent: React.FC<{
   form,
   setTabDirty,
   activeTab,
+  selectedTabIndex,
   isEditMode,
   contact,
   contactId,
@@ -481,7 +483,7 @@ const ContactPageContent: React.FC<{
   usersPermissions,
 }) => {
   return (
-    <TabContent active={activeTab}>
+    <TabContent active={activeTab} selectedIndex={selectedTabIndex}>
       <TabPane>
         <ContentContainerHds>
           <Title
