@@ -1,64 +1,83 @@
-import React, { PureComponent } from "react";
+import React, { useRef } from "react";
 import classNames from "classnames";
-import Authorization from "@/components/authorization/Authorization";
-type Props = {
-  active: number | null | undefined;
-  className?: string;
-  isEditMode?: boolean;
-  onTabClick: (...args: Array<any>) => any;
-  tabs: Array<any>;
+import { IconAlertCircleFill, IconSize, Tabs as HdsTabs } from "hds-react";
+
+type Tab = {
+  label: string;
+  allow: boolean;
+  isDirty?: boolean;
+  hasError?: boolean;
 };
 
-class Tabs extends PureComponent<Props> {
-  render() {
-    const { active, className, isEditMode, onTabClick, tabs } = this.props;
-    return (
-      <div className={classNames("tabs", className)}>
-        <div className="tabs__wrapper">
-          <ul>
-            {tabs.map((tab, i) => {
-              const handleTabClick = () => {
-                onTabClick(i);
-              };
+type Props = {
+  active: number | string | null | undefined;
+  isEditMode?: boolean;
+  onTabClick: (tab: number) => void;
+  stretch?: boolean;
+  tabs: Tab[];
+};
 
-              const handleKeyDown = (e: any) => {
-                if (e.keyCode === 13) {
-                  e.preventDefault();
-                  handleTabClick();
-                }
-              };
+const Tabs = ({ active, isEditMode, onTabClick, stretch, tabs }: Props) => {
+  const activeIndex = Number(active);
+  const shownIndex = useRef(activeIndex);
+  const remounts = useRef(0);
 
-              return (
-                <Authorization key={i} allow={tab.allow}>
-                  <li
-                    className={classNames({
-                      "is-active": Number(active) === i,
-                    })}
-                  >
-                    <a
-                      aria-selected={Number(active) === i}
-                      aria-label={tab.label}
-                      onClick={handleTabClick}
-                      onKeyDown={handleKeyDown}
-                      tabIndex={0}
-                    >
-                      <span className="tabs__label">{tab.label}</span>
-                      {isEditMode && tab.hasError && (
-                        <span className="tabs__error-badge" />
-                      )}
-                      {isEditMode && tab.isDirty && !tab.hasError && (
-                        <span className="tabs__dirty-badge" />
-                      )}
-                    </a>
-                  </li>
-                </Authorization>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
-    );
+  // HDS reads initiallyActiveTab only on mount, remount when the URL changes
+  // without a click (e.g. browser back). Clicks already select the tab in HDS.
+  if (!Object.is(shownIndex.current, activeIndex)) {
+    shownIndex.current = activeIndex;
+    remounts.current += 1;
   }
-}
+
+  const visibleTabs = tabs
+    .map((tab, index) => ({ ...tab, index }))
+    .filter((tab) => tab.allow);
+  const selectedIndex = visibleTabs.findIndex(
+    (tab) => tab.index === activeIndex,
+  );
+  const visibleTabKey = visibleTabs.map((tab) => tab.index).join("-");
+
+  return (
+    <div
+      className={classNames("hds-page-tabs", {
+        "hds-page-tabs--stretch": stretch,
+      })}
+    >
+      <HdsTabs
+        key={`${remounts.current}-${visibleTabKey}`}
+        initiallyActiveTab={selectedIndex}
+      >
+        <HdsTabs.TabList>
+          {visibleTabs.map((tab) => (
+            <HdsTabs.Tab
+              key={tab.index}
+              onClick={() => {
+                shownIndex.current = tab.index;
+                onTabClick(tab.index);
+              }}
+            >
+              {tab.label}
+              {isEditMode && tab.hasError && (
+                <IconAlertCircleFill
+                  className="hds-page-tabs__error"
+                  aria-label="Virhe"
+                  size={IconSize.Small}
+                />
+              )}
+              {isEditMode && tab.isDirty && !tab.hasError && (
+                <i
+                  className="hds-page-tabs__dirty"
+                  aria-label="Tallentamattomia muutoksia"
+                  title="Tallentamattomia muutoksia"
+                />
+              )}
+            </HdsTabs.Tab>
+          ))}
+        </HdsTabs.TabList>
+        {null}
+      </HdsTabs>
+    </div>
+  );
+};
 
 export default Tabs;

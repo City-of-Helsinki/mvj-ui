@@ -1,4 +1,5 @@
 @use "foundation-sites/scss/foundation" as *;
+@use "hds-design-tokens/lib/all" as hds;
 @use "../../styles/variables";
 @use "../../styles/mixins";
 
@@ -68,13 +69,7 @@
     }
 
     .collapse__header_error-badge {
-      background-image: url(/assets/icons/icon_error.svg);
-      height: 14px;
-      width: 14px;
-      display: inline-block;
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: 50%;
+      color: hds.$color-error;
     }
 
     .collapse__header_subtitle {
