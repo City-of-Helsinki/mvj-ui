@@ -106,6 +106,18 @@ const decision = {
   ],
 };
 
+const expectInvoiceItemFieldOrder = () => {
+  const fields = ["Laskurivin tyyppi", "Summa (€)", "Selite", "Lisäselite"].map(
+    (label) => screen.getByLabelText(label),
+  );
+  for (let index = 0; index < fields.length - 1; index++) {
+    expect(
+      fields[index].compareDocumentPosition(fields[index + 1]) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  }
+};
+
 describe("backend-valued contract conventions", () => {
   it.each([false, true])(
     "gates schedule review actions with permission %s",
@@ -114,6 +126,7 @@ describe("backend-valued contract conventions", () => {
         id: "schedule-1",
         recipientPartyIndex: "73",
         status: "pending_approval",
+        billTextPreview: "Preview header",
         allInstallmentInvoicesSent: false,
         installments: [
           {
@@ -123,7 +136,14 @@ describe("backend-valued contract conventions", () => {
             installmentTotal: "1",
             dueDate: "01.12.2026",
             type: "land_use_compensation",
-            items: [],
+            items: [
+              {
+                itemType: "land_use_compensation",
+                description: "Compensation",
+                lineText: "Maankäyttökorvaus, erä 1/1",
+                amountExcludingVat: "100",
+              },
+            ],
           },
         ],
       };
@@ -149,6 +169,13 @@ describe("backend-valued contract conventions", () => {
         screen.getByRole("button", { name: "Avaa laskun tiedot" }),
       );
       expect(screen.getByLabelText("Eräpäivä")).toBeTruthy();
+      expect(
+        (screen.getByLabelText("Otsikkotiedot") as HTMLTextAreaElement).value,
+      ).toBe("Preview header");
+      const lineText = screen.getByLabelText("Lisäselite") as HTMLInputElement;
+      expect(lineText.value).toBe("Maankäyttökorvaus, erä 1/1");
+      expect(lineText.maxLength).toBe(70);
+      expectInvoiceItemFieldOrder();
       if (!canReviewSchedules) {
         expect(
           screen.queryByRole("button", {
@@ -247,11 +274,19 @@ describe("backend-valued contract conventions", () => {
             installmentTotal: "1",
             dueDate: "",
             invoiceNumber: 1_000_000_000,
+            billText: "Saved header\nSecond line",
             type: "land_use_compensation",
             status: "waiting_to_be_sent",
             totalAmount: "",
             remainingAmount: "",
-            invoiceItems: [],
+            invoiceItems: [
+              {
+                description: "Compensation",
+                lineText: "Maankäyttökorvaus, erä 1/1",
+                itemType: "land_use_compensation",
+                amountExcludingVat: "100",
+              },
+            ],
           },
         ],
       },
@@ -267,6 +302,13 @@ describe("backend-valued contract conventions", () => {
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Avaa laskun tiedot" }));
+    expect(
+      (screen.getByLabelText("Otsikkotiedot") as HTMLTextAreaElement).value,
+    ).toBe("Saved header\nSecond line");
+    const lineText = screen.getByLabelText("Lisäselite") as HTMLInputElement;
+    expect(lineText.value).toBe("Maankäyttökorvaus, erä 1/1");
+    expect(lineText.maxLength).toBe(70);
+    expectInvoiceItemFieldOrder();
     expect(
       (screen.getByLabelText("Laskunsaaja") as HTMLInputElement).value,
     ).toBe("-");

@@ -60,7 +60,11 @@ type AgreementSummaryResponse = {
     postal_code: string;
     city: string;
   }[];
-  preparers: { preparer: number; preparer_name: string }[];
+  preparers: {
+    preparer: number;
+    preparer_name: string;
+    preparer_email: string;
+  }[];
 };
 
 export type LandUseUserPermissions = {
@@ -293,6 +297,7 @@ type PaymentScheduleResponse = {
   increase_percentage: string | null;
   base_interest_rate: string | null;
   interest_margin: string | null;
+  bill_text_preview: string;
   installments: {
     id: number;
     installment_sequence_number: number;
@@ -305,6 +310,7 @@ type PaymentScheduleResponse = {
       id: number;
       item_type: PaymentScheduleItemTypeCode;
       description: string;
+      line_text: string;
       amount: string;
     }[];
   }[];
@@ -318,6 +324,7 @@ type InvoiceResponse = {
   installment_count_total: number;
   due_date: string | null;
   invoice_identifier: number;
+  bill_text: string;
   invoice_type: InvoiceTypeCode;
   status: InvoiceStatusCode;
   sent_at: string | null;
@@ -338,6 +345,7 @@ type InvoiceResponse = {
     id: number;
     item_type: InvoiceItemTypeCode;
     description: string;
+    line_text: string;
     amount: string;
   }[];
   payments: {
@@ -406,6 +414,8 @@ const mapAgreementSummaryToFormValues = (
       : [{ value: undefined }],
   valmistelijat: agreement.preparers.map((preparer) => ({
     value: String(preparer.preparer),
+    name: preparer.preparer_name,
+    email: preparer.preparer_email,
   })),
   osoitteet: agreement.addresses.map((address) => ({
     katuosoite: address.street_address,
@@ -1095,6 +1105,7 @@ export const getPaymentSchedule = async (
       korkoPeruskorko: toText(schedule.base_interest_rate),
       korkoMarginaali: toText(schedule.interest_margin),
       daysInYear: "365",
+      billTextPreview: schedule.bill_text_preview,
       installments: schedule.installments.map((installment) => ({
         id: String(installment.id),
         invoice: installment.invoice
@@ -1118,6 +1129,7 @@ export const getPaymentSchedule = async (
           id: String(item.id),
           itemType: item.item_type,
           description: item.description,
+          lineText: item.line_text,
           amountExcludingVat: item.amount,
         })),
       })),
@@ -1203,6 +1215,7 @@ const mapInvoice = (
   installmentTotal: String(invoice.installment_count_total),
   dueDate: parseIsoDateToFinnishDate(invoice.due_date),
   invoiceNumber: invoice.invoice_identifier,
+  billText: invoice.bill_text,
   type: invoice.invoice_type,
   status: invoice.status,
   sentAt: invoice.sent_at ?? undefined,
@@ -1224,6 +1237,7 @@ const mapInvoice = (
     id: String(item.id),
     itemType: item.item_type,
     description: item.description,
+    lineText: item.line_text,
     amountExcludingVat: item.amount,
   })),
   payments: invoice.payments.map((payment) => ({

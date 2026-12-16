@@ -18,7 +18,11 @@ import React, { useState } from "react";
 import { Field, Form } from "react-final-form";
 import { FieldArray } from "react-final-form-arrays";
 import { useLandUseMetadata } from "@/landUse/api/useLandUseMetadata";
-import { type Invoice, type InvoiceItem } from "@/landUse/options";
+import {
+  type Invoice,
+  type InvoiceItem,
+  type PaymentScheduleInstallmentItem,
+} from "@/landUse/options";
 import {
   getOptionsDisplayValue,
   readOnlyTextValue,
@@ -60,11 +64,11 @@ export type BillingScheduleInstallment = Pick<
   | "installmentTotal"
   | "dueDate"
   | "type"
-> & { id: string; items?: InvoiceItem[] };
+> & { id: string; items?: PaymentScheduleInstallmentItem[] };
 
 export type BillingSchedule = Pick<
   PaymentScheduleEntry,
-  "id" | "recipientPartyIndex" | "status"
+  "id" | "recipientPartyIndex" | "status" | "billTextPreview"
 > & {
   allInstallmentInvoicesSent: boolean;
   installments: BillingScheduleInstallment[];
@@ -82,6 +86,7 @@ export interface BillingInvoice extends Pick<
   | "installmentTotal"
   | "dueDate"
   | "invoiceNumber"
+  | "billText"
   | "type"
   | "status"
   | "sentAt"
@@ -514,6 +519,12 @@ const InvoiceTableRow: React.FC<InvoiceTableRowProps> = ({
                         </div>
                       </Fieldset>
                     )}
+                    <TextArea
+                      id={`landuse-billing-bill-text-${index}`}
+                      label="Otsikkotiedot"
+                      value={readOnlyTextValue(invoice.billText)}
+                      readOnly
+                    />
                     <div className="landuse-grid">
                       <div className="landuse-grid__column-12">
                         <Fieldset heading="Laskurivit">
@@ -534,31 +545,6 @@ const InvoiceTableRow: React.FC<InvoiceTableRowProps> = ({
                                         style={{ marginBottom: "0.5rem" }}
                                       >
                                         <div className="landuse-grid">
-                                          <div
-                                            className={
-                                              "landuse-grid__column-12"
-                                            }
-                                          >
-                                            <Field
-                                              name={`${invoiceItemFieldName}.description`}
-                                            >
-                                              {({
-                                                input: descriptionInput,
-                                              }) => (
-                                                <TextInput
-                                                  inputMode="text"
-                                                  id={`landuse-billing-invoice-row-description-${index}-${invoiceItemIndex}`}
-                                                  label="Selite"
-                                                  value={readOnlyTextValue(
-                                                    descriptionInput.value,
-                                                  )}
-
-                                                  readOnly
-                                                />
-                                              )}
-                                            </Field>
-                                          </div>
-
                                           <div className="landuse-grid__column-2">
                                             <Field
                                               name={`${invoiceItemFieldName}.itemType`}
@@ -586,13 +572,55 @@ const InvoiceTableRow: React.FC<InvoiceTableRowProps> = ({
                                                   id={`landuse-billing-invoice-row-amount-${index}-${invoiceItemIndex}`}
                                                   label="Summa (€)"
                                                   value={amountInput.value}
-
                                                   unit="€"
                                                   isEditMode={false}
                                                 />
                                               </div>
                                             )}
                                           </Field>
+
+                                          <div
+                                            className={
+                                              "landuse-grid__column-12"
+                                            }
+                                          >
+                                            <Field
+                                              name={`${invoiceItemFieldName}.description`}
+                                            >
+                                              {({
+                                                input: descriptionInput,
+                                              }) => (
+                                                <TextInput
+                                                  inputMode="text"
+                                                  id={`landuse-billing-invoice-row-description-${index}-${invoiceItemIndex}`}
+                                                  label="Selite"
+                                                  value={readOnlyTextValue(
+                                                    descriptionInput.value,
+                                                  )}
+
+                                                  readOnly
+                                                />
+                                              )}
+                                            </Field>
+                                          </div>
+
+                                          <div className="landuse-grid__column-12">
+                                            <Field
+                                              name={`${invoiceItemFieldName}.lineText`}
+                                            >
+                                              {({ input }) => (
+                                                <TextInput
+                                                  id={`landuse-billing-invoice-row-line-text-${index}-${invoiceItemIndex}`}
+                                                  label="Lisäselite"
+                                                  value={readOnlyTextValue(
+                                                    input.value,
+                                                  )}
+                                                  maxLength={70}
+                                                  readOnly
+                                                />
+                                              )}
+                                            </Field>
+                                          </div>
                                         </div>
                                       </Card>
                                     ),
@@ -898,6 +926,14 @@ const InvoiceReviewTable: React.FC<InvoiceReviewTableProps> = ({
                                       />
                                     </div>
                                   </div>
+                                  <TextArea
+                                    id={`landuse-billing-review-bill-text-${scheduleIndex}-${index}`}
+                                    label="Otsikkotiedot"
+                                    value={readOnlyTextValue(
+                                      schedule.billTextPreview,
+                                    )}
+                                    readOnly
+                                  />
                                   <Fieldset heading="Laskurivit">
                                     {installment.items?.length ? (
                                       installment.items.map(
@@ -911,16 +947,6 @@ const InvoiceReviewTable: React.FC<InvoiceReviewTableProps> = ({
                                               key={`${rowId}-${invoiceItemIndex}`}
                                               className="landuse-grid"
                                             >
-                                              <div className="landuse-grid__column-12">
-                                                <TextInput
-                                                  id={`landuse-billing-review-description-${scheduleIndex}-${index}-${invoiceItemIndex}`}
-                                                  label="Selite"
-                                                  value={readOnlyTextValue(
-                                                    invoiceItem.description,
-                                                  )}
-                                                  readOnly
-                                                />
-                                              </div>
                                               <div className="landuse-grid__column-2">
                                                 <TextInput
                                                   id={`landuse-billing-review-item-type-${scheduleIndex}-${index}-${invoiceItemIndex}`}
@@ -943,6 +969,27 @@ const InvoiceReviewTable: React.FC<InvoiceReviewTableProps> = ({
                                                   }
                                                   unit="€"
                                                   isEditMode={false}
+                                                />
+                                              </div>
+                                              <div className="landuse-grid__column-12">
+                                                <TextInput
+                                                  id={`landuse-billing-review-description-${scheduleIndex}-${index}-${invoiceItemIndex}`}
+                                                  label="Selite"
+                                                  value={readOnlyTextValue(
+                                                    invoiceItem.description,
+                                                  )}
+                                                  readOnly
+                                                />
+                                              </div>
+                                              <div className="landuse-grid__column-12">
+                                                <TextInput
+                                                  id={`landuse-billing-review-line-text-${scheduleIndex}-${index}-${invoiceItemIndex}`}
+                                                  label="Lisäselite"
+                                                  value={readOnlyTextValue(
+                                                    invoiceItem.lineText,
+                                                  )}
+                                                  maxLength={70}
+                                                  readOnly
                                                 />
                                               </div>
                                             </div>

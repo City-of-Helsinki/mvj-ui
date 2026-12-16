@@ -39,6 +39,8 @@ import { ConfirmDeleteButton } from "@/landUse/components/ConfirmDeleteButton";
 
 interface ValmistelijaEntry {
   value: string | undefined;
+  name?: string;
+  email?: string;
 }
 
 interface OsoiteEntry {

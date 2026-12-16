@@ -91,6 +91,7 @@ export type PaymentScheduleStatus =
 export interface InvoiceItem {
   id?: string;
   description: string;
+  lineText?: string;
   itemType: string;
   amountExcludingVat: string;
 }
@@ -98,6 +99,7 @@ export interface InvoiceItem {
 export interface PaymentScheduleInstallmentItem {
   id?: string;
   description?: string;
+  lineText?: string;
   itemType: string;
   amountExcludingVat: string;
 }
@@ -129,6 +131,7 @@ export interface Invoice {
   laskentajaksonAlkupvm: string;
   laskentajaksonLoppupvm: string;
   invoiceNumber: number | undefined;
+  billText?: string;
   type: InvoiceType | undefined;
   status: InvoiceStatus | undefined;
   sentAt?: string;

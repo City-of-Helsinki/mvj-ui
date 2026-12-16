@@ -112,6 +112,10 @@ const renderSchedule = ({
       asemakaavanNumero="12345"
       asemakaavanLainvoimaisuusPvm="2.1.2026"
       agreementIdentifier="MU-1"
+      preparers={[
+        { value: "1", name: "Anna Example", email: "anna@example.com" },
+        { value: "2", name: "Matti Example", email: "matti@example.com" },
+      ]}
       onSendToInvoicing={vi.fn()}
     />,
   );
@@ -126,6 +130,12 @@ const deleteInstallment = (index: number) => {
 };
 
 describe("payment schedule installments", () => {
+  it("shows agreement preparers in the basic information", () => {
+    renderSchedule();
+    expect(screen.getByText("Anna Example, anna@example.com")).toBeTruthy();
+    expect(screen.getByText("Matti Example, matti@example.com")).toBeTruthy();
+  });
+
   it.each(["", "123"])(
     "only enables sending schedules with a canonical ID: %s",
     (id) => {
