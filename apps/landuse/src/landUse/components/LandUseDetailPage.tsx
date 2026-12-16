@@ -673,6 +673,9 @@ const LandUseDetailPage: React.FC = () => {
       summaryFormApi.initialize(data);
       queryClient.setQueryData(["land-use", agreementId, "summary"], data);
       queryClient.invalidateQueries({ queryKey: ["land-use", "list"] });
+      queryClient.invalidateQueries({
+        queryKey: ["land-use", agreementId, "paymentSchedule"],
+      });
     },
   });
 
@@ -1205,6 +1208,7 @@ const LandUseDetailPage: React.FC = () => {
               ""
             }
             agreementIdentifier={agreementId}
+            preparers={summaryQuery.data?.valmistelijat}
             onSendToInvoicing={handleSendToInvoicing}
             onReturnToDraft={handleReturnScheduleToDraft}
           />
@@ -1226,6 +1230,7 @@ const LandUseDetailPage: React.FC = () => {
                 id: schedule.id,
                 recipientPartyIndex: schedule.recipientPartyIndex,
                 status: schedule.status,
+                billTextPreview: schedule.billTextPreview,
                 allInstallmentInvoicesSent:
                   areAllInvoicesInScheduleSent(schedule),
                 installments: schedule.installments

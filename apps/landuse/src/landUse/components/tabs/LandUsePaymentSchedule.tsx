@@ -86,6 +86,7 @@ export interface PaymentScheduleEntry {
   korkoPeruskorko: string;
   korkoMarginaali: string;
   daysInYear: string;
+  billTextPreview?: string;
   installments: PaymentScheduleInstallment[];
 }
 
@@ -98,6 +99,7 @@ interface LandUsePaymentScheduleProps {
   asemakaavanNumero: AsemakaavaListItem["asemakaavanNumero"];
   asemakaavanLainvoimaisuusPvm: AsemakaavaListItem["asemakaavanLainvoimaisuusPvm"];
   agreementIdentifier: string;
+  preparers?: { value: string | undefined; name?: string; email?: string }[];
   onSendToInvoicing: (schedule: PaymentScheduleEntry) => Promise<void>;
   onReturnToDraft?: (schedule: PaymentScheduleEntry) => Promise<void>;
 }
@@ -1121,6 +1123,7 @@ interface PartyGroupSectionProps {
   canSubmitSchedules: boolean;
   parties: PartyEntry[];
   contractOptions: ContractOption[];
+  preparers: NonNullable<LandUsePaymentScheduleProps["preparers"]>;
   onRemoveSchedule: (index: number) => void;
   onAddInstallment: (schedule: PaymentScheduleEntry, index: number) => void;
   onRemoveInstallment: (
@@ -1144,6 +1147,7 @@ const PartyGroupSection: React.FC<PartyGroupSectionProps> = ({
   canSubmitSchedules,
   parties,
   contractOptions,
+  preparers,
   onRemoveSchedule,
   onAddInstallment,
   onRemoveInstallment,
@@ -1586,6 +1590,22 @@ const PartyGroupSection: React.FC<PartyGroupSectionProps> = ({
                                   </Field>
                                 </div>
                               </div>
+                              <div className="landuse-grid landuse-grid__bottom-margin">
+                                <div className="landuse-grid__column-12">
+                                  <strong>Valmistelijat</strong>
+                                  {preparers.length ? (
+                                    <ul>
+                                      {preparers.map((preparer) => (
+                                        <li key={preparer.value}>
+                                          {preparer.name}, {preparer.email}
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  ) : (
+                                    <p>-</p>
+                                  )}
+                                </div>
+                              </div>
                             </Fieldset>
                           ),
                         },
@@ -1747,6 +1767,7 @@ export const LandUsePaymentSchedule: React.FC<LandUsePaymentScheduleProps> = ({
   asemakaavanNumero,
   asemakaavanLainvoimaisuusPvm,
   agreementIdentifier,
+  preparers = [],
   onSendToInvoicing,
   onReturnToDraft,
 }) => {
@@ -1983,6 +2004,7 @@ export const LandUsePaymentSchedule: React.FC<LandUsePaymentScheduleProps> = ({
                               canSubmitSchedules={canSubmitSchedules}
                               parties={parties}
                               contractOptions={contractOptions}
+                              preparers={preparers}
                               onRemoveSchedule={fields.remove}
                               onAddInstallment={handleAddInstallment}
                               onRemoveInstallment={handleRemoveInstallment}
