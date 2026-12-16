@@ -56,7 +56,7 @@ describe("land use API contract adapters", () => {
     vi.clearAllMocks();
     const agreement = {
       id: 1,
-      identifier: "M-2026-1",
+      identifier: "MA123-1",
       district: null,
       is_promotion_area: false,
       status: "",
@@ -121,7 +121,7 @@ describe("land use API contract adapters", () => {
     mockGetAllPages.mockResolvedValue([
       {
         id: 1,
-        identifier: "M-2026-1",
+        identifier: "MA123-1",
         district: null,
         party: "List party",
         zoning_plan_number: "12345",
@@ -137,7 +137,7 @@ describe("land use API contract adapters", () => {
     await expect(getLandUseList()).resolves.toEqual([
       {
         id: 1,
-        identifier: "M-2026-1",
+        identifier: "MA123-1",
         party: "List party",
         zoningPlanNumber: "12345",
         site: "List site",
