@@ -326,6 +326,7 @@ describe("land use API contract adapters", () => {
         id: 10,
         item_type,
         description: item_type,
+        line_text: `Line text ${item_type}`,
         amount: "0.10",
       }));
       mockGetAllPages.mockResolvedValue([
@@ -336,6 +337,7 @@ describe("land use API contract adapters", () => {
           status: "paid",
           due_date: "2024-02-29",
           invoice_identifier: 1_000_000_000,
+          bill_text: "Maankäyttösopimus: MA123-1",
           installment_sequence_number: 1,
           installment_count_total: 1,
           total_amount: "0.40",
@@ -368,6 +370,7 @@ describe("land use API contract adapters", () => {
         id: "1",
         sourceInstallmentId: "42",
         invoiceNumber: 1_000_000_000,
+        billText: "Maankäyttösopimus: MA123-1",
         recipientPartyIndex: "73",
         type: invoice_type,
         status: "paid",
@@ -382,6 +385,9 @@ describe("land use API contract adapters", () => {
       });
       expect(invoice?.invoiceItems?.map((item) => item.itemType)).toEqual(
         items.map((item) => item.item_type),
+      );
+      expect(invoice?.invoiceItems?.map((item) => item.lineText)).toEqual(
+        items.map((item) => item.line_text),
       );
     },
   );
@@ -490,7 +496,12 @@ describe("land use API contract adapters", () => {
 
   it("keeps schedule relationship IDs and normalizes installment API dates", async () => {
     const items = ["land_use_compensation", "increase", "interest"].map(
-      (item_type) => ({ item_type, description: "", amount: "100.00" }),
+      (item_type) => ({
+        item_type,
+        description: "",
+        line_text: item_type === "land_use_compensation" ? "Preview text" : "",
+        amount: "100.00",
+      }),
     );
     mockGetAllPages.mockResolvedValue([
       {
@@ -504,6 +515,7 @@ describe("land use API contract adapters", () => {
         increase_percentage: null,
         base_interest_rate: null,
         interest_margin: null,
+        bill_text_preview: "Maankäyttösopimus: MA123-1",
         installments: [
           {
             installment_sequence_number: 1,
@@ -521,6 +533,7 @@ describe("land use API contract adapters", () => {
       createdAt: "28.02.2024",
       recipientPartyIndex: "73",
       contractIndex: "91",
+      billTextPreview: "Maankäyttösopimus: MA123-1",
       installments: [
         {
           recipientPartyIndex: "73",
@@ -536,6 +549,9 @@ describe("land use API contract adapters", () => {
     expect(
       schedule?.installments[0].items?.map((item) => item.itemType),
     ).toEqual(items.map((item) => item.item_type));
+    expect(
+      schedule?.installments[0].items?.map((item) => item.lineText),
+    ).toEqual(items.map((item) => item.line_text));
   });
 
   it("uses linked invoice data instead of changed schedule installment data", async () => {
@@ -984,7 +1000,11 @@ describe("land use API contract adapters", () => {
       diary_number: "HEL-73",
     };
     const signatory = { id: 42, name: "Actual signatory" };
-    const preparer = { preparer: 89, preparer_name: "Actual officer" };
+    const preparer = {
+      preparer: 89,
+      preparer_name: "Actual officer",
+      preparer_email: "officer@example.com",
+    };
     const agreement = {
       id: 1,
       identifier: "091-01-1",
@@ -1020,7 +1040,9 @@ describe("land use API contract adapters", () => {
       asemakaavanNumero: "0012345",
       asemakaavanKasittelyvaihe: "effective",
       toimivaltainenPaattaja: "42",
-      valmistelijat: [{ value: "89" }],
+      valmistelijat: [
+        { value: "89", name: "Actual officer", email: "officer@example.com" },
+      ],
     });
     expect(await updateSummary("1", values)).toEqual(values);
     expect(mockGet).toHaveBeenCalledTimes(1);
