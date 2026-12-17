@@ -85,8 +85,20 @@
     display: flex;
     align-items: center;
     gap: var(--navigation-gap);
+    min-width: 0;
+
+    .search {
+      flex: 0 1 rem-calc(250px);
+      min-width: rem-calc(120px);
+
+      .search-input {
+        width: 100%;
+        padding-right: rem-calc(30px);
+      }
+    }
 
     .username-wrapper {
+      flex-shrink: 0;
       line-height: 1;
       text-align: right;
 
@@ -152,12 +164,25 @@
     .user-service-unit {
       border-right: 1px solid #ddd;
       padding-right: calc(var(--navigation-gap) / 2);
+      flex: 0 1 rem-calc(280px);
+      min-width: rem-calc(160px);
 
       form {
-        min-width: 200px;
+        width: rem-calc(280px);
+        max-width: 100%;
         label {
           display: inline;
         }
+      }
+
+      .select-input__value-container {
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .select-input__single-value {
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .user-service-unit-text {
