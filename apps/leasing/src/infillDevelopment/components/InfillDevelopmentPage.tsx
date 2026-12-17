@@ -539,7 +539,7 @@ const InfillDevelopmentPage = () => {
         />
       </PageNavigationWrapper>
 
-      <PageContainer className="with-small-control-bar-and-tabs" hasTabs>
+      <PageContainer hasTabs>
         {isSaving && (
           <LoaderWrapper className="overlay-wrapper">
             <Loader isLoading={isSaving} />

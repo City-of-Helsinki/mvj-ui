@@ -1,4 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import PageOverlayContext from "@/components/content/PageOverlayContext";
 import { useAppDispatch, useAppSelector } from "@/root/hooks";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { createForm, setIn } from "final-form";
@@ -183,6 +185,7 @@ import { validateRentCalculatorForm } from "@/components/formValidations";
 import { validateRentBasisForm } from "@/rentbasis/formValidators";
 
 const LeasePage: React.FC = () => {
+  const pageOverlayTarget = useContext(PageOverlayContext);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const params = useParams();
@@ -1462,10 +1465,14 @@ const LeasePage: React.FC = () => {
           />
         </Authorization>
 
-        <CommentPanel
-          isOpen={isCommentPanelOpen}
-          onClose={toggleCommentPanel}
-        />
+        {pageOverlayTarget &&
+          createPortal(
+            <CommentPanel
+              isOpen={isCommentPanelOpen}
+              onClose={toggleCommentPanel}
+            />,
+            pageOverlayTarget,
+          )}
 
         <TabContent active={activeTab} selectedIndex={selectedTabIndex}>
           <TabPane>

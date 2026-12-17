@@ -201,7 +201,7 @@ const NewContactPage: React.FC = () => {
             />
           </PageNavigationWrapper>
 
-          <PageContainer className="with-small-control-bar">
+          <PageContainer>
             <ContentContainer>
               <GreenBox className="no-margin">
                 <Form
