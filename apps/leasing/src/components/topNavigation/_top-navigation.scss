@@ -8,23 +8,14 @@
   align-items: center;
   justify-content: space-between;
   height: rem-calc(60px);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--color-black-20);
   font-family: variables.$font-family-source;
   font-weight: 600;
   font-size: rem-calc(20px);
   padding: 0 rem-calc(20px);
   background: variables.$white;
   z-index: 1060;
-
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background-color: var(--color-black-20);
-    pointer-events: none;
-  }
 
   &__left-wrapper {
     display: flex;
@@ -35,7 +26,7 @@
       font-size: rem-calc(20px);
       margin: 0;
       padding: 0 rem-calc(20px);
-      line-height: rem-calc(60px);
+      line-height: calc(#{rem-calc(60px)} - 1px); // Leave room for the bottom border
       background-color: variables.$white;
 
       color: variables.$black;
@@ -51,7 +42,7 @@
       font-size: rem-calc(20px);
       margin-left: rem-calc(-20px);
       padding: 0 rem-calc(20px);
-      line-height: rem-calc(60px);
+      line-height: calc(#{rem-calc(60px)} - 1px); // Leave room for the bottom border
       background-color: variables.$blue;
       font-family: variables.$font-family-source;
       font-weight: 600;
