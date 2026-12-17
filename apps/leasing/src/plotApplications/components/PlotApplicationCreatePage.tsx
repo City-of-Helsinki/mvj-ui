@@ -13,7 +13,7 @@ import PageContainer from "@/components/content/PageContainer";
 import Loader from "@/components/loader/Loader";
 import TabContent from "@/components/tabs/TabContent";
 import TabPane from "@/components/tabs/TabPane";
-import Tabs from "@/components/tabs/Tabs";
+import Tabs, { getAllowedTabIndex } from "@/components/tabs/Tabs";
 import ContentContainer from "@/components/content/ContentContainer";
 import {
   getIsFetching as getIsFetchingUsersPermissions,
@@ -226,13 +226,13 @@ class PlotApplicationsPage extends Component<Props & WithRouterProps, State> {
     const query = getUrlParams(search);
     const tab = query.tab ? Number(query.tab) : 0;
 
-    if (tab !== activeTab) {
+    if (!Object.is(tab, activeTab)) {
       this.setState({
         activeTab: tab,
       });
     }
 
-    if (prevState.activeTab !== activeTab) {
+    if (!Object.is(prevState.activeTab, activeTab)) {
       scrollToTopPage();
     }
 
@@ -350,6 +350,16 @@ class PlotApplicationsPage extends Component<Props & WithRouterProps, State> {
       );
     }
 
+    const tabs = [
+      {
+        label: "Hakemus",
+        allow: true,
+        isDirty: isApplicationFormDirty,
+        hasError: isSaveClicked && !isApplicationFormValid,
+      },
+      { label: "Muutoshistoria", allow: true },
+    ];
+    const effectiveTab = getAllowedTabIndex(activeTab, tabs);
     return (
       <FullWidthContainer>
         <PageNavigationWrapper>
@@ -383,25 +393,14 @@ class PlotApplicationsPage extends Component<Props & WithRouterProps, State> {
             onBack={this.handleBack}
           />
           <Tabs
-            active={activeTab}
+            active={effectiveTab}
             isEditMode={true}
-            tabs={[
-              {
-                label: "Hakemus",
-                allow: true,
-                isDirty: isApplicationFormDirty,
-                hasError: isSaveClicked && !isApplicationFormValid,
-              },
-              {
-                label: "Muutoshistoria",
-                allow: true,
-              },
-            ]}
+            tabs={tabs}
             onTabClick={this.handleTabClick}
           />
         </PageNavigationWrapper>
         <PageContainer className="with-control-bar-and-tabs" hasTabs>
-          <TabContent active={activeTab}>
+          <TabContent active={effectiveTab}>
             <TabPane>
               <ContentContainer>
                 <PlotApplicationCreate />

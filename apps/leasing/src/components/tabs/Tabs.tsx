@@ -9,6 +9,11 @@ type Tab = {
   hasError?: boolean;
 };
 
+export const getAllowedTabIndex = (active: number | string, tabs: Tab[]) => {
+  const index = Number(active);
+  return tabs[index]?.allow ? index : tabs.findIndex((tab) => tab.allow);
+};
+
 type Props = {
   active: number | string | null | undefined;
   isEditMode?: boolean;
@@ -32,10 +37,13 @@ const Tabs = ({ active, isEditMode, onTabClick, stretch, tabs }: Props) => {
   const visibleTabs = tabs
     .map((tab, index) => ({ ...tab, index }))
     .filter((tab) => tab.allow);
-  const selectedIndex = visibleTabs.findIndex(
+  const requestedIndex = visibleTabs.findIndex(
     (tab) => tab.index === activeIndex,
   );
+  const selectedIndex = Math.max(0, requestedIndex);
   const visibleTabKey = visibleTabs.map((tab) => tab.index).join("-");
+
+  if (!visibleTabs.length) return null;
 
   return (
     <div

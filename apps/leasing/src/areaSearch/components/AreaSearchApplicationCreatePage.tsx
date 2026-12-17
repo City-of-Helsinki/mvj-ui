@@ -11,7 +11,7 @@ import FullWidthContainer from "@/components/content/FullWidthContainer";
 import PageNavigationWrapper from "@/components/content/PageNavigationWrapper";
 import ControlButtonBar from "@/components/controlButtons/ControlButtonBar";
 import ControlButtons from "@/components/controlButtons/ControlButtons";
-import Tabs from "@/components/tabs/Tabs";
+import Tabs, { getAllowedTabIndex } from "@/components/tabs/Tabs";
 import TabContent from "@/components/tabs/TabContent";
 import TabPane from "@/components/tabs/TabPane";
 import PageContainer from "@/components/content/PageContainer";
@@ -243,6 +243,22 @@ class AreaSearchApplicationCreatePage extends Component<
       );
     }
 
+    const tabs = [
+      {
+        label: "Aluehaun määritys",
+        allow: true,
+        isDirty: isSpecsFormDirty,
+        hasError: isSaveClicked && !isSpecsFormValid,
+      },
+      {
+        label: "Hakemus",
+        allow: !!currentAreaSearch,
+        isDirty: isApplicationFormDirty,
+        hasError:
+          !currentAreaSearch || (isSaveClicked && !isApplicationFormValid),
+      },
+    ];
+    const effectiveTab = getAllowedTabIndex(activeTab, tabs);
     return (
       <FullWidthContainer>
         <PageNavigationWrapper>
@@ -274,24 +290,9 @@ class AreaSearchApplicationCreatePage extends Component<
             onBack={this.handleBack}
           />
           <Tabs
-            active={activeTab}
+            active={effectiveTab}
             isEditMode={true}
-            tabs={[
-              {
-                label: "Aluehaun määritys",
-                allow: true,
-                isDirty: isSpecsFormDirty,
-                hasError: isSaveClicked && !isSpecsFormValid,
-              },
-              {
-                label: "Hakemus",
-                allow: !!currentAreaSearch,
-                isDirty: isApplicationFormDirty,
-                hasError:
-                  !currentAreaSearch ||
-                  (isSaveClicked && !isApplicationFormValid),
-              },
-            ]}
+            tabs={tabs}
             onTabClick={(i) =>
               this.setState(() => ({
                 activeTab: i,
@@ -300,7 +301,7 @@ class AreaSearchApplicationCreatePage extends Component<
           />
         </PageNavigationWrapper>
         <PageContainer className="with-control-bar-and-tabs" hasTabs>
-          <TabContent active={activeTab}>
+          <TabContent active={effectiveTab}>
             <TabPane>
               <ContentContainer>
                 {initialized && (

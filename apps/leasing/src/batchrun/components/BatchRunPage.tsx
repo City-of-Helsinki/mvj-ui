@@ -11,7 +11,7 @@ import PageNavigationWrapper from "@/components/content/PageNavigationWrapper";
 import JobRuns from "@/batchrun/components/JobRuns";
 import Loader from "@/components/loader/Loader";
 import ScheduledJobs from "@/batchrun/components/ScheduledJobs";
-import Tabs from "@/components/tabs/Tabs";
+import Tabs, { getAllowedTabIndex } from "@/components/tabs/Tabs";
 import TabContent from "@/components/tabs/TabContent";
 import TabPane from "@/components/tabs/TabPane";
 import Title from "@/components/content/Title";
@@ -36,8 +36,7 @@ const BatchJobsPage: React.FC = () => {
   const location = useLocation();
   const { search } = location;
   const { tab } = getUrlParams(search);
-  const parsedTab = Number(tab);
-  const activeTab = tab != null && !Number.isNaN(parsedTab) ? parsedTab : 0;
+  const activeTab = tab != null ? Number(tab) : 0;
 
   const isFetchingUsersPermissions = useAppSelector(
     getIsFetchingUsersPermissions,
@@ -78,27 +77,19 @@ const BatchJobsPage: React.FC = () => {
         <AuthorizationError text={PermissionMissingTexts.BATCHRUN} />
       </PageContainer>
     );
+  const tabs = [
+    { label: "Ajot", allow: true },
+    { label: "Ajastukset", allow: true },
+  ];
+  const effectiveTab = getAllowedTabIndex(activeTab, tabs);
   return (
     <FullWidthContainer>
       <PageNavigationWrapper>
-        <Tabs
-          active={activeTab}
-          tabs={[
-            {
-              label: "Ajot",
-              allow: true,
-            },
-            {
-              label: "Ajastukset",
-              allow: true,
-            },
-          ]}
-          onTabClick={handleTabClick}
-        />
+        <Tabs active={effectiveTab} tabs={tabs} onTabClick={handleTabClick} />
       </PageNavigationWrapper>
 
       <PageContainer hasTabs>
-        <TabContent active={activeTab}>
+        <TabContent active={effectiveTab}>
           <TabPane>
             <ContentContainer>
               <Title>Ajot</Title>

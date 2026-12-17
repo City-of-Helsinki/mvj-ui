@@ -19,7 +19,7 @@ import Loader from "@/components/loader/Loader";
 import LoaderWrapper from "@/components/loader/LoaderWrapper";
 import PageContainerHds from "@/components/content/PageContainerHDS";
 import PageNavigationWrapper from "@/components/content/PageNavigationWrapper";
-import Tabs from "@/components/tabs/Tabs";
+import Tabs, { getAllowedTabIndex } from "@/components/tabs/Tabs";
 import TabPane from "@/components/tabs/TabPane";
 import TabContent from "@/components/tabs/TabContent";
 import Title from "@/components/content/Title";
@@ -381,9 +381,11 @@ const ContactPageView: React.FC<{
       allow: hasPermissions(usersPermissions, UsersPermissions.VIEW_CONTACT),
     },
   ];
-  const selectedTabIndex = tabs[activeTab]?.allow
-    ? tabs.slice(0, activeTab).filter((tab) => tab.allow).length
-    : -1;
+  const effectiveTab = getAllowedTabIndex(activeTab, tabs);
+  const selectedTabIndex =
+    effectiveTab >= 0
+      ? tabs.slice(0, effectiveTab).filter((tab) => tab.allow).length
+      : -1;
 
   return (
     <>
@@ -421,7 +423,7 @@ const ContactPageView: React.FC<{
           onBack={handleBack}
         />
         <Tabs
-          active={activeTab}
+          active={effectiveTab}
           isEditMode={isEditMode}
           tabs={tabs}
           onTabClick={handleTabClick}
@@ -447,7 +449,7 @@ const ContactPageView: React.FC<{
 
         <ContactPageContent
           form={form}
-          activeTab={activeTab}
+          activeTab={effectiveTab}
           selectedTabIndex={selectedTabIndex}
           setTabDirty={setTabDirty}
           isEditMode={isEditMode}

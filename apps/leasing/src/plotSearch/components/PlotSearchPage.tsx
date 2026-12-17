@@ -24,7 +24,7 @@ import PageContainer from "@/components/content/PageContainer";
 import PageNavigationWrapper from "@/components/content/PageNavigationWrapper";
 import TabContent from "@/components/tabs/TabContent";
 import TabPane from "@/components/tabs/TabPane";
-import Tabs from "@/components/tabs/Tabs";
+import Tabs, { getAllowedTabIndex } from "@/components/tabs/Tabs";
 import { getRouteById, Routes } from "@/root/routes";
 import {
   getIsFetching as getIsFetchingUsersPermissions,
@@ -211,13 +211,13 @@ class PlotSearchPage extends Component<Props & WithRouterProps, State> {
     const query = getUrlParams(search);
     const tab = query.tab ? Number(query.tab) : 0;
 
-    if (tab !== activeTab) {
+    if (!Object.is(tab, activeTab)) {
       this.setState({
         activeTab: tab,
       });
     }
 
-    if (prevState.activeTab !== activeTab) {
+    if (!Object.is(prevState.activeTab, activeTab)) {
       scrollToTopPage();
     }
 
@@ -637,6 +637,23 @@ class PlotSearchPage extends Component<Props & WithRouterProps, State> {
         isDirectReservationLinkModalOpen: true,
       }));
 
+    const tabs = [
+      {
+        label: "Perustiedot",
+        allow: true,
+        isDirty: isBasicInformationFormDirty,
+        hasError: isSaveClicked && !isBasicInformationFormValid,
+      },
+      {
+        label: "Hakemuslomake",
+        allow: true,
+        isDirty: isApplicationFormDirty,
+        hasError: isSaveClicked && !isApplicationFormValid,
+      },
+      { label: "Kartta", allow: true },
+      { label: "Muutoshistoria", allow: true },
+    ];
+    const effectiveTab = getAllowedTabIndex(activeTab, tabs);
     return (
       <FullWidthContainer>
         <PageNavigationWrapper>
@@ -670,30 +687,9 @@ class PlotSearchPage extends Component<Props & WithRouterProps, State> {
             onBack={this.handleBack}
           />
           <Tabs
-            active={activeTab}
+            active={effectiveTab}
             isEditMode={isEditMode}
-            tabs={[
-              {
-                label: "Perustiedot",
-                allow: true,
-                isDirty: isBasicInformationFormDirty,
-                hasError: isSaveClicked && !isBasicInformationFormValid,
-              },
-              {
-                label: "Hakemuslomake",
-                allow: true,
-                isDirty: isApplicationFormDirty,
-                hasError: isSaveClicked && !isApplicationFormValid,
-              },
-              {
-                label: "Kartta",
-                allow: true,
-              },
-              {
-                label: "Muutoshistoria",
-                allow: true,
-              },
-            ]}
+            tabs={tabs}
             onTabClick={this.handleTabClick}
           />
         </PageNavigationWrapper>
@@ -737,7 +733,7 @@ class PlotSearchPage extends Component<Props & WithRouterProps, State> {
               }))
             }
           />
-          <TabContent active={activeTab}>
+          <TabContent active={effectiveTab}>
             <TabPane>
               <ContentContainer>
                 {isEditMode ? (

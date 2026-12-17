@@ -21,7 +21,7 @@ import { ButtonColors } from "@/components/enums";
 import Loader from "@/components/loader/Loader";
 import TabContent from "@/components/tabs/TabContent";
 import TabPane from "@/components/tabs/TabPane";
-import Tabs from "@/components/tabs/Tabs";
+import Tabs, { getAllowedTabIndex } from "@/components/tabs/Tabs";
 import ContentContainer from "@/components/content/ContentContainer";
 import {
   getIsFetching as getIsFetchingUsersPermissions,
@@ -312,13 +312,13 @@ class PlotApplicationPage extends Component<Props & WithRouterProps, State> {
     const query = getUrlParams(search);
     const tab = query.tab ? Number(query.tab) : 0;
 
-    if (tab !== activeTab) {
+    if (!Object.is(tab, activeTab)) {
       this.setState({
         activeTab: tab,
       });
     }
 
-    if (prevState.activeTab !== activeTab) {
+    if (!Object.is(prevState.activeTab, activeTab)) {
       scrollToTopPage();
     }
 
@@ -554,6 +554,16 @@ class PlotApplicationPage extends Component<Props & WithRouterProps, State> {
       );
     }
 
+    const tabs = [
+      {
+        label: "Hakemus",
+        allow: true,
+        isDirty: false,
+        hasError: isSaveClicked && !areFormsValid,
+      },
+      { label: "Muutoshistoria", allow: true },
+    ];
+    const effectiveTab = getAllowedTabIndex(activeTab, tabs);
     return (
       <FullWidthContainer>
         <PageNavigationWrapper>
@@ -594,21 +604,9 @@ class PlotApplicationPage extends Component<Props & WithRouterProps, State> {
             onBack={this.handleBack}
           />
           <Tabs
-            active={activeTab}
+            active={effectiveTab}
             isEditMode={isEditMode}
-            tabs={[
-              {
-                label: "Hakemus",
-                allow: true,
-                isDirty: false,
-                //isApplicationFormDirty,
-                hasError: isSaveClicked && !areFormsValid,
-              },
-              {
-                label: "Muutoshistoria",
-                allow: true,
-              },
-            ]}
+            tabs={tabs}
             onTabClick={this.handleTabClick}
           />
         </PageNavigationWrapper>
@@ -622,7 +620,7 @@ class PlotApplicationPage extends Component<Props & WithRouterProps, State> {
             onSave={this.restoreUnsavedChanges}
             title={ConfirmationModalTexts.RESTORE_CHANGES.TITLE}
           />
-          <TabContent active={activeTab}>
+          <TabContent active={effectiveTab}>
             <TabPane>
               <ContentContainer>
                 {isEditMode ? <PlotApplicationEdit /> : <PlotApplication />}
