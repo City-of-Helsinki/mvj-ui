@@ -1,7 +1,7 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useId, useRef } from "react";
 import { Link } from "react-router";
 import classNames from "classnames";
-import BackIcon from "@/components/icons/BackIcon";
+import { IconAngleRight, IconSize } from "hds-react";
 import Authorization from "@/components/authorization/Authorization";
 import { KeyCodes } from "@/enums";
 type Props = {
@@ -14,6 +14,8 @@ type Props = {
 
 const SubMenu = ({ header, isOpen, items, menuKey, onHeaderClick }: Props) => {
   const rootRef = useRef<HTMLLIElement>(null);
+  // Links the toggle's aria-controls to this submenu's list.
+  const itemsId = useId();
 
   useEffect(() => {
     const onDocumentClick = (event: MouseEvent) => {
@@ -39,13 +41,6 @@ const SubMenu = ({ header, isOpen, items, menuKey, onHeaderClick }: Props) => {
   const handleHeaderClick = () => {
     onHeaderClick(isOpen ? "" : menuKey);
   };
-  const handleHeaderKeyDown = (e: React.KeyboardEvent<HTMLAnchorElement>) => {
-    if (e.keyCode === KeyCodes.ENTER) {
-      e.preventDefault();
-      handleHeaderClick();
-    }
-  };
-
   return (
     <li
       ref={rootRef}
@@ -53,16 +48,17 @@ const SubMenu = ({ header, isOpen, items, menuKey, onHeaderClick }: Props) => {
         "side-menu__submenu--is-open": isOpen,
       })}
     >
-      <a
+      <button
+        type="button"
         className="side-menu__submenu_header"
-        onKeyDown={handleHeaderKeyDown}
         onClick={handleHeaderClick}
-        tabIndex={0}
+        aria-expanded={isOpen}
+        aria-controls={itemsId}
       >
         <span>{header}</span>
-        <BackIcon className="icon-small" />
-      </a>
-      <ul className="side-menu__submenu_items">
+        <IconAngleRight size={IconSize.Small} aria-hidden="true" />
+      </button>
+      <ul id={itemsId} className="side-menu__submenu_items">
         {items.map((item, index) => {
           return (
             <Authorization allow={item.allow} key={index}>

@@ -26,6 +26,7 @@ describe("TopNavigation", () => {
       showSearch: true,
       toggleSideMenu: vi.fn(),
       toggleDisplayUserGroups: vi.fn(),
+      displayUserGroups: false,
       userActiveServiceUnit: null as any,
       userServiceUnits: [],
       username: "User",
@@ -50,6 +51,11 @@ describe("TopNavigation", () => {
       </MemoryRouter>,
     );
     const input = screen.getByLabelText("Search") as HTMLInputElement;
+    const menuButton = screen.getByRole("button", {
+      name: "Avaa tai sulje päävalikko",
+    });
+    expect(menuButton.getAttribute("aria-expanded")).toBe("false");
+    expect(menuButton.getAttribute("aria-controls")).toBe("main-navigation");
     expect(input.value).toBe("initial");
     fireEvent.change(input, { target: { value: "edited" } });
     fireEvent.click(screen.getByText("Query"));

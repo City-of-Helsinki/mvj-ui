@@ -38,12 +38,10 @@
       line-height: rem-calc(60px);
       background-color: variables.$white;
 
-      a {
-        color: variables.$black;
+      color: variables.$black;
 
-        &:hover {
-          color: variables.$blue;
-        }
+      &:hover {
+        color: variables.$blue;
       }
     }
   }
@@ -67,16 +65,17 @@
         margin-right: rem-calc(10px);
       }
 
-      .icons {
-        stroke: variables.$white;
-        @include mixins.transform(rotateX(180deg));
+      .top-navigation__menu-icon {
+        color: variables.$white;
+        flex-shrink: 0;
+        margin-inline: calc((#{rem-calc(25px)} - var(--spacing-layout-m)) / 2);
         @include mixins.transition(0.3s, transform, ease-in-out);
       }
     }
 
-    &.is-open {
-      .icons {
-        @include mixins.transform(rotateX(0));
+    &_button.is-open {
+      .top-navigation__menu-icon {
+        @include mixins.transform(rotate(180deg));
       }
     }
   }

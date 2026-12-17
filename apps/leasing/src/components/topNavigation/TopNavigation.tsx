@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import { Link, useLocation, useNavigate } from "react-router";
-import { IconMenuDots, IconSize } from "hds-react";
+import { IconAngleDown, IconMenuDots, IconSize } from "hds-react";
 import { ActionTypes, ModalConsumer } from "@/app/ModalContext";
-import MainMenuIcon from "@/components/icons/MainMenuIcon";
 import SearchInput from "@/components/inputs/SearchInput";
 import UserServiceUnitSelectInput from "@/components/inputs/UserServiceUnitSelectInput";
 import { ConfirmationModalTexts } from "@/enums";
@@ -25,6 +24,7 @@ type Props = {
   showSearch: boolean;
   toggleSideMenu: (...args: Array<any>) => any;
   toggleDisplayUserGroups: () => void;
+  displayUserGroups: boolean;
   userActiveServiceUnit: UserServiceUnit;
   userServiceUnits: UserServiceUnits;
   username: string;
@@ -36,6 +36,7 @@ const TopNavigation = ({
   showSearch,
   toggleSideMenu,
   toggleDisplayUserGroups,
+  displayUserGroups,
   userActiveServiceUnit,
   userServiceUnits,
   username,
@@ -150,27 +151,32 @@ const TopNavigation = ({
         };
 
         return (
-          <section className="top-navigation">
+          <div className="top-navigation">
             <div className="top-navigation__left-wrapper">
-              <div
-                className={classNames("top-navigation__title", {
+              <button
+                type="button"
+                className={classNames("top-navigation__title_button", {
                   "is-open": isMenuOpen,
                 })}
+                onClick={toggleSideMenu}
+                aria-label="Avaa tai sulje päävalikko"
+                aria-expanded={isMenuOpen}
+                aria-controls="main-navigation"
               >
-                <button
-                  className="top-navigation__title_button"
-                  onClick={toggleSideMenu}
-                  tabIndex={0}
-                >
-                  <span>Maanvuokrausjärjestelmä</span>
-                  <MainMenuIcon />
-                </button>
-              </div>
-              <div className="page-title">
-                <Link onClick={handleLinkClick} to={linkUrl || ""}>
-                  {pageTitle}
-                </Link>
-              </div>
+                <span>Maanvuokrausjärjestelmä</span>
+                <IconAngleDown
+                  className="top-navigation__menu-icon"
+                  size={IconSize.Large}
+                  aria-hidden="true"
+                />
+              </button>
+              <Link
+                className="page-title"
+                onClick={handleLinkClick}
+                to={linkUrl || ""}
+              >
+                {pageTitle}
+              </Link>
             </div>
             <div className="top-navigation__right-wrapper">
               {!!showSearch && (
@@ -208,8 +214,14 @@ const TopNavigation = ({
                 <p className="username">
                   {username}{" "}
                   <button
+                    type="button"
                     className={"user-group-button"}
                     onClick={toggleDisplayUserGroups}
+                    aria-label="Käyttäjäryhmät ja palvelukokonaisuudet"
+                    aria-expanded={displayUserGroups}
+                    aria-controls={
+                      displayUserGroups ? "user-groups" : undefined
+                    }
                   >
                     <IconMenuDots color="white" size={IconSize.ExtraSmall} />
                   </button>{" "}
@@ -219,7 +231,7 @@ const TopNavigation = ({
                 </button>
               </div>
             </div>
-          </section>
+          </div>
         );
       }}
     </ModalConsumer>
