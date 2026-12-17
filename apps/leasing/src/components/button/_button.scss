@@ -106,7 +106,16 @@
   position: relative;
   top: rem-calc(-1px);
 
+  .back-button-icon {
+    color: variables.$black;
+    vertical-align: sub;
+    margin: calc((#{rem-calc(25px)} - var(--spacing-layout-m)) / 2);
+  }
+
   &:hover {
+    .back-button-icon {
+      color: variables.$blue;
+    }
     .icons {
       fill: variables.$blue !important;
       stroke: variables.$blue !important;
@@ -115,6 +124,10 @@
 
   &:disabled {
     cursor: not-allowed;
+
+    .back-button-icon {
+      color: variables.$dark-gray;
+    }
 
     .icons {
       fill: variables.$dark-gray !important;

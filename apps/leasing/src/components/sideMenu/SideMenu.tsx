@@ -5,7 +5,7 @@ import { isEmpty } from "lodash-es";
 import Authorization from "@/components/authorization/Authorization";
 import Loader from "@/components/loader/Loader";
 import LoaderWrapper from "@/components/loader/LoaderWrapper";
-import SubMenu from "./SubMenu";
+import SubMenu from "@/components/sideMenu/SubMenu";
 import { ActionTypes, ModalConsumer } from "@/app/ModalContext";
 import { ConfirmationModalTexts } from "@/enums";
 import { ButtonColors } from "@/components/enums";
@@ -30,7 +30,7 @@ const SideMenu = ({ isOpen, onLinkClick }: OwnProps) => {
   const isFetchingUsersPermissions = useAppSelector(getIsFetching);
   const usersPermissions = useAppSelector(getUsersPermissions);
   const checkedPermissions = useRef(false);
-  const firstLink = useRef<HTMLElement>(null);
+  const firstLink = useRef<HTMLAnchorElement>(null);
   const previousIsOpen = useRef(isOpen);
   const [transition, setTransition] = useState({
     isClosing: false,
@@ -108,7 +108,9 @@ const SideMenu = ({ isOpen, onLinkClick }: OwnProps) => {
         };
 
         return (
-          <div
+          <nav
+            id="main-navigation"
+            aria-label="Päävalikko"
             onTransitionEnd={transitionEnds}
             className={classnames("side-menu", {
               "is-closing": isClosing,
@@ -133,14 +135,13 @@ const SideMenu = ({ isOpen, onLinkClick }: OwnProps) => {
                   )}
                 >
                   <li>
-                    <span ref={firstLink} tabIndex={0}>
-                      <Link
-                        onClick={handleClick}
-                        to={getRouteById(Routes.LEASES)}
-                      >
-                        Vuokraukset
-                      </Link>
-                    </span>
+                    <Link
+                      ref={firstLink}
+                      onClick={handleClick}
+                      to={getRouteById(Routes.LEASES)}
+                    >
+                      Vuokraukset
+                    </Link>
                   </li>
                 </Authorization>
 
@@ -386,7 +387,9 @@ const SideMenu = ({ isOpen, onLinkClick }: OwnProps) => {
 
                 {FLAG_LANDUSE && (
                   <>
-                    <hr />
+                    <li aria-hidden="true">
+                      <hr />
+                    </li>
                     <li>
                       <a href="/maankayttosopimukset/">Maankäyttösopimukset</a>
                     </li>
@@ -394,7 +397,7 @@ const SideMenu = ({ isOpen, onLinkClick }: OwnProps) => {
                 )}
               </ul>
             )}
-          </div>
+          </nav>
         );
       }}
     </ModalConsumer>

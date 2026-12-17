@@ -1,6 +1,6 @@
 import React from "react";
 import classNames from "classnames";
-import BackIcon from "@/components/icons/BackIcon";
+import { IconAngleLeft, IconSize } from "hds-react";
 import IconButton from "./IconButton";
 type Props = {
   className?: string;
@@ -9,14 +9,23 @@ type Props = {
   type?: string;
 };
 
-const BackButton = ({ className, onClick, title, type = "button" }: Props) => (
+const BackButton = ({
+  className,
+  onClick,
+  title = "Takaisin",
+  type = "button",
+}: Props) => (
   <IconButton
     className={classNames("icon-button-component", className)}
     onClick={onClick}
     title={title}
     type={type}
   >
-    <BackIcon />
+    <IconAngleLeft
+      className="back-button-icon"
+      size={IconSize.Large}
+      aria-hidden="true"
+    />
   </IconButton>
 );
 

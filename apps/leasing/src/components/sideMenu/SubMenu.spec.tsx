@@ -37,7 +37,10 @@ describe("SubMenu", () => {
         <Menu />
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByText("Tools"));
+    const toggle = screen.getByRole("button", { name: "Tools" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
     const link = screen.getByText("Reports");
     const submenu = container.querySelector(".side-menu__submenu");
     expect(submenu?.contains(link)).toBe(true);
@@ -48,6 +51,7 @@ describe("SubMenu", () => {
     expect(onLinkClick).toHaveBeenCalledOnce();
     expect(screen.getByText("Reports")).toBeTruthy();
     fireEvent.keyDown(window, { keyCode: 27 });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
     expect(submenu?.classList.contains("side-menu__submenu--is-open")).toBe(
       false,
     );

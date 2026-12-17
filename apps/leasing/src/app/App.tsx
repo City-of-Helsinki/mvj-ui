@@ -44,7 +44,7 @@ const App: React.FC<Props> = ({ children }) => {
   const [pageNavigationTarget, setPageNavigationTarget] =
     useState<HTMLDivElement | null>(null);
   const [pageOverlayTarget, setPageOverlayTarget] =
-    useState<HTMLDivElement | null>(null);
+    useState<HTMLElement | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const { loggedIn, authenticatedUser, login, logout } = useAuth();
   const navigate = useNavigate();
@@ -152,7 +152,7 @@ const App: React.FC<Props> = ({ children }) => {
               <NotificationCenter />
 
               <div className="app__navigation-stack">
-                <div className="app__header" ref={setPageOverlayTarget}>
+                <header className="app__header" ref={setPageOverlayTarget}>
                   <TopNavigation
                     isMenuOpen={displaySideMenu}
                     linkUrl={linkUrl}
@@ -161,13 +161,14 @@ const App: React.FC<Props> = ({ children }) => {
                     showSearch={showSearch}
                     toggleSideMenu={toggleSideMenu}
                     toggleDisplayUserGroups={toggleDisplayUserGroups}
+                    displayUserGroups={displayUserGroups}
                     username={get(authenticatedUser, "profile.name")}
                     userServiceUnits={userServiceUnits}
                     userActiveServiceUnit={userActiveServiceUnit}
                   />
 
                   {displayUserGroups && (
-                    <section className="app__usergroup-list">
+                    <div id="user-groups" className="app__usergroup-list">
                       <strong>Käyttäjäryhmät ja palvelukokonaisuudet</strong>
                       {userGroups &&
                         userGroups.length > 1 &&
@@ -178,17 +179,17 @@ const App: React.FC<Props> = ({ children }) => {
                             </p>
                           );
                         })}
-                    </section>
+                    </div>
                   )}
                   <SideMenu
                     isOpen={displaySideMenu}
                     onLinkClick={toggleSideMenu}
                   />
-                </div>
+                </header>
                 <div ref={setPageNavigationTarget} />
               </div>
 
-              <section className="app__content">
+              <main className="app__content">
                 <div className="wrapper">
                   <PageNavigationContext.Provider value={pageNavigationTarget}>
                     <PageOverlayContext.Provider value={pageOverlayTarget}>
@@ -196,7 +197,7 @@ const App: React.FC<Props> = ({ children }) => {
                     </PageOverlayContext.Provider>
                   </PageNavigationContext.Provider>
                 </div>
-              </section>
+              </main>
             </div>
           );
         }}

@@ -33,6 +33,9 @@ describe("SideMenu", () => {
     const { container, rerender } = render(view(false));
     expect(dispatch).toHaveBeenCalledWith(fetchUsersPermissions());
     const menu = container.querySelector(".side-menu") as HTMLElement;
+    expect(menu.tagName).toBe("NAV");
+    expect(menu.getAttribute("aria-label")).toBe("Päävalikko");
+    expect(menu.id).toBe("main-navigation");
     const list = menu.querySelector("ul") as HTMLElement;
     expect(list.hidden).toBe(true);
     rerender(view(true));
