@@ -838,39 +838,6 @@ export const getContentInspections = (
   );
 
 /**
- * Get constructability email content
- * @param {Object} lease
- * @param {Object} user
- * @param {Object} text
- * @returns {string}
- */
-export const getContentConstructabilityEmail = (
-  lease: Lease,
-  user: Record<string, any>,
-  text: string | null | undefined,
-): string => {
-  let emailContent = `Vuokraustunnus: ${getContentLeaseIdentifier(lease) || "-"}\n`;
-  const leaseAreas = get(lease, "lease_areas", []);
-  leaseAreas.forEach((area) => {
-    const addresses = getContentLeaseAreaAddresses(area)
-      .filter((address) => address.address)
-      .map((address) => getFullAddress(address));
-    emailContent += `\nVuokra-alue: ${area.identifier}`;
-
-    if (addresses.length) {
-      emailContent += `\nOsoite: ${addresses.join(" - ")}\n`;
-    }
-  });
-
-  if (text) {
-    emailContent += `\nViesti: ${text}\n`;
-  }
-
-  emailContent += `\nLähettäjä: ${get(user, "profile.name")}`;
-  return emailContent;
-};
-
-/**
  * Get content email logs
  * @param {Object} lease
  * @returns {Object[]}
