@@ -20,7 +20,7 @@ import RentBasisEdit from "./sections/basicInfo/RentBasisEdit";
 import RentBasisInfo from "./RentBasisInfo";
 import RentBasisReadonly from "./sections/basicInfo/RentBasisReadonly";
 import SingleRentBasisMap from "./sections/map/SingleRentBasisMap";
-import Tabs from "@/components/tabs/Tabs";
+import Tabs, { getAllowedTabIndex } from "@/components/tabs/Tabs";
 import TabContent from "@/components/tabs/TabContent";
 import TabPane from "@/components/tabs/TabPane";
 import Title from "@/components/content/Title";
@@ -343,6 +343,22 @@ const RentBasisPage: React.FC = () => {
         <AuthorizationError text={PermissionMissingTexts.RENT_BASIS} />
       </PageContainer>
     );
+  const tabs = [
+    {
+      label: RentBasisFieldTitles.BASIC_INFO,
+      allow: true,
+      isDirty: isFormDirty,
+      hasError: isSaveClicked && !rentBasisFormRef.current.getState().valid,
+    },
+    {
+      label: RentBasisFieldTitles.MAP,
+      allow: isFieldAllowedToRead(
+        rentBasisAttributes,
+        RentBasisFieldPaths.GEOMETRY,
+      ),
+    },
+  ];
+  const effectiveTab = getAllowedTabIndex(activeTab, tabs);
   return (
     <FullWidthContainer>
       <PageNavigationWrapper>
@@ -368,24 +384,9 @@ const RentBasisPage: React.FC = () => {
           onBack={handleBack}
         />
         <Tabs
-          active={activeTab}
+          active={effectiveTab}
           isEditMode={isEditMode}
-          tabs={[
-            {
-              label: RentBasisFieldTitles.BASIC_INFO,
-              allow: true,
-              isDirty: isFormDirty,
-              hasError:
-                isSaveClicked && !rentBasisFormRef.current.getState().valid,
-            },
-            {
-              label: RentBasisFieldTitles.MAP,
-              allow: isFieldAllowedToRead(
-                rentBasisAttributes,
-                RentBasisFieldPaths.GEOMETRY,
-              ),
-            },
-          ]}
+          tabs={tabs}
           onTabClick={handleTabClick}
         />
       </PageNavigationWrapper>
@@ -409,7 +410,7 @@ const RentBasisPage: React.FC = () => {
           />
         </Authorization>
 
-        <TabContent active={activeTab}>
+        <TabContent active={effectiveTab}>
           <TabPane>
             <ContentContainer>
               <Title

@@ -25,7 +25,7 @@ import LoaderWrapper from "@/components/loader/LoaderWrapper";
 import PageContainer from "@/components/content/PageContainer";
 import PageNavigationWrapper from "@/components/content/PageNavigationWrapper";
 import SingleInfillDevelopmentMap from "./sections/map/SingleInfillDevelopmentMap";
-import Tabs from "@/components/tabs/Tabs";
+import Tabs, { getAllowedTabIndex } from "@/components/tabs/Tabs";
 import TabContent from "@/components/tabs/TabContent";
 import TabPane from "@/components/tabs/TabPane";
 import Title from "@/components/content/Title";
@@ -486,6 +486,22 @@ const InfillDevelopmentPage = () => {
     );
   }
 
+  const tabs = [
+    {
+      label: InfillDevelopmentCompensationFieldTitles.BASIC_INFO,
+      allow: true,
+      isDirty: isInfillDevelopmentFormDirty,
+      hasError: isSaveClicked && !isFormValid,
+    },
+    {
+      label: InfillDevelopmentCompensationFieldTitles.MAP,
+      allow: isFieldAllowedToRead(
+        infillDevelopmentAttributes,
+        InfillDevelopmentCompensationLeasesFieldPaths.LEASE,
+      ),
+    },
+  ];
+  const effectiveTab = getAllowedTabIndex(activeTab, tabs);
   return (
     <FullWidthContainer>
       <PageNavigationWrapper>
@@ -518,23 +534,9 @@ const InfillDevelopmentPage = () => {
         />
 
         <Tabs
-          active={activeTab}
+          active={effectiveTab}
           isEditMode={isEditMode}
-          tabs={[
-            {
-              label: InfillDevelopmentCompensationFieldTitles.BASIC_INFO,
-              allow: true,
-              isDirty: isInfillDevelopmentFormDirty,
-              hasError: isSaveClicked && !isFormValid,
-            },
-            {
-              label: InfillDevelopmentCompensationFieldTitles.MAP,
-              allow: isFieldAllowedToRead(
-                infillDevelopmentAttributes,
-                InfillDevelopmentCompensationLeasesFieldPaths.LEASE,
-              ),
-            },
-          ]}
+          tabs={tabs}
           onTabClick={handleTabClick}
         />
       </PageNavigationWrapper>
@@ -560,7 +562,7 @@ const InfillDevelopmentPage = () => {
           />
         </Authorization>
 
-        <TabContent active={activeTab}>
+        <TabContent active={effectiveTab}>
           <TabPane>
             <ContentContainer>
               <Title

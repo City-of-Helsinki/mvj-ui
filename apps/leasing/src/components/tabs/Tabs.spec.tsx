@@ -1,7 +1,8 @@
 import React from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import Tabs from "@/components/tabs/Tabs";
+import { MemoryRouter, useLocation, useNavigate } from "react-router";
+import Tabs, { getAllowedTabIndex } from "@/components/tabs/Tabs";
 import TabContent from "@/components/tabs/TabContent";
 
 afterEach(cleanup);
@@ -92,6 +93,91 @@ describe("Tabs", () => {
     ).toBe("true");
     rerender(<Tabs active="invalid" onTabClick={vi.fn()} tabs={tabs} />);
     expect(screen.getAllByRole("tab")).toHaveLength(3);
+  });
+
+  it.each(["999", "1", "invalid"])(
+    "normalizes unavailable URL tab %s and displays the permitted panel",
+    (requestedTab) => {
+      const allowedTabs = [
+        { label: "Hidden", allow: false },
+        { label: "Also hidden", allow: false },
+        { label: "Rents", allow: true },
+      ];
+      const Page = () => {
+        const location = useLocation();
+        const navigate = useNavigate();
+        const query = new URLSearchParams(location.search);
+        const active = getAllowedTabIndex(
+          Number(query.get("tab")),
+          allowedTabs,
+        );
+        return (
+          <>
+            <span data-testid="url">{location.search}</span>
+            <Tabs
+              active={active}
+              tabs={allowedTabs}
+              onTabClick={(tab) => {
+                query.set("tab", String(tab));
+                navigate({ search: query.toString() });
+              }}
+            />
+            <TabContent active={active} selectedIndex={active === 2 ? 0 : -1}>
+              <div>Hidden content</div>
+              <div>Also hidden content</div>
+              <div>Rents content</div>
+            </TabContent>
+          </>
+        );
+      };
+
+      render(
+        <MemoryRouter initialEntries={[`/?tab=${requestedTab}&other=kept`]}>
+          <Page />
+        </MemoryRouter>,
+      );
+
+      const tab = screen.getByRole("tab", { name: "Rents" });
+      expect(tab.getAttribute("tabindex")).toBe("0");
+      expect(tab.getAttribute("aria-selected")).toBe("true");
+      expect(screen.getByTestId("url").textContent).toBe(
+        `?tab=${requestedTab}&other=kept`,
+      );
+      expect(screen.getByRole("tabpanel", { name: "Rents" }).textContent).toBe(
+        "Rents content",
+      );
+    },
+  );
+
+  it("does not request a fallback when no tabs are permitted", () => {
+    const onTabClick = vi.fn();
+    expect(getAllowedTabIndex(999, [{ label: "Hidden", allow: false }])).toBe(
+      -1,
+    );
+    render(<Tabs active={999} onTabClick={onTabClick} tabs={[]} />);
+    expect(screen.queryByRole("tablist")).toBeNull();
+    expect(onTabClick).not.toHaveBeenCalled();
+  });
+
+  it("normalizes a selection when permissions change", () => {
+    const onTabClick = vi.fn();
+    const permittedTabs = tabs.map((tab, index) =>
+      index === 2 ? { ...tab, allow: false } : tab,
+    );
+    const { rerender } = render(
+      <Tabs active={2} onTabClick={onTabClick} tabs={tabs} />,
+    );
+    rerender(
+      <Tabs
+        active={getAllowedTabIndex(2, permittedTabs)}
+        onTabClick={onTabClick}
+        tabs={permittedTabs}
+      />,
+    );
+    expect(onTabClick).not.toHaveBeenCalled();
+    expect(screen.getByRole("tab", { name: "Summary" }).tabIndex).toBe(0);
+    fireEvent.click(screen.getByRole("tab", { name: "Contracts" }));
+    expect(onTabClick).toHaveBeenCalledWith(3);
   });
 
   it("links an unfiltered panel and retains single-child content", () => {

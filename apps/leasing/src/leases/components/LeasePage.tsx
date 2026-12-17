@@ -33,7 +33,7 @@ import RentsEditMain from "./leaseSections/rent/RentsEditMain";
 import SingleLeaseMap from "./leaseSections/map/SingleLeaseMap";
 import Summary from "./leaseSections/summary/Summary";
 import SummaryEdit from "./leaseSections/summary/SummaryEdit";
-import Tabs from "@/components/tabs/Tabs";
+import Tabs, { getAllowedTabIndex } from "@/components/tabs/Tabs";
 import TabContent from "@/components/tabs/TabContent";
 import TabPane from "@/components/tabs/TabPane";
 import TenantsEdit from "./leaseSections/tenant/TenantsEdit";
@@ -1390,9 +1390,11 @@ const LeasePage: React.FC = () => {
       allow: isMethodAllowed(leaseMethods, Methods.GET),
     },
   ];
-  const selectedTabIndex = leaseTabs[activeTab]?.allow
-    ? leaseTabs.slice(0, activeTab).filter((tab) => tab.allow).length
-    : -1;
+  const effectiveTab = getAllowedTabIndex(activeTab, leaseTabs);
+  const selectedTabIndex =
+    effectiveTab >= 0
+      ? leaseTabs.slice(0, effectiveTab).filter((tab) => tab.allow).length
+      : -1;
   return (
     <FullWidthContainer>
       <PageNavigationWrapper>
@@ -1420,11 +1422,11 @@ const LeasePage: React.FC = () => {
                 label: ConfirmationModalTexts.DELETE_LEASE.LABEL,
                 title: ConfirmationModalTexts.DELETE_LEASE.TITLE,
               }}
-              isCancelDisabled={activeTab == 6}
-              isEditDisabled={activeTab == 6}
+              isCancelDisabled={effectiveTab == 6}
+              isEditDisabled={effectiveTab == 6}
               isEditMode={isEditMode}
               isSaveDisabled={
-                activeTab == 6 || (isSaveClicked && !areFormsValid)
+                effectiveTab == 6 || (isSaveClicked && !areFormsValid)
               }
               onCancel={cancelChanges}
               onComment={toggleCommentPanel}
@@ -1438,7 +1440,7 @@ const LeasePage: React.FC = () => {
         />
 
         <Tabs
-          active={activeTab}
+          active={effectiveTab}
           isEditMode={isEditMode}
           stretch
           tabs={leaseTabs}
@@ -1474,7 +1476,7 @@ const LeasePage: React.FC = () => {
             pageOverlayTarget,
           )}
 
-        <TabContent active={activeTab} selectedIndex={selectedTabIndex}>
+        <TabContent active={effectiveTab} selectedIndex={selectedTabIndex}>
           <TabPane>
             <ContentContainer>
               {isEditMode ? (
