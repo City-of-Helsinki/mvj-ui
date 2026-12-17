@@ -6,9 +6,9 @@
   background-color: variables.$light-gray;
   z-index: 1050;
   width: rem-calc(500px);
-  height: 100vh;
-  position: fixed;
-  top: 0;
+  height: calc(100dvh - 100%);
+  position: absolute;
+  top: 100%;
   right: rem-calc(-500px);
   padding: 0;
   box-shadow: -2px 0 5px 0 rgba(0, 0, 0, 0.09);
@@ -18,9 +18,8 @@
 
   &__wrapper {
     width: 100%;
-    padding: rem-calc(92px) rem-calc(20px) rem-calc(20px);
+    padding: rem-calc(20px);
     background-color: variables.$light-gray;
-    z-index: 1;
   }
 
   &__title {

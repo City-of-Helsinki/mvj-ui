@@ -12,6 +12,8 @@ import useAuth from "@/auth/useAuth";
 import LoginPage from "@shared/login/LoginPage";
 import SideMenu from "@/components/sideMenu/SideMenu";
 import TopNavigation from "@/components/topNavigation/TopNavigation";
+import PageNavigationContext from "@/components/content/PageNavigationContext";
+import PageOverlayContext from "@/components/content/PageOverlayContext";
 import { Routes, getRouteById } from "@/root/routes";
 import { clearError } from "@/api/slice";
 import { getError } from "@/api/selectors";
@@ -39,6 +41,10 @@ const App: React.FC<Props> = ({ children }) => {
   const location = useLocation();
   const [displaySideMenu, setDisplaySideMenu] = useState(false);
   const [displayUserGroups, setDisplayUserGroups] = useState(false);
+  const [pageNavigationTarget, setPageNavigationTarget] =
+    useState<HTMLDivElement | null>(null);
+  const [pageOverlayTarget, setPageOverlayTarget] =
+    useState<HTMLDivElement | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const { loggedIn, authenticatedUser, login, logout } = useAuth();
   const navigate = useNavigate();
@@ -145,40 +151,51 @@ const App: React.FC<Props> = ({ children }) => {
 
               <NotificationCenter />
 
-              <TopNavigation
-                isMenuOpen={displaySideMenu}
-                linkUrl={linkUrl}
-                onLogout={logOut}
-                pageTitle={pageTitle}
-                showSearch={showSearch}
-                toggleSideMenu={toggleSideMenu}
-                toggleDisplayUserGroups={toggleDisplayUserGroups}
-                username={get(authenticatedUser, "profile.name")}
-                userServiceUnits={userServiceUnits}
-                userActiveServiceUnit={userActiveServiceUnit}
-              />
+              <div className="app__navigation-stack">
+                <div className="app__header" ref={setPageOverlayTarget}>
+                  <TopNavigation
+                    isMenuOpen={displaySideMenu}
+                    linkUrl={linkUrl}
+                    onLogout={logOut}
+                    pageTitle={pageTitle}
+                    showSearch={showSearch}
+                    toggleSideMenu={toggleSideMenu}
+                    toggleDisplayUserGroups={toggleDisplayUserGroups}
+                    username={get(authenticatedUser, "profile.name")}
+                    userServiceUnits={userServiceUnits}
+                    userActiveServiceUnit={userActiveServiceUnit}
+                  />
 
-              {displayUserGroups && (
-                <section className="app__usergroup-list">
-                  <strong>Käyttäjäryhmät ja palvelukokonaisuudet</strong>
-                  {userGroups &&
-                    userGroups.length > 1 &&
-                    userGroups.map((group, index) => {
-                      return (
-                        <p className="usergroup-list-item" key={group}>
-                          {group}
-                        </p>
-                      );
-                    })}
-                </section>
-              )}
+                  {displayUserGroups && (
+                    <section className="app__usergroup-list">
+                      <strong>Käyttäjäryhmät ja palvelukokonaisuudet</strong>
+                      {userGroups &&
+                        userGroups.length > 1 &&
+                        userGroups.map((group) => {
+                          return (
+                            <p className="usergroup-list-item" key={group}>
+                              {group}
+                            </p>
+                          );
+                        })}
+                    </section>
+                  )}
+                  <SideMenu
+                    isOpen={displaySideMenu}
+                    onLinkClick={toggleSideMenu}
+                  />
+                </div>
+                <div ref={setPageNavigationTarget} />
+              </div>
 
               <section className="app__content">
-                <SideMenu
-                  isOpen={displaySideMenu}
-                  onLinkClick={toggleSideMenu}
-                />
-                <div className="wrapper">{children}</div>
+                <div className="wrapper">
+                  <PageNavigationContext.Provider value={pageNavigationTarget}>
+                    <PageOverlayContext.Provider value={pageOverlayTarget}>
+                      {children}
+                    </PageOverlayContext.Provider>
+                  </PageNavigationContext.Provider>
+                </div>
               </section>
             </div>
           );

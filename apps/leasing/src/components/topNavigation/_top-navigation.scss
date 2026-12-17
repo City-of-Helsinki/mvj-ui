@@ -3,10 +3,7 @@
 @use "../../styles/mixins";
 
 .top-navigation {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -17,7 +14,6 @@
   padding: 0 rem-calc(20px);
   background: variables.$white;
   z-index: 1060;
-  background-color: variables.$white;
 
   &::after {
     content: "";
@@ -86,11 +82,13 @@
   }
 
   &__right-wrapper {
+    --navigation-gap: clamp(#{rem-calc(8px)}, 1.5vw, #{rem-calc(20px)});
     display: flex;
+    align-items: center;
+    gap: var(--navigation-gap);
 
     .username-wrapper {
       line-height: 1;
-      margin-left: 20px;
       text-align: right;
 
       .username {
@@ -147,10 +145,6 @@
       baseline-shift: rem-calc(10px);
     }
 
-    .search {
-      margin: 0 rem-calc(40px) 0 0;
-    }
-
     .flag {
       position: relative;
       margin: 0 rem-calc(60px) 0 0;
@@ -158,7 +152,7 @@
 
     .user-service-unit {
       border-right: 1px solid #ddd;
-      padding-right: 20px;
+      padding-right: calc(var(--navigation-gap) / 2);
 
       form {
         min-width: 200px;

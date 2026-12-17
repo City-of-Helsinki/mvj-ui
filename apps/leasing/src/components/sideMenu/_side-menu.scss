@@ -6,11 +6,14 @@
   z-index: 1050;
   background-color: variables.$white;
   width: 268px;
-  height: 100vh;
-  position: fixed;
-  top: -100vh;
-  padding: rem-calc(92px) 0 0 0;
+  height: calc(100vh - 100%);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  transform: translateY(-100%);
+  padding: rem-calc(32px) 0 0 0;
   box-shadow: 2px 0 3px 0 rgba(0, 0, 0, 0.09);
+  overflow-y: auto;
 
   &.is-closing {
     @include mixins.transition(0.5s, all, ease-in-out);
@@ -47,11 +50,13 @@
         outline: none;
       }
     }
+
+    &.side-menu__submenu_items li a {
+      padding-left: rem-calc(40px);
+    }
   }
 
   &__submenu {
-    position: relative;
-
     &_header {
       display: flex !important;
       align-items: center;
@@ -66,16 +71,7 @@
     }
 
     &_items {
-      position: absolute;
-      left: 100%;
-      top: 0;
-      background-color: variables.$white;
-      box-shadow: 2px 0 3px 0 rgba(0, 0, 0, 0.09);
       display: none;
-
-      li a {
-        white-space: nowrap;
-      }
     }
 
     &--is-open {
@@ -89,5 +85,5 @@
 }
 
 .is-menu-open {
-  top: 0;
+  transform: translateY(0);
 }

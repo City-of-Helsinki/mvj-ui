@@ -427,7 +427,7 @@ const ContactPageView: React.FC<{
           onTabClick={handleTabClick}
         />
       </PageNavigationWrapper>
-      <PageContainerHds className="with-small-control-bar-and-tabs" hasTabs>
+      <PageContainerHds hasTabs>
         {isSaving && (
           <LoaderWrapper className="overlay-wrapper">
             <Loader isLoading={isSaving} />

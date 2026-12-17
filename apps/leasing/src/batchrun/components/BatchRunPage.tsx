@@ -97,7 +97,7 @@ const BatchJobsPage: React.FC = () => {
         />
       </PageNavigationWrapper>
 
-      <PageContainer className="with-tabs" hasTabs>
+      <PageContainer hasTabs>
         <TabContent active={activeTab}>
           <TabPane>
             <ContentContainer>

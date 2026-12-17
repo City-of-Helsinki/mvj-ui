@@ -3,10 +3,9 @@
 @use "../styles/mixins";
 
 .app {
-  margin-top: rem-calc(60px);
   width: 100%;
   display: block;
-  overflow: hidden;
+  overflow: clip;
   min-height: 100%;
 
   [type="radio"] {
@@ -18,9 +17,19 @@
     }
   }
 
+  &__navigation-stack {
+    position: sticky;
+    top: 0;
+    z-index: 1060;
+  }
+
+  &__header {
+    position: relative;
+  }
+
   &__usergroup-list {
     position: absolute;
-    top: rem-calc(60px);
+    top: 100%;
     right: 0;
     z-index: 1060;
     background-color: white;
@@ -34,7 +43,6 @@
   }
 
   &__content {
-    flex: 1;
     display: flex;
   }
   .wrapper {
@@ -86,10 +94,9 @@
 }
 
 .app-dev {
-  margin-top: rem-calc(60px);
   width: 100%;
   display: block;
-  overflow: hidden;
+  overflow: clip;
   min-height: 100%;
   background-image: url("/assets/images/dev-background.png");
   background-repeat: repeat;
@@ -103,10 +110,6 @@
     }
   }
 
-  &__content {
-    flex: 1;
-    display: flex;
-  }
   .wrapper {
     display: flex;
     position: relative;
