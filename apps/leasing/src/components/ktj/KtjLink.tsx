@@ -1,15 +1,13 @@
 import React, { PureComponent } from "react";
-import { connect } from "react-redux";
 import { saveAs } from "file-saver";
 import Loader from "@/components/loader/Loader";
 import LoaderWrapper from "@/components/loader/LoaderWrapper";
-import { getApiToken } from "@/auth/selectors";
+import { fetchWithApiToken } from "@/api/fetchWithApiToken";
 import {
   displayUIMessage,
   getApiUrlWithOutVersionSuffix,
 } from "@/util/helpers";
 type Props = {
-  apiToken: string;
   fileKey: string;
   fileName?: string;
   identifier: string;
@@ -28,7 +26,6 @@ class KtjLink extends PureComponent<Props, State> {
   };
   handleClick = () => {
     const {
-      apiToken,
       fileKey,
       fileName = "ktj_document",
       identifier,
@@ -47,10 +44,6 @@ class KtjLink extends PureComponent<Props, State> {
       `${apiUrlWithOutVersionSuffix}/${prefix}/tuloste/${fileKey}/pdf?${idKey}=${identifier}&lang=${langCode}`,
     );
 
-    if (apiToken) {
-      request.headers.set("Authorization", `Bearer ${apiToken}`);
-    }
-
     request.headers.set("Content-Type", "application/pdf");
 
     const stopLoader = () => {
@@ -61,7 +54,7 @@ class KtjLink extends PureComponent<Props, State> {
 
     const fetchFile = async () => {
       try {
-        const response = await fetch(request);
+        const response = await fetchWithApiToken(request);
 
         switch (response.status) {
           case 200: {
@@ -122,8 +115,4 @@ class KtjLink extends PureComponent<Props, State> {
   }
 }
 
-export default connect((state) => {
-  return {
-    apiToken: getApiToken(state),
-  };
-})(KtjLink);
+export default KtjLink;

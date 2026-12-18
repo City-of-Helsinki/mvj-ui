@@ -1,12 +1,11 @@
 import React from "react";
-import { connect } from "react-redux";
 import { debounce } from "lodash-es";
 import { saveAs } from "file-saver";
 import Button from "@/components/button/Button";
 import { ButtonColors } from "@/components/enums";
 import { displayUIMessage, getFileNameFromResponse } from "@/util/helpers";
-import { getApiToken } from "@/auth/selectors";
-type OwnProps = {
+import { fetchWithApiToken } from "@/api/fetchWithApiToken";
+type Props = {
   disabled: boolean;
   label: string;
   payload?: Record<string, any>;
@@ -14,12 +13,8 @@ type OwnProps = {
   onSuccess?: () => void;
   onFailure?: () => void;
 };
-type Props = OwnProps & {
-  apiToken: string;
-};
 
 const FileDownloadButton = ({
-  apiToken,
   disabled,
   label,
   payload,
@@ -42,11 +37,7 @@ const FileDownloadButton = ({
         request = new Request(url);
       }
 
-      if (apiToken) {
-        request.headers.set("Authorization", `Bearer ${apiToken}`);
-      }
-
-      const response = await fetch(request);
+      const response = await fetchWithApiToken(request);
 
       switch (response.status) {
         case 200: {
@@ -116,8 +107,4 @@ const FileDownloadButton = ({
   );
 };
 
-export default connect((state) => {
-  return {
-    apiToken: getApiToken(state),
-  };
-})(FileDownloadButton) as React.ComponentType<OwnProps>;
+export default FileDownloadButton;

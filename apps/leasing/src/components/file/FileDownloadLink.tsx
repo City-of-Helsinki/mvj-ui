@@ -1,11 +1,10 @@
 import React, { PureComponent } from "react";
-import { connect } from "react-redux";
 import { saveAs } from "file-saver";
 import classNames from "classnames";
 import Loader from "@/components/loader/Loader";
 import LoaderWrapper from "@/components/loader/LoaderWrapper";
 import { displayUIMessage, getFileNameFromResponse } from "@/util/helpers";
-import { getApiToken } from "@/auth/selectors";
+import { fetchWithApiToken } from "@/api/fetchWithApiToken";
 
 // @ts-ignore
 const pdfPolicy = window.trustedTypes?.createPolicy("pdf-policy", {
@@ -13,7 +12,6 @@ const pdfPolicy = window.trustedTypes?.createPolicy("pdf-policy", {
 });
 
 type Props = {
-  apiToken: string;
   className?: string;
   fileName?: string;
   fileUrl: string;
@@ -30,7 +28,6 @@ class FileDownloadLink extends PureComponent<Props, State> {
   };
   handleClick = () => {
     const {
-      apiToken,
       fileName: fileNameProp,
       fileUrl,
       label,
@@ -51,12 +48,8 @@ class FileDownloadLink extends PureComponent<Props, State> {
     const fetchFile = async () => {
       const request = new Request(fileUrl);
 
-      if (apiToken) {
-        request.headers.set("Authorization", `Bearer ${apiToken}`);
-      }
-
       try {
-        const response = await fetch(request);
+        const response = await fetchWithApiToken(request);
 
         switch (response.status) {
           case 200: {
@@ -157,8 +150,4 @@ class FileDownloadLink extends PureComponent<Props, State> {
   }
 }
 
-export default connect((state) => {
-  return {
-    apiToken: getApiToken(state),
-  };
-})(FileDownloadLink);
+export default FileDownloadLink;
