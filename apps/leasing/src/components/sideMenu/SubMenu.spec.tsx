@@ -39,7 +39,21 @@ describe("SubMenu", () => {
     );
     const toggle = screen.getByRole("button", { name: "Tools" });
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(toggle);
+    expect(
+      toggle
+        .querySelector('svg[aria-label="angle-down"]')
+        ?.getAttribute("aria-hidden"),
+    ).toBe("true");
+    fireEvent.click(toggle.querySelector('svg[aria-label="angle-down"] path')!);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(
+      toggle
+        .querySelector('svg[aria-label="angle-up"]')
+        ?.getAttribute("aria-hidden"),
+    ).toBe("true");
+    fireEvent.click(toggle.querySelector('svg[aria-label="angle-up"] path')!);
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(toggle.querySelector('svg[aria-label="angle-down"] path')!);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     const link = screen.getByText("Reports");
     const submenu = container.querySelector(".side-menu__submenu");
@@ -55,5 +69,9 @@ describe("SubMenu", () => {
     expect(submenu?.classList.contains("side-menu__submenu--is-open")).toBe(
       false,
     );
+    fireEvent.click(toggle.querySelector('svg[aria-label="angle-down"] path')!);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(document.body);
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
   });
 });
