@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef } from "react";
 import { Link } from "react-router";
 import classNames from "classnames";
-import { IconAngleRight, IconSize } from "hds-react";
+import { IconAngleDown, IconAngleUp, IconSize } from "hds-react";
 import Authorization from "@/components/authorization/Authorization";
 import { KeyCodes } from "@/enums";
 type Props = {
@@ -19,9 +19,8 @@ const SubMenu = ({ header, isOpen, items, menuKey, onHeaderClick }: Props) => {
 
   useEffect(() => {
     const onDocumentClick = (event: MouseEvent) => {
-      const target = event.target;
       const el = rootRef.current;
-      if (isOpen && el && target instanceof Node && !el.contains(target)) {
+      if (isOpen && el && !event.composedPath().includes(el)) {
         onHeaderClick("");
       }
     };
@@ -56,7 +55,11 @@ const SubMenu = ({ header, isOpen, items, menuKey, onHeaderClick }: Props) => {
         aria-controls={itemsId}
       >
         <span>{header}</span>
-        <IconAngleRight size={IconSize.Small} aria-hidden="true" />
+        {isOpen ? (
+          <IconAngleUp size={IconSize.Small} aria-hidden="true" />
+        ) : (
+          <IconAngleDown size={IconSize.Small} aria-hidden="true" />
+        )}
       </button>
       <ul id={itemsId} className="side-menu__submenu_items">
         {items.map((item, index) => {
