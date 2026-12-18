@@ -4,7 +4,6 @@ import apiReducer from "@/api/slice";
 import areaNoteReducer from "@/areaNote/slice";
 import areaSearchReducer from "@/areaSearch/slice";
 import auditLogReducer from "@/auditLog/slice";
-import { authReducer } from "@/auth/reducer";
 import batchrunReducer from "@/batchrun/slice";
 import billingPeriodReducer from "@/billingPeriods/slice";
 import collectionCourtDecisionReducer from "@/collectionCourtDecision/slice";
@@ -50,7 +49,6 @@ export default combineReducers({
   areaNote: areaNoteReducer,
   areaSearch: areaSearchReducer,
   auditLog: auditLogReducer,
-  auth: authReducer,
   batchrun: batchrunReducer,
   billingPeriod: billingPeriodReducer,
   collectionCourtDecision: collectionCourtDecisionReducer,

@@ -4,7 +4,6 @@ import Modal from "@/components/modal/Modal";
 import ModalButtonWrapper from "@/components/modal/ModalButtonWrapper";
 import Button from "@/components/button/Button";
 import { createPlotApplicationOpeningRecord } from "@/plotApplications/actions";
-import { getLoggedInUser } from "@/auth/selectors";
 import { getUsersPermissions } from "@/usersPermissions/selectors";
 import { UsersPermissions } from "@/usersPermissions/enums";
 import { getHoursAndMinutes } from "@/util/date";
@@ -17,16 +16,14 @@ type Props = {
 };
 type InnerProps = Props & {
   data: Record<string, any> | null | undefined;
-  currentUser?: Record<string, any>;
   userPermissions?: UsersPermissionsType;
   createPlotApplicationOpeningRecord?: (...args: Array<any>) => any;
 };
 
 class PlotApplicationsListOpeningModal extends Component<InnerProps> {
   openApplications = () => {
-    const { createPlotApplicationOpeningRecord, data, currentUser } =
-      this.props;
-    createPlotApplicationOpeningRecord(data?.id, currentUser);
+    const { createPlotApplicationOpeningRecord, data } = this.props;
+    createPlotApplicationOpeningRecord(data?.id);
   };
 
   render(): JSX.Element {
@@ -100,7 +97,6 @@ class PlotApplicationsListOpeningModal extends Component<InnerProps> {
 
 export default connect(
   (state: RootState) => ({
-    currentUser: getLoggedInUser(state),
     userPermissions: getUsersPermissions(state),
   }),
   {

@@ -39,6 +39,11 @@
   line-height: 1.5;
 }
 
+.error {
+  margin: 0 0 hds.$spacing-m;
+  text-align: start;
+}
+
 .koros {
   fill: hds.$color-bus;
 }
