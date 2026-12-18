@@ -64,3 +64,13 @@ export const LIST_TABLE_PAGE_SIZE = 25;
  * @const {string}
  */
 export const SERVICE_MAP_URL = "https://api.hel.fi/servicemap/v2";
+
+/**
+ * Maximum file size for uploads in megabytes
+ */
+export const MAX_FILE_SIZE_MB = 20;
+
+/**
+ * Maximum file size for uploads in bytes
+ */
+export const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
