@@ -46,7 +46,14 @@ const App: React.FC<Props> = ({ children }) => {
   const [pageOverlayTarget, setPageOverlayTarget] =
     useState<HTMLElement | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
-  const { loggedIn, authenticatedUser, login, logout } = useAuth();
+  const redirectPath = `${location.pathname}${location.search}${location.hash}`;
+  const {
+    canRenderProtectedApp,
+    apiTokenFailed,
+    authenticatedUser,
+    login,
+    logout,
+  } = useAuth(redirectPath);
   const navigate = useNavigate();
 
   const apiError = useAppSelector(getError);
@@ -64,14 +71,8 @@ const App: React.FC<Props> = ({ children }) => {
   useActiveServiceUnitSync();
 
   const handleLogin = () => {
-    const { pathname, search } = location;
-    const redirectPath = `${pathname}${search}`;
     setIsLoggingIn(true);
     login(redirectPath);
-  };
-
-  const logOut = () => {
-    logout();
   };
 
   const toggleSideMenu = () => {
@@ -88,7 +89,7 @@ const App: React.FC<Props> = ({ children }) => {
 
   const appStyle = IS_DEVELOPMENT_URL ? "app-dev" : "app";
 
-  if (!loggedIn) {
+  if (!canRenderProtectedApp) {
     return (
       <div className={appStyle}>
         <NotificationCenter />
@@ -99,8 +100,20 @@ const App: React.FC<Props> = ({ children }) => {
           handleDismiss={handleDismissErrorModal}
         />
 
-        <LoginPage buttonDisabled={isLoggingIn} onLoginClick={handleLogin} />
-        <Loader isLoading={!loggedIn && isLoggingIn} />
+        <LoginPage
+          buttonDisabled={isLoggingIn}
+          onLoginClick={handleLogin}
+          error={
+            apiTokenFailed
+              ? {
+                  label: "Käyttöoikeuksien haku epäonnistui",
+                  message:
+                    "Yritä kirjautua uudelleen tai ota yhteyttä ylläpitoon.",
+                }
+              : undefined
+          }
+        />
+        <Loader isLoading={isLoggingIn} />
 
         {location.pathname === getRouteById(Routes.CALLBACK) && children}
       </div>
@@ -156,7 +169,7 @@ const App: React.FC<Props> = ({ children }) => {
                   <TopNavigation
                     isMenuOpen={displaySideMenu}
                     linkUrl={linkUrl}
-                    onLogout={logOut}
+                    onLogout={logout}
                     pageTitle={pageTitle}
                     showSearch={showSearch}
                     toggleSideMenu={toggleSideMenu}

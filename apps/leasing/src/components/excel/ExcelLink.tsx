@@ -1,14 +1,12 @@
 import React, { PureComponent } from "react";
-import { connect } from "react-redux";
 import { saveAs } from "file-saver";
 import ExcelIcon from "@/components/icons/ExcelIcon";
 import Loader from "@/components/loader/Loader";
 import LoaderWrapper from "@/components/loader/LoaderWrapper";
-import { getApiToken } from "@/auth/selectors";
+import { fetchWithApiToken } from "@/api/fetchWithApiToken";
 import { displayUIMessage } from "@/util/helpers";
 type Props = {
   label: string;
-  apiToken: string;
   fileName?: string;
   identifier: string;
   url: string;
@@ -23,13 +21,7 @@ class ExcelLink extends PureComponent<Props, State> {
     isLoading: false,
   };
   handleClick = () => {
-    const {
-      apiToken,
-      fileName = "Raportti",
-      identifier,
-      url,
-      query,
-    } = this.props;
+    const { fileName = "Raportti", identifier, url, query } = this.props;
     const { isLoading } = this.state;
     const filename = `${identifier}-${fileName}.xlsx`;
     if (isLoading) return;
@@ -37,10 +29,6 @@ class ExcelLink extends PureComponent<Props, State> {
       isLoading: true,
     });
     const request = new Request(`${url}?${query}&format=xlsx`);
-
-    if (apiToken) {
-      request.headers.set("Authorization", `Bearer ${apiToken}`);
-    }
 
     request.headers.set("Content-Type", "application/xlsx");
 
@@ -52,7 +40,7 @@ class ExcelLink extends PureComponent<Props, State> {
 
     const fetchFile = async () => {
       try {
-        const response = await fetch(request);
+        const response = await fetchWithApiToken(request);
 
         switch (response.status) {
           case 200: {
@@ -114,8 +102,4 @@ class ExcelLink extends PureComponent<Props, State> {
   }
 }
 
-export default connect((state) => {
-  return {
-    apiToken: getApiToken(state),
-  };
-})(ExcelLink);
+export default ExcelLink;

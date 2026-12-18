@@ -1,116 +1,116 @@
-import { useEffect, useCallback, useMemo } from "react";
-import { useAppDispatch, useAppSelector } from "@/root/hooks";
+import { useEffect, useCallback, useState } from "react";
 import {
-  useApiTokens,
-  useOidcClient,
-  useApiTokensClientTracking,
+  isApiTokensFetchFailedErrorSignal,
   isApiTokensUpdatedSignal,
-  isApiTokensRemovedSignal,
-  isApiTokensRenewalStartedSignal,
+  isInvalidApiTokensErrorSignal,
+  useApiTokens,
+  useOidcClientTracking,
+  useApiTokensClientTracking,
   useAuthenticatedUser,
+  type OidcClient,
 } from "hds-react";
 import { setRedirectUrlToSessionStorage } from "@/util/storage";
 import { Routes, getRouteById } from "@/root/routes";
-import {
-  clearApiToken,
-  clearUser,
-  userFound,
-  receiveApiToken,
-} from "./actions";
-import { getApiToken, getLoggedInUser } from "./selectors";
-import { apiTokenKeyName } from "@/auth/constants";
+import { apiTokenKeyName, automaticLoginStorageKey } from "@/auth/constants";
 
-const useAuth = () => {
-  const { login: oidcLogin, logout: oidcLogout } = useOidcClient();
+const useAuth = (redirectPath?: string) => {
+  const [oidcSignal, , oidcClient] = useOidcClientTracking();
+  const { login: oidcLogin, logout: oidcLogout } = oidcClient;
   const authenticatedUser = useAuthenticatedUser();
-  const dispatch = useAppDispatch();
-  const [apiTokensClientSignal, apiTokensClientSignalReset] =
-    useApiTokensClientTracking();
-  const { getStoredApiTokens } = useApiTokens();
+  const [apiTokensSignal] = useApiTokensClientTracking();
+  const { getStoredApiTokens, isRenewing } = useApiTokens();
+  const [, apiTokens] = getStoredApiTokens();
+  const hasApiToken = Boolean(apiTokens?.[apiTokenKeyName]);
+  const renewing = isRenewing();
+  const [apiTokenFetchFailed, setApiTokenFetchFailed] = useState(false);
 
-  const reduxUser = useAppSelector(getLoggedInUser);
-  const reduxApiToken = useAppSelector(getApiToken);
-
-  // Sync user updates
   useEffect(() => {
-    if (authenticatedUser) {
-      const isUserEqual =
-        JSON.stringify(authenticatedUser) === JSON.stringify(reduxUser);
-      if (!reduxUser || !isUserEqual) dispatch(userFound(authenticatedUser));
-    } else {
-      if (reduxApiToken) dispatch(clearApiToken());
-      if (reduxUser) dispatch(clearUser());
+    if (!apiTokensSignal) return;
+    if (
+      isApiTokensFetchFailedErrorSignal(apiTokensSignal) ||
+      isInvalidApiTokensErrorSignal(apiTokensSignal)
+    ) {
+      setApiTokenFetchFailed(true);
+    } else if (isApiTokensUpdatedSignal(apiTokensSignal)) {
+      setApiTokenFetchFailed(false);
     }
-  }, [authenticatedUser, dispatch, reduxApiToken, reduxUser]);
+  }, [apiTokensSignal]);
 
-  // Initial sync for apiToken
+  const hasApiAccess = Boolean(authenticatedUser) && hasApiToken;
+  const [hadApiAccess, setHadApiAccess] = useState(hasApiAccess);
+  // HDS clears the stored token during renewal, so remember earlier access.
+  if ((!authenticatedUser || !renewing) && hadApiAccess !== hasApiAccess) {
+    setHadApiAccess(hasApiAccess);
+  }
+
+  const canRenderProtectedApp =
+    Boolean(authenticatedUser) && (hasApiToken || (renewing && hadApiAccess));
+  const apiTokenFailed =
+    apiTokenFetchFailed && Boolean(authenticatedUser) && !hasApiToken;
+
   useEffect(() => {
-    const [_error, apiToken] = getStoredApiTokens();
-    if (apiToken) {
-      dispatch(receiveApiToken(apiToken));
-    }
-  }, [dispatch, getStoredApiTokens]);
-
-  // Sync apiToken updates
-  useEffect(() => {
-    // Signal call order
-    // 1. Always called in the renew cycle, does not indicate itention to only remove
-    if (isApiTokensRemovedSignal(apiTokensClientSignal)) {
-      // Placeholder for future use
-    }
-    // 2.
-    if (isApiTokensRenewalStartedSignal(apiTokensClientSignal)) {
-      // Placeholder for future use
-    }
-    // 3.
-    if (isApiTokensUpdatedSignal(apiTokensClientSignal)) {
-      const [_error, apiToken] = getStoredApiTokens();
-      if (apiToken && apiToken?.[apiTokenKeyName] !== reduxApiToken) {
-        dispatch(receiveApiToken(apiToken));
-      }
+    if (
+      !redirectPath ||
+      redirectPath.startsWith("/callback") ||
+      authenticatedUser ||
+      oidcClient.isRenewing() ||
+      oidcClient.getState() !== "NO_SESSION"
+    ) {
+      return;
     }
 
-    return apiTokensClientSignalReset;
-  }, [
-    apiTokensClientSignal,
-    apiTokensClientSignalReset,
-    getStoredApiTokens,
-    dispatch,
-    reduxApiToken,
-  ]);
-
-  const loggedIn = Boolean(reduxUser) && Boolean(reduxApiToken);
-
-  const determineRedirectPath = (redirectPath: string): string => {
-    if (!redirectPath || redirectPath.startsWith("/callback")) {
-      return getRouteById(Routes.LEASES);
-    }
-    return redirectPath;
-  };
+    tryAutomaticLogin(oidcLogin, redirectPath);
+  }, [authenticatedUser, oidcClient, oidcLogin, oidcSignal, redirectPath]);
 
   const login = useCallback(
     (redirectPath: string) => {
-      // avoid setting redirectPath to `/callback`, which could happen if there was an error during login
-      // and user returns to the callback url with error, and then tries to log in again
-      const finalRedirectPath = determineRedirectPath(redirectPath);
-      setRedirectUrlToSessionStorage(finalRedirectPath);
+      skipAutomaticLogin();
+      setRedirectUrlToSessionStorage(
+        !redirectPath || redirectPath.startsWith("/callback")
+          ? getRouteById(Routes.LEASES)
+          : redirectPath,
+      );
       oidcLogin();
     },
     [oidcLogin],
   );
 
   const logout = useCallback(() => {
-    dispatch(clearApiToken());
-    dispatch(clearUser());
+    skipAutomaticLogin();
     oidcLogout();
-  }, [oidcLogout, dispatch]);
+  }, [oidcLogout]);
 
   return {
-    loggedIn,
+    canRenderProtectedApp,
+    apiTokenFailed,
     authenticatedUser,
     login,
     logout,
   };
+};
+
+const tryAutomaticLogin = (
+  login: OidcClient["login"],
+  redirectPath: string,
+) => {
+  try {
+    if (sessionStorage.getItem(automaticLoginStorageKey)) return;
+    sessionStorage.setItem(automaticLoginStorageKey, "pending");
+  } catch {
+    return;
+  }
+
+  setRedirectUrlToSessionStorage(redirectPath);
+  // Attempt to login that doesn't require user action
+  login({ prompt: "none" });
+};
+
+const skipAutomaticLogin = () => {
+  try {
+    sessionStorage.setItem(automaticLoginStorageKey, "done");
+  } catch {
+    return;
+  }
 };
 
 export default useAuth;

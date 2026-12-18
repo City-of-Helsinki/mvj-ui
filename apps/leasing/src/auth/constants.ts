@@ -1,4 +1,21 @@
-import type { LoginProviderProps } from "hds-react";
+import { createTokenizedFetchModule, type LoginProviderProps } from "hds-react";
+import { MissingApiTokenError } from "@/api/errors";
+
+export const automaticLoginStorageKey = "leasing.automaticLogin";
+
+export const apiTokenKeyName: string =
+  import.meta.env.VITE_TUNNISTUS_OIDC_API_AUDIENCE || "mvj-api";
+
+export const leasingTokenizedFetchModule = createTokenizedFetchModule({
+  keepTokensWhileRenewing: false,
+  tokenSetter: (headers, apiTokens) => {
+    const apiToken = apiTokens[apiTokenKeyName];
+    if (!apiToken) throw new MissingApiTokenError();
+
+    if (headers instanceof Headers) headers.delete("Authorization");
+    return { Authorization: `Bearer ${apiToken}` };
+  },
+});
 
 // Tunnistus SSO
 const loginProviderTunnistusProperties: LoginProviderProps = {
@@ -18,12 +35,10 @@ const loginProviderTunnistusProperties: LoginProviderProps = {
       grantType: "urn:ietf:params:oauth:grant-type:uma-ticket",
       permission: "#access",
     },
-    audiences: [import.meta.env.VITE_TUNNISTUS_OIDC_API_AUDIENCE],
+    audiences: [apiTokenKeyName],
   },
   sessionPollerSettings: { pollIntervalInMs: 300000 }, // 300000ms = 5min
+  modules: [leasingTokenizedFetchModule],
 };
 
 export const loginProviderProperties = loginProviderTunnistusProperties;
-const tunnistusApiTokenKeyName: string =
-  import.meta.env.VITE_TUNNISTUS_OIDC_API_AUDIENCE || "mvj-api";
-export const apiTokenKeyName = tunnistusApiTokenKeyName;

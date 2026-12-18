@@ -7,7 +7,7 @@ import type { FormApi } from "final-form";
 import { ActionTypes, ModalConsumer } from "@/app/ModalContext";
 import AddButtonSecondary from "@/components/form/AddButtonSecondary";
 import Authorization from "@/components/authorization/Authorization";
-import { getLoggedInUser } from "@/auth/selectors";
+import { useAuthenticatedUser } from "hds-react";
 import BoxItemContainer from "@/components/content/BoxItemContainer";
 import FormText from "@/components/form/FormText";
 import GreenBox from "@/components/content/GreenBox";
@@ -134,7 +134,7 @@ type Props = {
 const InspectionsEdit: React.FC<Props> = ({ formApi }) => {
   const usersPermissions = useAppSelector(getUsersPermissions);
   const leaseAttributes = useAppSelector(getLeaseAttributes);
-  const user = useAppSelector(getLoggedInUser);
+  const user = useAuthenticatedUser();
 
   return (
     <Form form={formApi} onSubmit={formApi.submit}>

@@ -117,7 +117,7 @@ import {
   setPageTitle,
 } from "@/util/helpers";
 import { getRouteById, Routes } from "@/root/routes";
-import { getLoggedInUser } from "@/auth/selectors";
+import { useAuthenticatedUser } from "hds-react";
 import {
   getCommentsByLease,
   getAttributes as getCommentAttributes,
@@ -234,7 +234,7 @@ const LeasePage: React.FC = () => {
   const isFetching = useAppSelector(getIsFetching);
   const isSaveClicked = useAppSelector(getIsSaveClicked);
   const leaseTypeList = useAppSelector(getLeaseTypeList);
-  const loggedUser = useAppSelector(getLoggedInUser);
+  const loggedUser = useAuthenticatedUser();
   const userActiveServiceUnit = useAppSelector(getUserActiveServiceUnit);
   const vats = useAppSelector(getVats);
 

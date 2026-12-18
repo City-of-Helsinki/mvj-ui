@@ -126,7 +126,7 @@ export const isLeaseEmpty = (lease: Lease): boolean => {
  */
 export const isLeaseCreatedByUser = (
   lease: Lease,
-  user: Record<string, any>,
+  user: Record<string, any> | null,
 ): boolean => {
   const preparerUsername = get(lease, "preparer.username");
   const userEmail = get(user, "profile.email");
@@ -143,7 +143,7 @@ export const isLeaseCreatedByUser = (
 export const isUserAllowedToDeleteEmptyLease = (
   lease: Lease,
   comments: CommentList,
-  user: Record<string, any>,
+  user: Record<string, any> | null,
 ): boolean =>
   isLeaseEmpty(lease) &&
   comments &&
@@ -846,7 +846,7 @@ export const getContentInspections = (
  */
 export const getContentConstructabilityEmail = (
   lease: Lease,
-  user: Record<string, any>,
+  user: Record<string, any> | null,
   text: string | null | undefined,
 ): string => {
   let emailContent = `Vuokraustunnus: ${getContentLeaseIdentifier(lease) || "-"}\n`;

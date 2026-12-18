@@ -1,272 +1,178 @@
-import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import { renderHook, act, cleanup, waitFor } from "@testing-library/react";
-import React from "react";
-import { Provider } from "react-redux";
+import { act, renderHook } from "@testing-library/react";
 import {
-  useAuthenticatedUser,
-  isApiTokensUpdatedSignal,
-  LoginProvider,
-  LoginProviderProps,
-  useApiTokens,
-  useApiTokensClientTracking,
-  apiTokensClientEvents,
+  ApiTokensClientError,
+  createApiTokensClientErrorSignal,
   createApiTokensClientEventSignal,
 } from "hds-react";
-import type { User } from "oidc-client-ts";
-import type { ModuleNamespace } from "vite/types/hot";
-import type { Store } from "redux";
-import { configureStore } from "@reduxjs/toolkit";
-import {
-  clearApiToken,
-  receiveApiToken,
-  userFound,
-  clearUser,
-} from "./actions";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import useAuth from "./useAuth";
-import { setRedirectUrlToSessionStorage } from "@/util/storage";
-import { authReducer } from "./reducer";
-import { apiTokenKeyName } from "./constants";
+import { apiTokenKeyName, automaticLoginStorageKey } from "./constants";
 
-vi.mock("@/index", () => {
-  return {
-    store: vi.fn(),
-  };
-});
+const mocks = vi.hoisted(() => ({
+  useAuthenticatedUser: vi.fn(),
+  getStoredApiTokens: vi.fn(),
+  isRenewing: vi.fn(),
+  isOidcRenewing: vi.fn(),
+  apiTokensSignal: vi.fn(),
+  login: vi.fn(),
+  logout: vi.fn(),
+  setRedirectUrl: vi.fn(),
+}));
 
-vi.mock("@/root/routes", () => {
-  return {
-    getRouteById: vi.fn(),
-  };
-});
+vi.mock("hds-react", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("hds-react")>()),
+  useAuthenticatedUser: mocks.useAuthenticatedUser,
+  useApiTokens: () => ({
+    getStoredApiTokens: mocks.getStoredApiTokens,
+    isRenewing: mocks.isRenewing,
+  }),
+  useApiTokensClientTracking: () => [mocks.apiTokensSignal(), vi.fn(), {}],
+  useOidcClientTracking: () => [
+    undefined,
+    vi.fn(),
+    {
+      login: mocks.login,
+      logout: mocks.logout,
+      getState: () => "NO_SESSION",
+      isRenewing: mocks.isOidcRenewing,
+    },
+  ],
+}));
 
-vi.mock("@/util/storage", async (importOriginal) => {
-  const actual: ModuleNamespace = await importOriginal();
-  return {
-    ...actual,
-    setRedirectUrlToSessionStorage: vi.fn(
-      actual.setRedirectUrlToSessionStorage,
-    ),
-  };
-});
+vi.mock("@/root/routes", () => ({
+  Routes: { LEASES: "leases" },
+  getRouteById: () => "/leases",
+}));
 
-vi.mock("hds-react", async (importOriginal) => {
-  const actual: ModuleNamespace = await importOriginal();
-  return {
-    ...actual,
-    useAuthenticatedUser: vi.fn(actual.useAuthenticatedUser),
-    useApiTokens: vi.fn(() => {
-      return {
-        ...actual.useApiTokens,
-        getStoredApiTokens: vi.fn(actual.useApiTokens.getStoredApiTokens),
-      };
-    }),
-    useApiTokensClientTracking: vi.fn(actual.useApiTokensClientTracking),
-    useOidcClient: vi.fn(() => {
-      return {
-        ...actual.useOidcClient,
-        login: vi.fn(actual.login),
-        logout: vi.fn(actual.logout),
-      };
-    }),
-    isApiTokensUpdatedSignal: vi.fn(actual.isApiTokensUpdatedSignal),
-    isApiTokensRemovedSignal: vi.fn(actual.isApiTokensRemovedSignal),
-  };
-});
+vi.mock("@/util/storage", () => ({
+  setRedirectUrlToSessionStorage: mocks.setRedirectUrl,
+}));
 
-vi.mock("./actions", async (importOriginal) => {
-  const actual: ModuleNamespace = await importOriginal();
-  return {
-    ...actual,
-    clearApiToken: vi.fn(actual.clearApiToken),
-    clearUser: vi.fn(actual.clearUser),
-    receiveApiToken: vi.fn(actual.receiveApiToken),
-    userFound: vi.fn(actual.userFound),
-  };
-});
+const user = { profile: { name: "Test User" } };
+const tokens = { [apiTokenKeyName]: "test-api-token" };
 
 describe("useAuth", () => {
-  let mockStore: Store;
-  const loginProviderProperties: LoginProviderProps = {
-    userManagerSettings: {
-      authority: "http://localhost/openid/",
-      client_id: "mvj-ui",
-      scope: "openid profile http://localhost/mvj",
-      redirect_uri: `${location.origin}/callback`,
-    },
-    apiTokensClientSettings: { url: "https://localhost/api-tokens/" },
-    sessionPollerSettings: { pollIntervalInMs: 300000 }, // 300000ms = 5min
-  };
-
   beforeEach(() => {
-    mockStore = configureStore({
-      reducer: {
-        auth: authReducer,
-      },
-    });
+    vi.clearAllMocks();
+    sessionStorage.clear();
+    mocks.useAuthenticatedUser.mockReturnValue(null);
+    mocks.getStoredApiTokens.mockReturnValue([null, null]);
+    mocks.isRenewing.mockReturnValue(false);
+    mocks.isOidcRenewing.mockReturnValue(false);
+    mocks.apiTokensSignal.mockReturnValue(undefined);
   });
 
-  afterEach(() => {
-    vi.restoreAllMocks();
-    cleanup();
+  it("reports a failed API token exchange for a signed-in user", () => {
+    mocks.useAuthenticatedUser.mockReturnValue(user);
+    const failure = createApiTokensClientErrorSignal(
+      new ApiTokensClientError("denied", "API_TOKEN_FETCH_FAILED"),
+    );
+    mocks.apiTokensSignal.mockReturnValue(failure);
+    const { result, rerender } = renderHook(() => useAuth("/leases"));
+
+    expect(result.current.apiTokenFailed).toBe(true);
+    expect(result.current.canRenderProtectedApp).toBe(false);
+
+    mocks.apiTokensSignal.mockReturnValue(
+      createApiTokensClientEventSignal({ type: "API_TOKENS_UPDATED" }),
+    );
+    mocks.getStoredApiTokens.mockReturnValue([null, tokens]);
+    rerender();
+    expect(result.current.apiTokenFailed).toBe(false);
+    expect(result.current.canRenderProtectedApp).toBe(true);
   });
 
-  it("should initialize with loggedIn as false", () => {
-    vi.mocked(useApiTokens).mockReturnValue({
-      getStoredApiTokens: vi.fn().mockReturnValue([null, null]),
-    } as any);
-    const { result } = renderHook(() => useAuth(), {
-      wrapper: ({ children }) => (
-        <Provider store={mockStore}>
-          <LoginProvider {...loginProviderProperties}>{children}</LoginProvider>
-        </Provider>
+  it("does not report a token failure when nobody is signed in", () => {
+    mocks.apiTokensSignal.mockReturnValue(
+      createApiTokensClientErrorSignal(
+        new ApiTokensClientError("denied", "API_TOKEN_FETCH_FAILED"),
       ),
-    });
-    expect(result.current.loggedIn).toBe(false);
+    );
+    const { result } = renderHook(() => useAuth("/leases"));
+
+    expect(result.current.apiTokenFailed).toBe(false);
   });
 
-  it("should clear user and apitoken", async () => {
-    mockStore.dispatch(userFound({ name: "John Doe" } as unknown as User));
-    mockStore.dispatch(receiveApiToken({ [apiTokenKeyName]: "dummyApiToken" }));
-    vi.mocked(userFound).mockClear();
-    vi.mocked(receiveApiToken).mockClear();
-    vi.mocked(useAuthenticatedUser).mockReturnValue(null);
-    vi.mocked(useApiTokens).mockReturnValue({
-      getStoredApiTokens: vi.fn().mockReturnValue([null, null]),
-    } as any);
-    const { result } = renderHook(() => useAuth(), {
-      wrapper: ({ children }) => (
-        <Provider store={mockStore}>
-          <LoginProvider {...loginProviderProperties}>{children}</LoginProvider>
-        </Provider>
-      ),
-    });
-    expect(clearUser).toHaveBeenCalled();
-    expect(clearApiToken).toHaveBeenCalled();
-    await waitFor(() => {
-      expect(result.current.loggedIn).toBe(false);
-    });
+  it("tries no-prompt login only once per tab and saves the full return URL", () => {
+    const path = "/leases/42?tab=rent#details";
+    const { unmount } = renderHook(() => useAuth(path));
+    expect(mocks.setRedirectUrl).toHaveBeenCalledWith(path);
+    expect(mocks.login).toHaveBeenCalledExactlyOnceWith({ prompt: "none" });
+    unmount();
+
+    renderHook(() => useAuth(path));
+    expect(mocks.login).toHaveBeenCalledTimes(1);
   });
 
-  it("should trigger log in", () => {
-    const { result } = renderHook(() => useAuth(), {
-      wrapper: ({ children }) => (
-        <Provider store={mockStore}>
-          <LoginProvider {...loginProviderProperties}>{children}</LoginProvider>
-        </Provider>
-      ),
-    });
+  it("skips the callback route, saved sessions and in-progress OIDC renewal", () => {
+    renderHook(() => useAuth("/callback?error=login_required")).unmount();
 
-    act(() => {
-      result.current.login("/redirect-path");
-    });
-    expect(setRedirectUrlToSessionStorage).toHaveBeenCalledWith(
-      "/redirect-path",
-    );
+    mocks.useAuthenticatedUser.mockReturnValue(user);
+    renderHook(() => useAuth("/leases")).unmount();
+
+    mocks.useAuthenticatedUser.mockReturnValue(null);
+    mocks.isOidcRenewing.mockReturnValue(true);
+    renderHook(() => useAuth("/leases"));
+
+    expect(mocks.login).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem(automaticLoginStorageKey)).toBeNull();
   });
 
-  it("should find user on mount", () => {
-    const mockAuthenticatedUser = { name: "John Doe" };
-    vi.mocked(useAuthenticatedUser).mockReturnValue(
-      mockAuthenticatedUser as unknown as User,
-    );
-    const mockApiTokens = {
-      getStoredApiTokens: vi.fn().mockReturnValue([null, null]),
-    };
-    vi.mocked(useApiTokens).mockReturnValue(
-      mockApiTokens as unknown as ReturnType<typeof useApiTokens>,
-    );
-    renderHook(() => useAuth(), {
-      wrapper: ({ children }) => (
-        <Provider store={mockStore}>
-          <LoginProvider {...loginProviderProperties}>{children}</LoginProvider>
-        </Provider>
-      ),
-    });
+  it("does not automatically sign in again after explicit logout", () => {
+    mocks.useAuthenticatedUser.mockReturnValue(user);
+    const { result, rerender } = renderHook(() => useAuth("/leases"));
+    act(() => result.current.logout());
 
-    expect(userFound).toBeCalledWith(mockAuthenticatedUser);
+    mocks.useAuthenticatedUser.mockReturnValue(null);
+    rerender();
+
+    expect(mocks.logout).toHaveBeenCalledOnce();
+    expect(mocks.login).not.toHaveBeenCalled();
   });
 
-  it("should sync state for logged in user", async () => {
-    const mockAuthenticatedUser = { name: "John Doe" };
-    vi.mocked(useAuthenticatedUser).mockReturnValue(
-      mockAuthenticatedUser as unknown as User,
-    );
-    const storedApiTokens = { [apiTokenKeyName]: "dummyApiToken" };
-    const mockApiTokens = {
-      getStoredApiTokens: vi.fn().mockReturnValue([null, storedApiTokens]),
-    };
-    vi.mocked(useApiTokens).mockReturnValue(
-      mockApiTokens as unknown as ReturnType<typeof useApiTokens>,
-    );
-    const { result } = renderHook(() => useAuth(), {
-      wrapper: ({ children }) => (
-        <Provider store={mockStore}>
-          <LoginProvider {...loginProviderProperties}>{children}</LoginProvider>
-        </Provider>
-      ),
-    });
+  it("requires both the HDS user and the leasing audience token", () => {
+    const { result, rerender } = renderHook(useAuth);
+    expect(result.current.canRenderProtectedApp).toBe(false);
 
-    expect(userFound).toBeCalledWith(mockAuthenticatedUser);
-    expect(receiveApiToken).toBeCalledWith(storedApiTokens);
-    await waitFor(() => {
-      expect(result.current.loggedIn).toBe(true);
-    });
+    mocks.useAuthenticatedUser.mockReturnValue(user);
+    mocks.getStoredApiTokens.mockReturnValue([null, { other: "test-token" }]);
+    rerender();
+    expect(result.current.canRenderProtectedApp).toBe(false);
+
+    mocks.getStoredApiTokens.mockReturnValue([null, tokens]);
+    rerender();
+    expect(result.current.canRenderProtectedApp).toBe(true);
+
+    mocks.useAuthenticatedUser.mockReturnValue(null);
+    rerender();
+    expect(result.current.canRenderProtectedApp).toBe(false);
   });
 
-  it("should log out the user", () => {
-    const { result } = renderHook(() => useAuth(), {
-      wrapper: ({ children }) => (
-        <Provider store={mockStore}>
-          <LoginProvider {...loginProviderProperties}>{children}</LoginProvider>
-        </Provider>
-      ),
-    });
+  it("keeps an open session mounted during renewal, but not after a failed renewal", () => {
+    mocks.useAuthenticatedUser.mockReturnValue(user);
+    mocks.getStoredApiTokens.mockReturnValue([null, tokens]);
+    const { result, rerender } = renderHook(useAuth);
 
-    act(() => {
-      result.current.logout();
-    });
-    expect(clearApiToken).toHaveBeenCalled();
-    expect(clearUser).toHaveBeenCalled();
-    expect(result.current.loggedIn).toBe(false);
+    mocks.getStoredApiTokens.mockReturnValue([null, null]);
+    mocks.isRenewing.mockReturnValue(true);
+    rerender();
+    expect(result.current.canRenderProtectedApp).toBe(true);
+
+    mocks.isRenewing.mockReturnValue(false);
+    rerender();
+    expect(result.current.canRenderProtectedApp).toBe(false);
   });
 
-  it("should handle API token updates", async () => {
-    const mockAuthenticatedUser = { name: "John Doe" };
-    vi.mocked(useAuthenticatedUser).mockReturnValue(
-      mockAuthenticatedUser as unknown as User,
-    );
-    const updatedApiTokens = { [apiTokenKeyName]: "dummyApiToken2" };
-    const mockApiTokens = {
-      getStoredApiTokens: vi
-        .fn()
-        .mockReturnValueOnce([null, null])
-        .mockReturnValue([null, updatedApiTokens]),
-    };
-    vi.mocked(useApiTokens).mockReturnValue(
-      mockApiTokens as unknown as ReturnType<typeof useApiTokens>,
-    );
-    const apiTokensUpdatedSignal = createApiTokensClientEventSignal({
-      type: apiTokensClientEvents.API_TOKENS_UPDATED,
-    });
-    vi.mocked(useApiTokensClientTracking).mockReturnValue([
-      apiTokensUpdatedSignal,
-      () => null,
-      null,
-    ]);
-    const { result } = renderHook(() => useAuth(), {
-      wrapper: ({ children }) => (
-        <Provider store={mockStore}>
-          <LoginProvider {...loginProviderProperties}>{children}</LoginProvider>
-        </Provider>
-      ),
-    });
+  it("stores the return path and delegates login and logout to HDS", () => {
+    const { result } = renderHook(useAuth);
 
-    expect(isApiTokensUpdatedSignal).toHaveBeenCalledWith(
-      apiTokensUpdatedSignal,
-    );
-    expect(receiveApiToken).toHaveBeenCalledWith(updatedApiTokens);
-    await waitFor(() => {
-      expect(result.current.loggedIn).toBe(true);
-    });
+    act(() => result.current.login("/leases/42"));
+    expect(mocks.setRedirectUrl).toHaveBeenCalledWith("/leases/42");
+    act(() => result.current.login("/callback?error=denied"));
+    expect(mocks.setRedirectUrl).toHaveBeenLastCalledWith("/leases");
+    expect(mocks.login).toHaveBeenCalledTimes(2);
+
+    act(() => result.current.logout());
+    expect(mocks.logout).toHaveBeenCalledOnce();
   });
 });
