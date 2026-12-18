@@ -1,14 +1,8 @@
-import { call, select } from "redux-saga/effects";
-import { getApiToken } from "@/auth/selectors";
+import { call } from "redux-saga/effects";
+import { fetchWithApiToken } from "@/api/fetchWithApiToken";
 import { UI_ACCEPT_LANGUAGE_VALUE } from "@/api/constants";
 
 function* callApi(request: Request): Generator<any, any, any> {
-  const apiToken = yield select(getApiToken);
-
-  if (apiToken) {
-    request.headers.set("Authorization", `Bearer ${apiToken}`);
-  }
-
   request.headers.set("Accept-Language", UI_ACCEPT_LANGUAGE_VALUE);
 
   if (
@@ -19,7 +13,7 @@ function* callApi(request: Request): Generator<any, any, any> {
     request.headers.set("Content-Type", "application/json");
   }
 
-  const response = yield call(fetch, request);
+  const response = yield call(fetchWithApiToken, request);
   const status = response.status;
 
   switch (status) {

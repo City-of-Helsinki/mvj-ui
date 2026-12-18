@@ -1,10 +1,9 @@
 import React, { useState } from "react";
-import { connect } from "react-redux";
 import { saveAs } from "file-saver";
 import { Button, ButtonVariant, IconDownload, LoadingSpinner } from "hds-react";
 import { displayUIMessage, getFileNameFromResponse } from "@/util/helpers";
-import { getApiToken } from "@/auth/selectors";
-type OwnProps = {
+import { fetchWithApiToken } from "@/api/fetchWithApiToken";
+type Props = {
   disabled: boolean;
   label: string;
   payload?: Record<string, any>;
@@ -14,12 +13,8 @@ type OwnProps = {
   onSuccess?: () => void;
   onFailure?: () => void;
 };
-type Props = OwnProps & {
-  apiToken: string;
-};
 
 const FileDownloadButton = ({
-  apiToken,
   disabled,
   label,
   payload,
@@ -52,11 +47,8 @@ const FileDownloadButton = ({
       request = new Request(url, { signal: controller.signal });
     }
 
-    if (apiToken) {
-      request.headers.set("Authorization", `Bearer ${apiToken}`);
-    }
     try {
-      const response = await fetch(request);
+      const response = await fetchWithApiToken(request);
 
       clearTimeout(timeoutId);
 
@@ -153,8 +145,4 @@ const FileDownloadButton = ({
   );
 };
 
-export default connect((state) => {
-  return {
-    apiToken: getApiToken(state),
-  };
-})(FileDownloadButton);
+export default FileDownloadButton;

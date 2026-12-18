@@ -17,7 +17,7 @@ import {
 } from "@/leases/helpers";
 import { getUserFullName } from "@/users/helpers";
 import { formatDate, hasPermissions } from "@/util/helpers";
-import { getLoggedInUser } from "@/auth/selectors";
+import { useAuthenticatedUser } from "hds-react";
 import { getCurrentLease } from "@/leases/selectors";
 import { getUsersPermissions } from "@/usersPermissions/selectors";
 import type { Lease } from "@/leases/types";
@@ -25,7 +25,7 @@ import type { UsersPermissions as UsersPermissionsType } from "@/usersPermission
 
 const SendEmail: React.FC = () => {
   const currentLease: Lease = useAppSelector(getCurrentLease);
-  const loggedUser: Record<string, any> = useAppSelector(getLoggedInUser);
+  const loggedUser = useAuthenticatedUser();
   const usersPermissions: UsersPermissionsType =
     useAppSelector(getUsersPermissions);
 
