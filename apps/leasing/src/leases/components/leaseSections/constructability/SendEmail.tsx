@@ -109,7 +109,7 @@ const SendEmail: React.FC = () => {
                 <div className="constructability__send-email_sent-emails">
                   <Row>
                     <Column small={4} medium={3} large={2}>
-                      <FormTextTitle title="Lähetetty" />
+                      <FormTextTitle title="Lähetyspäivämäärä" />
                     </Column>
                     <Column small={4} medium={3} large={2}>
                       <FormTextTitle title="Lähettäjä" />
@@ -123,8 +123,10 @@ const SendEmail: React.FC = () => {
                       <Row key={index}>
                         <Column small={4} medium={3} large={2}>
                           <ListItem>
-                            {formatDate(email.created_at, "dd.MM.yyyy HH:mm") ||
-                              "-"}
+                            {formatDate(
+                              email.scheduled_date || email.created_at,
+                              "dd.MM.yyyy HH:mm",
+                            ) || "-"}
                           </ListItem>
                         </Column>
                         <Column small={4} medium={3} large={2}>

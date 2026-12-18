@@ -849,6 +849,7 @@ export const getContentEmailLogs = (
     return {
       id: email.id,
       created_at: email.created_at,
+      scheduled_date: email.scheduled_date,
       recipients: email.recipients.map((recipient) =>
         getContentUser(recipient),
       ),
