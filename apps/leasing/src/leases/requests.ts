@@ -1,4 +1,5 @@
 import callApi from "@/api/callApi";
+import callUploadRequest from "@/api/callUploadRequest";
 import createUrl, { standardStringifyQuery } from "@/api/createUrl";
 import type {
   CreateChargePayload,
@@ -140,8 +141,11 @@ export const fetchLeasesForContact = (
 export const sendEmail = (
   payload: SendEmailPayload,
 ): Generator<any, any, any> => {
-  const body = JSON.stringify(payload);
-  return callApi(
+  const { attachments = [], ...emailData } = payload;
+  const body = new FormData();
+  body.append("data", JSON.stringify(emailData));
+  attachments.forEach((file) => body.append("attachments", file));
+  return callUploadRequest(
     new Request(createUrl("send_email/"), {
       method: "POST",
       body,

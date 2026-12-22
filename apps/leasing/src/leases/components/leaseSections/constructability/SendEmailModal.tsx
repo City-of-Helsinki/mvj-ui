@@ -17,6 +17,10 @@ import { ButtonColors } from "@/components/enums";
 import { getUserOptions } from "@/users/helpers";
 import { sortStringByKeyAsc } from "@/util/helpers";
 import type { SelectListOption } from "@/types";
+import FieldTypeDatePicker from "@/components/form/final-form/FieldTypeDatePicker";
+import FormTextTitle from "@/components/form/FormTextTitle";
+import { FileInput } from "hds-react";
+import { MAX_FILE_SIZE_BYTES } from "@/util/constants";
 
 type FilterProps = {
   available: string;
@@ -46,8 +50,19 @@ const SendEmailModal: React.FC<Props> = ({
   );
   const [text, setText] = useState<string>("");
   const [userOptions, setUserOptions] = useState<Array<SelectListOption>>([]);
+  const [attachments, setAttachments] = useState<Array<File>>([]);
+  const [isScheduled, setIsScheduled] = useState<boolean>(false);
+  const [scheduledDate, setScheduledDate] = useState<Date | undefined>(
+    undefined,
+  );
 
   const prevIsOpen = useRef<boolean>(false);
+
+  const minScheduledDate = useMemo(() => {
+    const minDate = new Date();
+    minDate.setDate(minDate.getDate() + 1);
+    return minDate;
+  }, []);
 
   const getUserList = useCallback(
     async (search: string) => {
@@ -86,7 +101,10 @@ const SendEmailModal: React.FC<Props> = ({
       setFilterSelected("");
       setSelectedUsers([]);
       setText("");
+      setAttachments([]);
       setUserOptions([]);
+      setIsScheduled(false);
+      setScheduledDate(undefined);
 
       // Get default user list
       getUserList("");
@@ -117,6 +135,8 @@ const SendEmailModal: React.FC<Props> = ({
     onSend({
       recipients: selectedUsers.map((user) => Number(user.value)),
       text,
+      scheduledDate,
+      attachments,
     });
   };
 
@@ -126,6 +146,7 @@ const SendEmailModal: React.FC<Props> = ({
       title="Lähetä sähköposti"
       isOpen={isOpen}
       onClose={onClose}
+      scrollable
     >
       <FormText>Valitse sähköpostin vastaanottajat</FormText>
       <DualListBox
@@ -150,10 +171,7 @@ const SendEmailModal: React.FC<Props> = ({
       />
 
       <FormText>
-        <label htmlFor="send-email_text">
-          {" "}
-          Sähköpostiin liittyvä kommentti
-        </label>
+        <label htmlFor="send-email_text">Sähköpostiin liittyvä kommentti</label>
       </FormText>
       <TextAreaInput
         className="no-margin"
@@ -164,6 +182,65 @@ const SendEmailModal: React.FC<Props> = ({
         value={text}
       />
 
+      <FormText style={{ marginTop: "1rem", marginBottom: "0rem" }}>
+        Sähköpostin ajastus
+      </FormText>
+      <fieldset
+        className="form-field__boolean"
+        style={{ marginBottom: "1rem" }}
+      >
+        <label className="option-label">
+          <input
+            type="radio"
+            checked={!isScheduled}
+            name="sendMode"
+            onChange={() => {
+              setIsScheduled(false);
+              setScheduledDate(undefined);
+            }}
+          />
+          <span>Kiirellinen</span>
+        </label>
+        <label className="option-label">
+          <input
+            type="radio"
+            checked={isScheduled}
+            name="sendMode"
+            onChange={() => setIsScheduled(true)}
+          />
+          <span>Ajastettu</span>
+        </label>
+        {isScheduled && (
+          <div style={{ width: "20rem" }}>
+            <FormTextTitle required>Lähetyspäivämäärä</FormTextTitle>
+            <FieldTypeDatePicker
+              name="scheduled_date"
+              fieldAttributes={undefined}
+              input={{
+                name: "scheduled_date",
+                onBlur: () => {},
+                onFocus: () => {},
+                onChange: setScheduledDate,
+                value: scheduledDate,
+              }}
+              minDate={minScheduledDate}
+              meta={undefined}
+            />
+          </div>
+        )}
+      </fieldset>
+
+      {isOpen && (
+        <FileInput
+          id="sendEmailAttachments"
+          label=""
+          buttonLabel="Lisää liitetiedostoja"
+          multiple
+          maxSize={MAX_FILE_SIZE_BYTES}
+          onChange={setAttachments}
+        />
+      )}
+
       <ModalButtonWrapper>
         <Button
           className={ButtonColors.SECONDARY}
@@ -172,7 +249,7 @@ const SendEmailModal: React.FC<Props> = ({
         />
         <Button
           className={ButtonColors.SUCCESS}
-          disabled={!selectedUsers.length}
+          disabled={!selectedUsers.length || (isScheduled && !scheduledDate)}
           onClick={handleSend}
           text="Lähetä"
         />

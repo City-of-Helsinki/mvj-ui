@@ -11,21 +11,16 @@ import { sendEmail } from "@/leases/slice";
 import { ButtonColors } from "@/components/enums";
 import { SendEmailTypes } from "@/leases/enums";
 import { UsersPermissions } from "@/usersPermissions/enums";
-import {
-  getContentConstructabilityEmail,
-  getContentEmailLogs,
-} from "@/leases/helpers";
+import { getContentEmailLogs } from "@/leases/helpers";
 import { getUserFullName } from "@/users/helpers";
 import { formatDate, hasPermissions } from "@/util/helpers";
-import { getLoggedInUser } from "@/auth/selectors";
 import { getCurrentLease } from "@/leases/selectors";
 import { getUsersPermissions } from "@/usersPermissions/selectors";
-import type { Lease } from "@/leases/types";
+import type { Lease, SendEmailPayload } from "@/leases/types";
 import type { UsersPermissions as UsersPermissionsType } from "@/usersPermissions/types";
 
 const SendEmail: React.FC = () => {
   const currentLease: Lease = useAppSelector(getCurrentLease);
-  const loggedUser: Record<string, any> = useAppSelector(getLoggedInUser);
   const usersPermissions: UsersPermissionsType =
     useAppSelector(getUsersPermissions);
 
@@ -47,15 +42,13 @@ const SendEmail: React.FC = () => {
   };
 
   const handleSend = (values: Record<string, any>) => {
-    const payload = {
+    const payload: SendEmailPayload = {
       recipients: values.recipients,
-      text: getContentConstructabilityEmail(
-        currentLease,
-        loggedUser,
-        values.text,
-      ),
+      text: values.text,
       type: SendEmailTypes.CONSTRUCTABILITY,
       lease: currentLease.id,
+      scheduled_date: values.scheduledDate,
+      attachments: values.attachments,
     };
     dispatch(sendEmail(payload));
     setIsOpen(false);
@@ -116,7 +109,7 @@ const SendEmail: React.FC = () => {
                 <div className="constructability__send-email_sent-emails">
                   <Row>
                     <Column small={4} medium={3} large={2}>
-                      <FormTextTitle title="Lähetetty" />
+                      <FormTextTitle title="Lähetyspäivämäärä" />
                     </Column>
                     <Column small={4} medium={3} large={2}>
                       <FormTextTitle title="Lähettäjä" />
@@ -130,8 +123,10 @@ const SendEmail: React.FC = () => {
                       <Row key={index}>
                         <Column small={4} medium={3} large={2}>
                           <ListItem>
-                            {formatDate(email.created_at, "dd.MM.yyyy HH:mm") ||
-                              "-"}
+                            {formatDate(
+                              email.scheduled_date || email.created_at,
+                              "dd.MM.yyyy HH:mm",
+                            ) || "-"}
                           </ListItem>
                         </Column>
                         <Column small={4} medium={3} large={2}>

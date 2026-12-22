@@ -242,6 +242,8 @@ export type SendEmailPayload = {
   lease: LeaseId;
   recipients: Array<number>;
   text: string;
+  scheduled_date?: string | null;
+  attachments?: Array<File>;
 };
 export type IntendedUse = {
   id: number;
