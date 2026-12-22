@@ -1,4 +1,5 @@
 import type { RootState } from "@/root/types";
+import type { LeaseId } from "@/leases/types";
 
 /**
  * A generic type for options used in Select lists.
@@ -47,6 +48,19 @@ export type LeafletFeature = GeoJSON.Feature<
   LeafletFeatureGeometry,
   Record<string, any>
 >;
+export type LeafletLeaseFeature = GeoJSON.Feature<
+  LeafletFeatureGeometry,
+  LeaseFeatureProperties
+>;
+export type LeaseFeatureProperties = {
+  id: LeaseId;
+  feature_type: "lease";
+  identifier: string;
+  start_date?: string;
+  end_date?: string;
+  state?: string;
+  all_areas_in_preparation: boolean;
+};
 export type LeafletGeoJson = GeoJSON.FeatureCollection<
   LeafletFeatureGeometry,
   Record<string, any>

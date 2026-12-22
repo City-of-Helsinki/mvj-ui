@@ -1,11 +1,21 @@
 import React, { useCallback } from "react";
+import isFuture from "date-fns/isFuture";
+import type { StyleFunction } from "leaflet";
 import LeafletGeoJSONLayer from "@/components/map/LeafletGeoJSONLayer";
+import {
+  ARCHIVED_LEASE_AREA_COLOR,
+  DRAFT_LEASE_AREA_COLOR,
+} from "@/components/map/mapStyles";
 import useGeoJsonFeatureInteractions from "@/components/map/useGeoJsonFeatureInteractions";
 import { LeaseFieldTitles } from "@/leases/enums";
-import { formatDate, getLabelOfOption } from "@/util/helpers";
+import { formatDate, getLabelOfOption, isArchived } from "@/util/helpers";
 import { html } from "@/util/html";
 import { getRouteById, Routes } from "@/root/routes";
-import type { LeafletGeoJson } from "types";
+import type {
+  LeafletGeoJson,
+  LeafletLeaseFeature,
+  LeaseFeatureProperties,
+} from "@/types";
 
 type Props = {
   color: string;
@@ -23,7 +33,7 @@ const LeaseListLayer: React.FC<Props> = ({
   stateOptions,
 }) => {
   const getPopupContent = useCallback(
-    (feature: GeoJSON.Feature) => {
+    (feature: LeafletLeaseFeature) => {
       const { end_date, id, identifier, start_date, state } =
         feature.properties ?? {};
       const getLeaseLink = () => {
@@ -50,21 +60,38 @@ const LeaseListLayer: React.FC<Props> = ({
     [search, stateOptions],
   );
   const isHighlighted = useCallback(
-    (feature: GeoJSON.Feature) => feature.properties?.id === defaultPlot,
+    (feature: LeafletLeaseFeature) => feature.properties?.id === defaultPlot,
     [defaultPlot],
   );
   const onEachFeature = useGeoJsonFeatureInteractions({
     getPopupContent,
     isHighlighted,
   });
+  const style = useCallback<StyleFunction>(
+    (feature) => {
+      const lease: LeaseFeatureProperties = feature?.properties;
+
+      if (isArchived(lease)) {
+        return { color: ARCHIVED_LEASE_AREA_COLOR };
+      }
+
+      if (
+        (lease?.start_date && isFuture(new Date(lease.start_date))) ||
+        lease?.all_areas_in_preparation
+      ) {
+        return { color: DRAFT_LEASE_AREA_COLOR };
+      }
+
+      return { color };
+    },
+    [color],
+  );
 
   return (
     <LeafletGeoJSONLayer
       data={leasesGeoJson}
       onEachFeature={onEachFeature}
-      style={{
-        color: color,
-      }}
+      style={style}
     />
   );
 };
