@@ -8,6 +8,7 @@ import { FormNames, TableSortOrder } from "@/enums";
 import {
   ConstructabilityType,
   DecisionTypeKinds,
+  LeaseAreaState,
   LeaseState,
   LeaseTenantRentSharesFieldPaths,
   LeaseStatus,
@@ -65,6 +66,7 @@ import type {
   Attributes,
   LeafletFeature,
   LeafletGeoJson,
+  LeafletLeaseFeature,
   SelectListOption,
   SelectOptionHds,
 } from "types";
@@ -2481,7 +2483,7 @@ export const getContentDebtCollectionDecisions = (
  */
 export const getContentLeasesFeatures = (
   leases: Array<Lease>,
-): Array<LeafletFeature> => {
+): Array<LeafletLeaseFeature> => {
   return leases.map((lease) => {
     const coordinates = [];
     const areas = get(lease, "lease_areas", []).filter(
@@ -2507,6 +2509,9 @@ export const getContentLeasesFeatures = (
         start_date: lease.start_date,
         end_date: lease.end_date,
         state: get(lease, "state.id") || lease.state,
+        all_areas_in_preparation:
+          areas.length > 0 &&
+          areas.every((area) => area.state === LeaseAreaState.IN_PREPARATION),
       },
     };
   });

@@ -8,10 +8,11 @@ import { LeaseAreaState } from "@/leases/enums";
 import { formatIntegerNumber, getLabelOfOption } from "@/util/helpers";
 import { html } from "@/util/html";
 import type { LeafletGeoJson } from "types";
+import { DRAFT_LEASE_AREA_COLOR } from "@/components/map/mapStyles";
 
 const PREPARATION_PATTERN = {
   textColor: "#000000",
-  backgroundColor: "#d7e237",
+  backgroundColor: DRAFT_LEASE_AREA_COLOR,
   id: "lease-area-preparation-pattern",
   text: "LUONNOS",
 };
