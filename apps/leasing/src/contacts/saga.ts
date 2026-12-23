@@ -16,6 +16,7 @@ import {
   receiveContacts,
   receiveContactModalSettings,
   receiveSingleContact,
+  singleContactNotFound,
   notFound,
 } from "@/contacts/slice";
 import { navigateTo } from "@/root/navigationService";
@@ -99,17 +100,17 @@ function* fetchSingleContactSaga({
         yield put(receiveSingleContact(bodyAsJson));
         break;
 
-      case 401:
       case 404:
+        yield put(singleContactNotFound());
         break;
 
-      case 500:
+      default:
         yield put(notFound());
         yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
         break;
     }
   } catch (error) {
-    console.error('Failed to fetch leases with error "%s"', error);
+    console.error('Failed to fetch contact with error "%s"', error);
     yield put(notFound());
     yield put(receiveError(error));
   }
