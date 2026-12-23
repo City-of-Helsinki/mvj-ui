@@ -215,6 +215,7 @@ const ContactPageView: React.FC<{
   }, []);
 
   useEffect(() => {
+    dispatch(hideEditMode());
     dispatch(fetchSingleContact(Number(contactId)));
   }, [contactId, dispatch]);
 
