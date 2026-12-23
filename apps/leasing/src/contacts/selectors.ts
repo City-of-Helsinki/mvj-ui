@@ -19,6 +19,9 @@ export const getIsFetching: Selector<boolean, void> = (
 export const getIsFetchingAttributes: Selector<boolean, void> = (
   state: RootState,
 ): boolean => state.contact.isFetchingAttributes;
+export const getIsSingleContactNotFound: Selector<boolean, void> = (
+  state: RootState,
+): boolean => state.contact.isSingleContactNotFound;
 export const getIsSaveClicked: Selector<boolean, void> = (
   state: RootState,
 ): boolean => state.contact.isSaveClicked;
