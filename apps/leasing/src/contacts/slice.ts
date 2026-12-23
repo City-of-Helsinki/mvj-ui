@@ -19,6 +19,7 @@ export const initialState: ContactState = {
   isEditMode: false,
   isFetching: false,
   isFetchingAttributes: false,
+  isSingleContactNotFound: false,
   isSaveClicked: false,
   isSaving: false,
   list: {},
@@ -67,11 +68,18 @@ const contactsSlice = createSlice({
     },
     fetchSingleContact: (state, _action: PayloadAction<ContactId>) => {
       state.isFetching = true;
+      state.isSingleContactNotFound = false;
+      state.currentContact = {} as Contact;
+    },
+    singleContactNotFound: (state) => {
+      state.isFetching = false;
+      state.isSingleContactNotFound = true;
     },
     receiveSingleContact: (state, { payload }: PayloadAction<Contact>) => {
       state.currentContact = payload;
       state.isFetching = false;
       state.isSaving = false;
+      state.isSingleContactNotFound = false;
     },
     initializeContactForm: (
       state,
@@ -119,6 +127,7 @@ export const {
   fetchContacts,
   receiveContacts,
   fetchSingleContact,
+  singleContactNotFound,
   receiveSingleContact,
   initializeContactForm,
   receiveIsSaveClicked,

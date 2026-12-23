@@ -11,6 +11,7 @@ export type ContactState = {
   isEditMode: boolean;
   isFetching: boolean;
   isFetchingAttributes: boolean;
+  isSingleContactNotFound: boolean;
   isSaveClicked: boolean;
   isSaving: boolean;
   list: ContactList;

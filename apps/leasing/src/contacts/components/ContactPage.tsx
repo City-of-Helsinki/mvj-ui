@@ -15,6 +15,7 @@ import ControlButtonBar from "@/components/controlButtons/ControlButtonBar";
 import ControlButtons from "@/components/controlButtons/ControlButtons";
 import CreditDecisionTemplate from "@/creditDecision/components/CreditDecisionTemplate";
 import Divider from "@/components/content/Divider";
+import ErrorPage from "@/errorPage/ErrorPage";
 import Loader from "@/components/loader/Loader";
 import LoaderWrapper from "@/components/loader/LoaderWrapper";
 import PageContainerHds from "@/components/content/PageContainerHDS";
@@ -61,6 +62,7 @@ import {
   getCurrentContact,
   getIsEditMode,
   getIsFetching,
+  getIsSingleContactNotFound,
   getIsSaveClicked,
   getIsSaving,
 } from "@/contacts/selectors";
@@ -105,6 +107,7 @@ const ContactPageView: React.FC<{
   const isContactFormValid = form?.getState()?.valid;
   const isEditMode = useAppSelector(getIsEditMode);
   const isFetching = useAppSelector(getIsFetching);
+  const isSingleContactNotFound = useAppSelector(getIsSingleContactNotFound);
   const isSaveClicked = useAppSelector(getIsSaveClicked);
   const usersPermissions = useAppSelector(getUsersPermissions);
   const userActiveServiceUnit = useAppSelector(getUserActiveServiceUnit);
@@ -189,8 +192,6 @@ const ContactPageView: React.FC<{
         showSearch: false,
       }),
     );
-    dispatch(fetchSingleContact(Number(contactId)));
-
     if (query.tab) {
       setActiveTab(Number(query.tab));
     }
@@ -212,6 +213,10 @@ const ContactPageView: React.FC<{
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    dispatch(fetchSingleContact(Number(contactId)));
+  }, [contactId, dispatch]);
 
   useEffect(() => {
     if (form?.getState()?.dirty && isEditMode) {
@@ -346,6 +351,8 @@ const ContactPageView: React.FC<{
       </PageContainerHds>
     );
   }
+
+  if (isSingleContactNotFound) return <ErrorPage />;
 
   if (!contactMethods) return null;
   if (!isMethodAllowed(contactMethods, Methods.GET))
