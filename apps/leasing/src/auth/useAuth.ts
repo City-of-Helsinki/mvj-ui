@@ -3,6 +3,8 @@ import {
   isApiTokensFetchFailedErrorSignal,
   isApiTokensUpdatedSignal,
   isInvalidApiTokensErrorSignal,
+  isLoggingInSignal,
+  isHandlingLoginCallbackSignal,
   useApiTokens,
   useOidcClientTracking,
   useApiTokensClientTracking,
@@ -84,12 +86,16 @@ const useAuth = (redirectPath?: string) => {
     oidcLogout();
   }, [oidcLogout]);
 
+  const isOidcLoggingIn =
+    isLoggingInSignal(oidcSignal) || isHandlingLoginCallbackSignal(oidcSignal);
+
   return {
     canRenderProtectedApp,
     apiTokenFailed,
     authenticatedUser,
     login,
     logout,
+    isOidcLoggingIn,
   };
 };
 
