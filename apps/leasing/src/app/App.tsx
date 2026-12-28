@@ -52,6 +52,7 @@ const App: React.FC<Props> = ({ children }) => {
     authenticatedUser,
     login,
     logout,
+    isOidcLoggingIn,
   } = useAuth(redirectPath);
   const navigate = useNavigate();
 
@@ -100,7 +101,7 @@ const App: React.FC<Props> = ({ children }) => {
         />
 
         <LoginPage
-          buttonDisabled={isLoggingIn}
+          buttonDisabled={isLoggingIn || isOidcLoggingIn}
           onLoginClick={handleLogin}
           error={
             apiTokenFailed
