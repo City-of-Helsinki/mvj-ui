@@ -6,7 +6,6 @@ import { setNavigate } from "@/root/navigationService";
 import { ActionTypes, ModalConsumer, ModalProvider } from "@/app/ModalContext";
 import ApiErrorModal from "@/api/ApiErrorModal";
 import ConfirmationModal from "@/components/modal/ConfirmationModal";
-import Loader from "@/components/loader/Loader";
 import NotificationCenter from "@/components/notification/NotificationCenter";
 import useAuth from "@/auth/useAuth";
 import LoginPage from "@shared/login/LoginPage";
@@ -113,7 +112,6 @@ const App: React.FC<Props> = ({ children }) => {
               : undefined
           }
         />
-        <Loader isLoading={isLoggingIn} />
 
         {location.pathname === getRouteById(Routes.CALLBACK) && children}
       </div>

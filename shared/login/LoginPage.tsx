@@ -3,6 +3,7 @@ import {
   Button,
   ButtonVariant,
   Koros,
+  LoadingSpinner,
   Logo,
   LogoSize,
   Notification,
@@ -43,6 +44,7 @@ const LoginPage: React.FC<Props> = ({
         </Notification>
       )}
       <Button
+        iconStart={buttonDisabled ? <LoadingSpinner small /> : null}
         variant={ButtonVariant.Secondary}
         disabled={buttonDisabled}
         onClick={onLoginClick}
