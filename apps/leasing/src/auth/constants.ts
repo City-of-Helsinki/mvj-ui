@@ -3,6 +3,11 @@ import { MissingApiTokenError } from "@/api/errors";
 
 export const automaticLoginStorageKey = "leasing.automaticLogin";
 
+export const automaticLoginState = {
+  PENDING: "pending",
+  DONE: "done",
+} as const;
+
 export const apiTokenKeyName: string =
   import.meta.env.VITE_TUNNISTUS_OIDC_API_AUDIENCE || "mvj-api";
 

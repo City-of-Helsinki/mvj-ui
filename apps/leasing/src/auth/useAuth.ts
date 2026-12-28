@@ -11,7 +11,11 @@ import {
 } from "hds-react";
 import { setRedirectUrlToSessionStorage } from "@/util/storage";
 import { Routes, getRouteById } from "@/root/routes";
-import { apiTokenKeyName, automaticLoginStorageKey } from "@/auth/constants";
+import {
+  apiTokenKeyName,
+  automaticLoginState,
+  automaticLoginStorageKey,
+} from "@/auth/constants";
 
 const useAuth = (redirectPath?: string) => {
   const [oidcSignal, , oidcClient] = useOidcClientTracking();
@@ -95,7 +99,10 @@ const tryAutomaticLogin = (
 ) => {
   try {
     if (sessionStorage.getItem(automaticLoginStorageKey)) return;
-    sessionStorage.setItem(automaticLoginStorageKey, "pending");
+    sessionStorage.setItem(
+      automaticLoginStorageKey,
+      automaticLoginState.PENDING,
+    );
   } catch {
     return;
   }
@@ -107,7 +114,7 @@ const tryAutomaticLogin = (
 
 const skipAutomaticLogin = () => {
   try {
-    sessionStorage.setItem(automaticLoginStorageKey, "done");
+    sessionStorage.setItem(automaticLoginStorageKey, automaticLoginState.DONE);
   } catch {
     return;
   }
