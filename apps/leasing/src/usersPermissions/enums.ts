@@ -4,7 +4,6 @@
  * @enum {string}
  */
 export const UsersPermissions = {
-  ADD_ANSWEROPENINGRECORD: "add_answeropeningrecord",
   ADD_BASISOFRENTDECISION: "add_basisofrentdecision",
   ADD_BASISOFRENTPROPERTYIDENTIFIER: "add_basisofrentpropertyidentifier",
   ADD_BASISOFRENTRATE: "add_basisofrentrate",
@@ -49,7 +48,6 @@ export const UsersPermissions = {
   CHANGE_LEASE_RENT_INFO_COMPLETED_AT: "change_lease_rent_info_completed_at",
   CHANGE_LEASE_LEASE_AREAS: "change_lease_lease_areas",
   CHANGE_RENT_DUE_DATES: "change_rent_due_dates",
-  CHANGE_CUSTOMDETAILEDPLAN_INFOLINKS: "change_customdetailedplan_info_links",
   DELETE_BASISOFRENTDECISION: "delete_basisofrentdecision",
   DELETE_BASISOFRENTPROPERTYIDENTIFIER: "delete_basisofrentpropertyidentifier",
   DELETE_BASISOFRENTRATE: "delete_basisofrentrate",
@@ -93,9 +91,7 @@ export const UsersPermissions = {
   EDIT_GLOBAL_UI_DATA: "edit_global_ui_data",
   SEND_CREDITDECISION_INQUIRY: "send_creditdecision_inquiry",
   SEND_SANCTIONS_INQUIRY: "send_sanctions_inquiry",
-  VIEW_ANSWER: "view_answer",
   VIEW_AREANOTE: "view_areanote",
-  VIEW_AREASEARCH: "view_areasearch",
   VIEW_BASISOFRENT: "view_basisofrent",
   VIEW_COLLECTIONCOURTDECISION: "view_collectioncourtdecision",
   VIEW_COLLECTIONLETTER: "view_collectionletter",
@@ -115,7 +111,6 @@ export const UsersPermissions = {
   VIEW_LEASE: "view_lease",
   VIEW_LEASEHOLDTRANSFER: "view_leaseholdtransfer",
   VIEW_LEASETYPE: "view_leasetype",
-  VIEW_PLOTSEARCH: "view_plotsearch",
   VIEW_SCHEDULEDJOB: "view_scheduledjob",
   VIEW_VAT: "view_vat",
 };

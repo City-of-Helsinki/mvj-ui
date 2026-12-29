@@ -19,19 +19,11 @@ import LeaseholdTransferListPage from "@/leaseholdTransfer/components/LeaseholdT
 import NewContactPage from "@/contacts/components/NewContactPage";
 import NewInfillDevelopmentPage from "@/infillDevelopment/components/NewInfillDevelopmentPage";
 import NewRentBasisPage from "@/rentbasis/components/NewRentBasisPage";
-import PlotSearchListPage from "@/plotSearch/components/PlotSearchListPage";
-import PlotApplicationsListPage from "@/plotApplications/components/PlotApplicationsListPage";
-import PlotSearchPage from "@/plotSearch/components/PlotSearchPage";
-import PlotApplicationsPage from "@/plotApplications/components/PlotApplicationPage";
 import RentBasisListPage from "@/rentbasis/components/RentBasisListPage";
 import RentBasisPage from "@/rentbasis/components/RentBasisPage";
 import SapInvoicesListPage from "@/sapInvoice/components/SapInvoicesListPage";
 import LeaseReportsPage from "@/reports/components/LeaseReportsPage";
 import TradeRegisterSearchPage from "@/tradeRegister/components/TradeRegisterSearchPage";
-import PlotApplicationCreatePage from "@/plotApplications/components/PlotApplicationCreatePage";
-import AreaSearchApplicationListPage from "@/areaSearch/components/AreaSearchApplicationListPage";
-import AreaSearchApplicationPage from "@/areaSearch/components/AreaSearchApplicationPage";
-import AreaSearchApplicationCreatePage from "@/areaSearch/components/AreaSearchApplicationCreatePage";
 import LeaseIdRedirectPage from "@/leases/components/LeaseIdRedirectPage";
 
 /**
@@ -40,7 +32,6 @@ import LeaseIdRedirectPage from "@/leases/components/LeaseIdRedirectPage";
  */
 export const Routes = {
   AREA_NOTES: "area_notes",
-  AREA_SEARCH: "area_search",
   BASIS_OF_RENT_CALCULATOR: "basis_of_rent_calculator",
   BATCH_RUN: "batch_jobs",
   CALLBACK: "callback",
@@ -55,8 +46,6 @@ export const Routes = {
   LEASE: "lease",
   LEASEHOLD_TRANSFER: "leasehold_transfer",
   LOGOUT: "logout",
-  PLOT_SEARCH: "plotSearch",
-  PLOT_APPLICATIONS: "plotApplications",
   RENT_BASIS: "rent_basis",
   RENT_BASIS_NEW: "rent_basis_new",
   SAP_INVOICES: "sap_invoices",
@@ -72,7 +61,6 @@ export const Routes = {
 export const getRouteById = (id: string): string => {
   const routes = {
     [Routes.AREA_NOTES]: "/muistettavatehdot",
-    [Routes.AREA_SEARCH]: "/aluehaut",
     [Routes.BASIS_OF_RENT_CALCULATOR]: "/vuokralaskuri",
     [Routes.BATCH_RUN]: "/eraajot",
     [Routes.CALLBACK]: "/callback",
@@ -87,8 +75,6 @@ export const getRouteById = (id: string): string => {
     [Routes.LEASE]: "/vuokraus",
     [Routes.LEASEHOLD_TRANSFER]: "/vuokraoikeudensiirrot",
     [Routes.LOGOUT]: "/logout",
-    [Routes.PLOT_SEARCH]: "/tonttihaku",
-    [Routes.PLOT_APPLICATIONS]: "/tonttihakemukset",
     [Routes.RENT_BASIS]: "/vuokrausperusteet",
     [Routes.RENT_BASIS_NEW]: "/uusivuokrausperuste",
     [Routes.SAP_INVOICES]: "/saplaskut",
@@ -180,38 +166,6 @@ export default (
         element={<BasisOfRentCalculatorPage />}
       />
       <Route path={getRouteById(Routes.CALLBACK)} element={<CallbackPage />} />
-      <Route
-        path={getRouteById(Routes.PLOT_SEARCH)}
-        element={<PlotSearchListPage />}
-      />
-      <Route
-        path={`${getRouteById(Routes.PLOT_SEARCH)}/:plotSearchId`}
-        element={<PlotSearchPage />}
-      />
-      <Route
-        path={getRouteById(Routes.PLOT_APPLICATIONS)}
-        element={<PlotApplicationsListPage />}
-      />
-      <Route
-        path={`${getRouteById(Routes.PLOT_APPLICATIONS)}/uusi`}
-        element={<PlotApplicationCreatePage />}
-      />
-      <Route
-        path={`${getRouteById(Routes.PLOT_APPLICATIONS)}/:plotApplicationId`}
-        element={<PlotApplicationsPage />}
-      />
-      <Route
-        path={getRouteById(Routes.AREA_SEARCH)}
-        element={<AreaSearchApplicationListPage />}
-      />
-      <Route
-        path={`${getRouteById(Routes.AREA_SEARCH)}/uusi`}
-        element={<AreaSearchApplicationCreatePage />}
-      />
-      <Route
-        path={`${getRouteById(Routes.AREA_SEARCH)}/:areaSearchId`}
-        element={<AreaSearchApplicationPage />}
-      />
       <Route
         path={getRouteById(Routes.CREDIT_DECISION)}
         element={<CreditDecisionSearchPage />}

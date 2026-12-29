@@ -18,7 +18,7 @@ import { useFieldPairValidator, useFieldValue } from "@/components/helpers";
 import {
   companyIdentifierValidator,
   personalIdentifierValidator,
-} from "@/application/formValidation";
+} from "@/util/identifierValidators";
 import {
   FORM_VERSION_2,
   type CollateralEditFieldProps,

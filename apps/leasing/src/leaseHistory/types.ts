@@ -1,23 +1,5 @@
 import type { RelatedLease } from "@/leases/types";
-import type {
-  LeaseHistoryItemTypes,
-  LeaseHistoryStates,
-} from "@/leaseHistory/enums";
-
-export type HistoryAttachment = {
-  key: string;
-  itemType: (typeof LeaseHistoryItemTypes)[keyof typeof LeaseHistoryItemTypes];
-  id?: number;
-  deleteId?: number;
-  itemTitle?: string;
-  startDate?: string | null;
-  endDate?: string | null;
-  receivedAt?: string | null;
-  plotSearchType?: string;
-  plotSearchSubtype?: string;
-  applicantName?: string;
-  onDelete?: (id: number) => void;
-};
+import type { LeaseHistoryStates } from "@/leaseHistory/enums";
 
 export type HistoryLeaseNode = {
   key: string;
@@ -31,7 +13,6 @@ export type HistoryLeaseNode = {
   state: HistoryState;
   successorIds: number[];
   predecessorIds: number[];
-  attachments: HistoryAttachment[];
 };
 
 export type HistoryChain = {

@@ -20,11 +20,7 @@ import { filterOptionsByLabel } from "@/components/form/filter";
 import { getDistrictOptions } from "@/district/helpers";
 import { getPayloadCreateLease } from "@/leases/helpers";
 import { getUiDataLeaseKey } from "@/uiData/helpers";
-import {
-  formatDate,
-  getFieldAttributes,
-  isFieldAllowedToEdit,
-} from "@/util/helpers";
+import { getFieldAttributes, isFieldAllowedToEdit } from "@/util/helpers";
 import {
   getDistrictsByMunicipality,
   getIsFetching as getIsFetchingDistricts,
@@ -35,14 +31,12 @@ import {
 } from "@/leases/selectors";
 import { referenceNumber } from "@/components/form/validations";
 import { getUserActiveServiceUnit } from "@/usersPermissions/selectors";
-import { AreaSearch } from "@/areaSearch/types";
 import { CreateLeaseFormValues } from "@/leases/types";
 import type { FormApi } from "final-form";
 
 type Props = {
   allowToChangeRelateTo?: boolean;
   allowToChangeReferenceNumberAndNote?: boolean;
-  areaSearch?: AreaSearch | null;
   confirmButtonLabel?: string;
   onClose: (...args: Array<any>) => any;
   onSubmit: (...args: Array<any>) => any;
@@ -337,7 +331,6 @@ const FormContent: React.FC<{
 const CreateLeaseForm: React.FC<Props> = ({
   allowToChangeRelateTo,
   allowToChangeReferenceNumberAndNote,
-  areaSearch,
   confirmButtonLabel,
   onClose,
   onSubmit,
@@ -351,20 +344,11 @@ const CreateLeaseForm: React.FC<Props> = ({
 
   const initialValues = useMemo(() => {
     const values: Partial<CreateLeaseFormValues> = {};
-    if (areaSearch) {
-      values[CreateLeaseFormFieldNames.APPLICATION_RECEIVED_AT] =
-        formatDate(areaSearch?.received_date, "yyyy-MM-dd") || null;
-      values[CreateLeaseFormFieldNames.START_DATE] =
-        formatDate(areaSearch?.start_date, "yyyy-MM-dd") || null;
-      values[CreateLeaseFormFieldNames.END_DATE] =
-        formatDate(areaSearch?.end_date, "yyyy-MM-dd") || null;
-      values[CreateLeaseFormFieldNames.AREA_SEARCH_ID] = areaSearch.id;
-    }
     if (userActiveServiceUnit) {
       values[CreateLeaseFormFieldNames.SERVICE_UNIT] = userActiveServiceUnit.id;
     }
     return values;
-  }, [areaSearch, userActiveServiceUnit]);
+  }, [userActiveServiceUnit]);
 
   if (!userActiveServiceUnit) return null;
 

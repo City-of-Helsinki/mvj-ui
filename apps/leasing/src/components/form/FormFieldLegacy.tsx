@@ -5,7 +5,6 @@ import { get } from "lodash-es";
 import ErrorBlock from "@/components/form/ErrorBlock";
 import ExternalLink from "@/components/links/ExternalLink";
 import FieldTypeAddress from "@/components/form/FieldTypeAddressLegacy";
-import FieldTypeAreaSearchDistrictSelect from "@/components/form/FieldTypeAreaSearchDistrictSelectLegacy";
 import FieldTypeBasic from "@/components/form/FieldTypeBasicLegacy";
 import FieldTypeBoolean from "@/components/form/FieldTypeBooleanLegacy";
 import FieldTypeCheckbox from "@/components/form/FieldTypeCheckboxLegacy";
@@ -47,7 +46,6 @@ import type { UserServiceUnit } from "@/usersPermissions/types";
 
 const FieldTypes = {
   [FieldTypeOptions.ADDRESS]: FieldTypeAddress,
-  [FieldTypeOptions.AREASEARCH_DISTRICT]: FieldTypeAreaSearchDistrictSelect,
   [FieldTypeOptions.BOOLEAN]: FieldTypeBoolean,
   [FieldTypeOptions.CHOICE]: FieldTypeSelect,
   [FieldTypeOptions.CHECKBOX]: FieldTypeCheckbox,

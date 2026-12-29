@@ -5,14 +5,11 @@ import Authorization from "@/components/authorization/Authorization";
 import BoxItem from "@/components/content/BoxItem";
 import FormText from "@/components/form/FormText";
 import FormTextTitle from "@/components/form/FormTextTitle";
-import ExternalLink from "@/components/links/ExternalLink";
 import {
   LeaseAreaCustomDetailedPlanFieldPaths,
   LeaseAreaCustomDetailedPlanFieldTitles,
   LeaseAreaUsageDistributionFieldTitles,
   LeaseAreaUsageDistributionFieldPaths,
-  LeaseAreaCustomDetailedPlanInfoLinksFieldPaths,
-  LeaseAreaCustomDetailedPlanInfoLinksFieldTitles,
 } from "@/leases/enums";
 import { getUiDataLeaseKey } from "@/uiData/helpers";
 import {
@@ -47,10 +44,6 @@ const CustomDetailedPlan: React.FC<OwnProps> = ({
   const intendedUseOptions = getFieldOptions(
     attributes,
     LeaseAreaCustomDetailedPlanFieldPaths.INTENDED_USE,
-  );
-  const infoLinkOptions = getFieldOptions(
-    attributes,
-    LeaseAreaCustomDetailedPlanInfoLinksFieldPaths.LANGUAGE,
   );
   return (
     <BoxItem className="no-border-on-first-child no-border-on-last-child">
@@ -374,82 +367,6 @@ const CustomDetailedPlan: React.FC<OwnProps> = ({
                   )}
                 >
                   <FormText>{usage_distribution.distribution || "-"}</FormText>
-                </Authorization>
-              </Column>
-            </Row>
-          ))}
-        </>
-      )}
-      {/* Info Links (Lisätietolinkit) */}
-      {customDetailedPlan.info_links.length > 0 && (
-        <>
-          <SubTitle>
-            {LeaseAreaCustomDetailedPlanFieldTitles.INFO_LINKS}
-          </SubTitle>
-          <Row>
-            <Column small={4} medium={4} large={4}>
-              <FormTextTitle
-                uiDataKey={getUiDataLeaseKey(
-                  LeaseAreaCustomDetailedPlanInfoLinksFieldPaths.DESCRIPTION,
-                )}
-              >
-                {LeaseAreaCustomDetailedPlanInfoLinksFieldTitles.DESCRIPTION}
-              </FormTextTitle>
-            </Column>
-            <Column small={4} medium={4} large={4}>
-              <FormTextTitle
-                uiDataKey={getUiDataLeaseKey(
-                  LeaseAreaCustomDetailedPlanInfoLinksFieldPaths.URL,
-                )}
-              >
-                {LeaseAreaCustomDetailedPlanInfoLinksFieldTitles.URL}
-              </FormTextTitle>
-            </Column>
-            <Column small={4} medium={4} large={4}>
-              <FormTextTitle
-                uiDataKey={getUiDataLeaseKey(
-                  LeaseAreaCustomDetailedPlanInfoLinksFieldPaths.LANGUAGE,
-                )}
-              >
-                {LeaseAreaCustomDetailedPlanInfoLinksFieldTitles.LANGUAGE}
-              </FormTextTitle>
-            </Column>
-          </Row>
-          {customDetailedPlan.info_links.map((info_link) => (
-            <Row key={info_link.url}>
-              <Column small={4} medium={4} large={4}>
-                <Authorization
-                  allow={isFieldAllowedToRead(
-                    attributes,
-                    LeaseAreaCustomDetailedPlanInfoLinksFieldPaths.DESCRIPTION,
-                  )}
-                >
-                  <FormText>{info_link.description || "-"}</FormText>
-                </Authorization>
-              </Column>
-              <Column small={4} medium={4} large={4}>
-                <Authorization
-                  allow={isFieldAllowedToRead(
-                    attributes,
-                    LeaseAreaCustomDetailedPlanInfoLinksFieldPaths.URL,
-                  )}
-                >
-                  <FormText>
-                    {<ExternalLink href={info_link.url} text={info_link.url} />}
-                  </FormText>
-                </Authorization>
-              </Column>
-              <Column small={4} medium={4} large={4}>
-                <Authorization
-                  allow={isFieldAllowedToRead(
-                    attributes,
-                    LeaseAreaCustomDetailedPlanInfoLinksFieldPaths.LANGUAGE,
-                  )}
-                >
-                  <FormText>
-                    {getLabelOfOption(infoLinkOptions, info_link.language) ||
-                      "-"}
-                  </FormText>
                 </Authorization>
               </Column>
             </Row>
