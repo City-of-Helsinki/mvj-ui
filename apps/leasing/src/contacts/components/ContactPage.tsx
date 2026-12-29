@@ -31,6 +31,7 @@ import {
   hideEditMode,
   initializeContactForm,
   receiveIsSaveClicked,
+  receiveContactFormDirty,
   receiveSingleContact,
   showEditMode,
 } from "@/contacts/slice";
@@ -113,6 +114,17 @@ const ContactPageView: React.FC<{
   const userActiveServiceUnit = useAppSelector(getUserActiveServiceUnit);
 
   const contactId = params.contactId;
+
+  useEffect(() => {
+    const unsubscribe = form.subscribe(
+      ({ dirty }) => dispatch(receiveContactFormDirty(dirty)),
+      { dirty: true },
+    );
+    return () => {
+      unsubscribe();
+      dispatch(receiveContactFormDirty(false));
+    };
+  }, [dispatch, form]);
 
   const setTabDirty = useCallback<SetTabDirtyFunction>((tabId, isDirty) => {
     // Update the map with this tab's dirty state

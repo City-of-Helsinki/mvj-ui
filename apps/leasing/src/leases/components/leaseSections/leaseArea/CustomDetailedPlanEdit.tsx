@@ -1,3 +1,4 @@
+import { useFormState } from "react-final-form";
 import React, { useEffect } from "react";
 import { useAppSelector } from "@/root/hooks";
 import { FieldArray } from "react-final-form-arrays";
@@ -24,11 +25,7 @@ import type { Attributes } from "types";
 import { UsersPermissions } from "@/usersPermissions/enums";
 import type { UsersPermissions as UsersPermissionsType } from "@/usersPermissions/types";
 import { getUiDataLeaseKey } from "@/uiData/helpers";
-import {
-  getAttributes,
-  getErrorsByFormName,
-  getIsSaveClicked,
-} from "@/leases/selectors";
+import { getAttributes, getIsSaveClicked } from "@/leases/selectors";
 import { getUsersPermissions } from "@/usersPermissions/selectors";
 import {
   getFieldAttributes,
@@ -245,9 +242,7 @@ const CustomDetailedPlanEdit: React.FC<Props> = ({ field, onRemove }) => {
   const isSaveClicked: boolean = useAppSelector(getIsSaveClicked);
   const usersPermissions: UsersPermissionsType =
     useAppSelector(getUsersPermissions);
-  const errors = useAppSelector((state) =>
-    getErrorsByFormName(state, formName),
-  );
+  const { errors } = useFormState({ subscription: { errors: true } });
 
   return (
     <BoxContentWrapper>

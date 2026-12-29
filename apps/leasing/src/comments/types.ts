@@ -7,6 +7,7 @@ export type CommentState = {
   isFetching: boolean;
   isFetchingAttributes: boolean;
   isSaveClicked: boolean;
+  newCommentFormResetVersion: number;
   methods: Methods;
 };
 export type Comment = Record<string, any>;

@@ -7,7 +7,6 @@ import {
   takeEvery,
   takeLatest,
 } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import { navigateTo } from "@/root/navigationService";
 import { getRouteById, Routes } from "@/root/routes";
 import {
@@ -172,7 +171,7 @@ function* fetchSingleLeaseSaga({ payload: id }): Generator<any, any, any> {
 
       case 404:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       default:
@@ -203,7 +202,7 @@ function* fetchSingleLeaseAfterEditSaga({ payload }): Generator<any, any, any> {
 
       case 404:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:
@@ -268,7 +267,7 @@ function* createLeaseSaga({ payload }): Generator<any, any, any> {
 
       case 400:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:
@@ -314,7 +313,7 @@ function* deleteLeaseSaga({ payload: leaseId }): Generator<any, any, any> {
       case 400:
       case 401:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:
@@ -351,12 +350,12 @@ function* patchLeaseSaga({ payload: lease }): Generator<any, any, any> {
       case 400:
         yield put(notFound());
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 400",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         break;
 
@@ -396,23 +395,23 @@ function* patchLeaseInvoiceNotesSaga({
       case 403:
         yield put(notFound());
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         break;
 
       case 400:
         yield put(notFound());
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 400",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         break;
 
@@ -452,12 +451,12 @@ function* sendEmailSaga({
       case 400:
         yield put(notFound());
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 400",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         break;
 
@@ -501,7 +500,7 @@ function* startInvoicingSaga({ payload: leaseId }): Generator<any, any, any> {
 
       default:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError(bodyAsJson)));
+        yield put(receiveError({ errors: bodyAsJson }));
         break;
     }
   } catch (error) {
@@ -536,7 +535,7 @@ function* stopInvoicingSaga({ payload: leaseId }): Generator<any, any, any> {
 
       default:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError(bodyAsJson)));
+        yield put(receiveError({ errors: bodyAsJson }));
         break;
     }
   } catch (error) {
@@ -573,7 +572,7 @@ function* setRentInfoCompleteSaga({
 
       default:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError(bodyAsJson)));
+        yield put(receiveError({ errors: bodyAsJson }));
         break;
     }
   } catch (error) {
@@ -610,7 +609,7 @@ function* setRentInfoUncompleteSaga({
 
       default:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError(bodyAsJson)));
+        yield put(receiveError({ errors: bodyAsJson }));
         break;
     }
   } catch (error) {
@@ -640,7 +639,7 @@ function* createChargeSaga({ payload }): Generator<any, any, any> {
         break;
 
       default:
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {

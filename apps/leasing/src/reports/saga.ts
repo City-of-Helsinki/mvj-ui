@@ -1,5 +1,4 @@
 import { all, call, fork, put, takeLatest } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import {
   receiveAttributes,
   attributesNotFound,
@@ -64,12 +63,12 @@ function* fetchReportsSaga(): Generator<any, any, any> {
 
       case 403:
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 403",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         yield put(reportsNotFound());
         break;
@@ -103,7 +102,7 @@ function* fetchReportDataSaga({
       case 400:
         yield put(reportDataNotFound());
         yield put(receiveReportData([]));
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       default:
@@ -138,24 +137,24 @@ function* sendReportToMailSaga({
 
       case 400:
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 400",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         yield put(noMailSent());
         break;
 
       case 403:
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 403",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         yield put(noMailSent());
         break;
@@ -163,12 +162,12 @@ function* sendReportToMailSaga({
       case 404:
       case 500:
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 500",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         yield put(noMailSent());
         break;

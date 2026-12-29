@@ -1,5 +1,4 @@
 import { all, call, fork, put, select, takeLatest } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import {
   createContact as createContactAction,
   createContactOnModal as createContactOnModalAction,
@@ -106,7 +105,7 @@ function* fetchSingleContactSaga({
 
       default:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {
@@ -139,7 +138,7 @@ function* createContactSaga({
 
       case 400:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:
@@ -175,7 +174,7 @@ function* editContactSaga({
 
       case 400:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:
@@ -218,7 +217,7 @@ function* createContactOnModalSaga({
 
       case 400:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:
@@ -261,7 +260,7 @@ function* editContactOnModalSaga({
 
       case 400:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:

@@ -1,5 +1,4 @@
 import { combineReducers } from "redux";
-import { reducer as formReducer } from "redux-form";
 import apiReducer from "@/api/slice";
 import areaNoteReducer from "@/areaNote/slice";
 import auditLogReducer from "@/auditLog/slice";
@@ -55,7 +54,6 @@ export default combineReducers({
   createCollectionLetter: createCollectionLetterReducer,
   creditDecision: creditDecisionReducer,
   district: districtsReducer,
-  form: formReducer,
   index: indexReducer,
   infillDevelopment: infillDevelopmentReducer,
   infillDevelopmentAttachment: infillDevelopmentAttachmentReducer,

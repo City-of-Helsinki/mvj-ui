@@ -1,5 +1,4 @@
 import { all, call, fork, put, select, takeLatest } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import { receiveError } from "@/api/slice";
 import { fetchSingleLeaseAfterEdit } from "@/leases/slice";
 import {
@@ -111,7 +110,7 @@ function* createCollectionNoteSaga({
         break;
 
       default:
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {
@@ -151,7 +150,7 @@ function* deleteCollectionNoteSaga({
       }
 
       default:
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {
@@ -179,7 +178,7 @@ function* editCollectionNoteSaga({
         break;
 
       default:
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {

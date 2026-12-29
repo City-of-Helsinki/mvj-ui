@@ -1,3 +1,4 @@
+import { useFormState } from "react-final-form";
 import React, { Fragment } from "react";
 import { Row, Column } from "@/components/grid/Grid";
 import { useAppDispatch, useAppSelector } from "@/root/hooks";
@@ -42,7 +43,6 @@ import { getMethods as getContactMethods } from "@/contacts/selectors";
 import {
   getAttributes,
   getCollapseStateByKey,
-  getErrorsByFormName,
   getIsSaveClicked,
 } from "@/leases/selectors";
 import { getUsersPermissions } from "@/usersPermissions/selectors";
@@ -75,9 +75,7 @@ const OtherTenantItemEdit = ({
     ),
   );
   const contactMethods = useAppSelector(getContactMethods);
-  const errors = useAppSelector((state) =>
-    getErrorsByFormName(state, formName),
-  );
+  const { errors } = useFormState({ subscription: { errors: true } });
   const isSaveClicked = useAppSelector(getIsSaveClicked);
   const usersPermissions = useAppSelector(getUsersPermissions);
   const tenantId = tenant?.id;
