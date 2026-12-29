@@ -2732,7 +2732,6 @@ export const getPayloadCreateLease = (
     },
     relate_to: relateTo,
     relation_type: relateTo ? RelationTypes.TRANSFER : undefined,
-    area_search_id: formValues.area_search_id,
     service_unit: formValues.service_unit,
   };
 };

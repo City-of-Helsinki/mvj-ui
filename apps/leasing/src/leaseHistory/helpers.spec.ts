@@ -104,18 +104,6 @@ describe("leaseHistory", () => {
       );
       expect(nodes.find((n) => n.lease.id === 50)?.relatedLeaseId).toBe(77);
     });
-
-    it("collects plot searches as attachments", () => {
-      const current = makeLease({
-        id: 100,
-        plot_searches: [{ name: "Plot search" }],
-      });
-      const nodes = buildLeaseHistoryNodes(
-        withGraph(current, { leases: [current] }),
-      );
-      expect(nodes[0].attachments).toHaveLength(1);
-      expect(nodes[0].attachments[0].itemTitle).toBe("Plot search");
-    });
   });
 
   describe("groupHistoryNodesByServiceUnit", () => {

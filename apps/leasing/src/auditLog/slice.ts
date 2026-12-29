@@ -1,17 +1,14 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { QueryParams } from "@/types";
 import type { AuditLogListMap, AuditLogState } from "./types";
-import type { AreaSearchId } from "@/areaSearch/types";
 import type { ContactId } from "@/contacts/types";
 import type { LeaseId } from "@/leases/types";
 
 export const initialState: AuditLogState = {
   byContact: {},
   byLease: {},
-  byAreaSearch: {},
   isFetchingByContact: {},
   isFetchingByLease: {},
-  isFetchingByAreaSearch: {},
 };
 
 const auditLogSlice = createSlice({
@@ -51,24 +48,6 @@ const auditLogSlice = createSlice({
     notFoundByLease: (state, { payload }: PayloadAction<LeaseId>) => {
       state.isFetchingByLease[payload] = false;
     },
-    fetchAuditLogByAreaSearch: (
-      state,
-      { payload }: PayloadAction<QueryParams>,
-    ) => {
-      state.isFetchingByAreaSearch[payload.id] = true;
-    },
-    receiveAuditLogByAreaSearch: (
-      state,
-      { payload }: PayloadAction<AuditLogListMap>,
-    ) => {
-      state.byAreaSearch = { ...state.byAreaSearch, ...payload };
-      Object.keys(payload).forEach((key) => {
-        state.isFetchingByAreaSearch[key] = false;
-      });
-    },
-    notFoundByAreaSearch: (state, { payload }: PayloadAction<AreaSearchId>) => {
-      state.isFetchingByAreaSearch[payload] = false;
-    },
   },
 });
 
@@ -79,9 +58,6 @@ export const {
   fetchAuditLogByLease,
   receiveAuditLogByLease,
   notFoundByLease,
-  fetchAuditLogByAreaSearch,
-  receiveAuditLogByAreaSearch,
-  notFoundByAreaSearch,
 } = auditLogSlice.actions;
 
 export default auditLogSlice.reducer;

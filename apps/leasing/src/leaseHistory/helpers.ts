@@ -1,12 +1,7 @@
 import { get } from "lodash-es";
 import { isArchived } from "@/util/helpers";
-import {
-  LeaseHistoryStates,
-  LeaseHistoryContentTypes,
-  LeaseHistoryItemTypes,
-} from "@/leaseHistory/enums";
+import { LeaseHistoryStates } from "@/leaseHistory/enums";
 import type {
-  HistoryAttachment,
   HistoryChain,
   HistoryLeaseNode,
   HistoryState,
@@ -20,93 +15,6 @@ export const getHistoryNodeState = (
 ): HistoryState => {
   if (!isArchived(lease)) return LeaseHistoryStates.ACTIVE;
   return continues ? LeaseHistoryStates.CONTINUED : LeaseHistoryStates.TERMINAL;
-};
-
-/** Build the attachment list (plot searches / applications / area searches). */
-const buildAttachments = (
-  lease: RelatedLease,
-  onDeleteRelatedPlotApplication: (id: number) => void,
-): HistoryAttachment[] => {
-  const attachments: HistoryAttachment[] = [];
-  const leaseId = lease.id;
-
-  (lease.plot_searches ?? []).forEach((plotSearch: any) => {
-    attachments.push({
-      key: `plot-search_lease${leaseId}-plotsearch${plotSearch.id}`,
-      id: plotSearch.id,
-      itemTitle: plotSearch.name,
-      startDate: plotSearch.begin_at,
-      endDate: plotSearch.end_at,
-      plotSearchType: plotSearch.type,
-      plotSearchSubtype: plotSearch.subtype,
-      itemType: LeaseHistoryItemTypes.PLOTSEARCH,
-    });
-  });
-
-  (lease.target_statuses ?? []).forEach((plotApplication: any) => {
-    attachments.push({
-      key: `plot-application_lease${leaseId}-plotapplication${plotApplication.id}`,
-      id: plotApplication.id,
-      itemTitle: plotApplication.application_identifier,
-      receivedAt: plotApplication.received_at,
-      itemType: LeaseHistoryItemTypes.PLOT_APPLICATION,
-    });
-  });
-
-  (lease.area_searches ?? []).forEach((areaSearch: any) => {
-    attachments.push({
-      key: `area-search_lease${leaseId}-areasearch${areaSearch.id}`,
-      id: areaSearch.id,
-      itemTitle: areaSearch.identifier,
-      receivedAt: areaSearch.received_date,
-      applicantName: `${(areaSearch.applicant_names ?? []).join(" ")}`,
-      itemType: LeaseHistoryItemTypes.AREA_SEARCH,
-    });
-  });
-
-  (lease.related_plot_applications ?? []).forEach((related: any) => {
-    const model = related.content_type?.model;
-    const contentObject = related.content_object;
-    if (!contentObject) return;
-
-    if (model === LeaseHistoryContentTypes.PLOTSEARCH) {
-      attachments.push({
-        key: `related-plot-application-plotsearch_lease${leaseId}-contentobject${contentObject.id}`,
-        id: contentObject.id,
-        deleteId: related.id,
-        itemTitle: contentObject.name,
-        startDate: contentObject.begin_at,
-        endDate: contentObject.end_at,
-        plotSearchType: contentObject.type,
-        plotSearchSubtype: contentObject.subtype,
-        itemType: LeaseHistoryItemTypes.PLOTSEARCH,
-        onDelete: onDeleteRelatedPlotApplication,
-      });
-    } else if (model === LeaseHistoryContentTypes.TARGET_STATUS) {
-      attachments.push({
-        key: `related-plot-application-targetstatus-${leaseId}-${contentObject.id}`,
-        id: contentObject.id,
-        deleteId: related.id,
-        itemTitle: contentObject.application_identifier,
-        receivedAt: contentObject.received_at,
-        itemType: LeaseHistoryItemTypes.PLOT_APPLICATION,
-        onDelete: onDeleteRelatedPlotApplication,
-      });
-    } else if (model === LeaseHistoryContentTypes.AREA_SEARCH) {
-      attachments.push({
-        key: `related-plot-application-areasearch-${leaseId}-${contentObject.id}`,
-        id: contentObject.id,
-        deleteId: related.id,
-        itemTitle: contentObject.identifier,
-        applicantName: `${(contentObject.applicant_names ?? []).join(" ")}`,
-        receivedAt: contentObject.received_date,
-        itemType: LeaseHistoryItemTypes.AREA_SEARCH,
-        onDelete: onDeleteRelatedPlotApplication,
-      });
-    }
-  });
-
-  return attachments;
 };
 
 const compareDatesDesc = (a: string | null, b: string | null): number => {
@@ -127,7 +35,6 @@ const buildNode = (
   lease: RelatedLease,
   active: boolean,
   relatedLeaseId: number | undefined,
-  onDeleteRelatedPlotApplication: (id: number) => void,
   relations: LeaseRelations,
 ): HistoryLeaseNode => ({
   key: `lease-${lease.id}`,
@@ -142,7 +49,6 @@ const buildNode = (
   state: getHistoryNodeState(lease, relations.successorIds.length > 0),
   successorIds: relations.successorIds,
   predecessorIds: relations.predecessorIds,
-  attachments: buildAttachments(lease, onDeleteRelatedPlotApplication),
 });
 
 /** Group edges into per-lease lists */
@@ -186,7 +92,6 @@ const indexEdges = (
 /* Build a flat list of lease nodes from the history graph */
 export const buildLeaseHistoryNodes = (
   currentLease: Lease | null | undefined,
-  onDeleteRelatedPlotApplication?: (id: number) => void,
 ): HistoryLeaseNode[] => {
   const graph = currentLease?.related_leases;
   if (!currentLease || !graph) return [];
@@ -203,7 +108,6 @@ export const buildLeaseHistoryNodes = (
         lease,
         active,
         active ? undefined : relatedLeaseIdOf(lease.id),
-        onDeleteRelatedPlotApplication,
         relationsOf(lease.id),
       );
     })
@@ -343,8 +247,5 @@ export const groupHistoryNodesByServiceUnit = (
 
 export const buildLeaseHistory = (
   currentLease: Lease | null | undefined,
-  onDeleteRelatedPlotApplication?: (id: number) => void,
 ): HistoryServiceUnitGroup[] =>
-  groupHistoryNodesByServiceUnit(
-    buildLeaseHistoryNodes(currentLease, onDeleteRelatedPlotApplication),
-  );
+  groupHistoryNodesByServiceUnit(buildLeaseHistoryNodes(currentLease));

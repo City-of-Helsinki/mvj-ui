@@ -65,7 +65,6 @@ export const CreateLeaseFormFieldNames = {
   RELATE_TO: "relate_to",
   START_DATE: "start_date",
   END_DATE: "end_date",
-  AREA_SEARCH_ID: "area_search_id",
 } as const;
 
 /**
@@ -661,8 +660,6 @@ export const LeaseAreaCustomDetailedPlanFieldPaths = {
     "lease_areas.child.children.custom_detailed_plan.children.preconstruction_estimated_construction_readiness_moment",
   USAGE_DISTRIBUTIONS:
     "lease_areas.child.children.custom_detailed_plan.children.usage_distributions",
-  INFO_LINKS:
-    "lease_areas.child.children.custom_detailed_plan.children.info_links",
 };
 
 /**
@@ -694,24 +691,12 @@ export const LeaseAreaUsageDistributionFieldTitles = {
  *
  * @type {{}}
  */
-export const LeaseAreaCustomDetailedPlanInfoLinksFieldPaths = {
-  URL: "lease_areas.child.children.custom_detailed_plan.children.info_links.child.children.url",
-  DESCRIPTION:
-    "lease_areas.child.children.custom_detailed_plan.children.info_links.child.children.description",
-  LANGUAGE:
-    "lease_areas.child.children.custom_detailed_plan.children.info_links.child.children.language",
-};
 
 /**
  * Lease area custom detailed plan usage distribution field titles enumerable
  *
  * @type {{}}
  */
-export const LeaseAreaCustomDetailedPlanInfoLinksFieldTitles = {
-  URL: "Lisätietolinkki",
-  DESCRIPTION: "Lisätietolinkin kuvaus",
-  LANGUAGE: "Kieli",
-};
 
 /**
  * Lease area custom detailed plan field titles enumerable.
@@ -731,7 +716,6 @@ export const LeaseAreaCustomDetailedPlanFieldTitles = {
   RENT_BUILD_PERMISSION: "Kokonaisrakennusoikeus",
   PRECONSTRUCTION_ESTIMATED_CONSTRUCTION_READINESS_MOMENT:
     "Arvioitu rakentamisen valmius",
-  INFO_LINKS: "Lisätietolinkit",
   USAGE_DISTRIBUTIONS: "Käyttöjakaumat",
 };
 

@@ -29,7 +29,6 @@ import {
   LeaseTenantsFieldPaths,
   LeaseTenantContactSetFieldPaths,
 } from "@/leases/enums";
-import { AreaSearchFieldPaths } from "@/areaSearch/enums";
 import { getFieldAttributes } from "@/util/helpers";
 import type { Attributes } from "types";
 
@@ -61,9 +60,6 @@ export const getAuditLogActionTypeInFinnish = (action: string) => {
  */
 const getGeneralAuditLogContentLabel = (key: string) => {
   switch (key) {
-    case "areasearch":
-      return "Aluehaku";
-
     case "contract":
       return "Sopimus";
 
@@ -103,9 +99,6 @@ const getGeneralAuditLogContentLabel = (key: string) => {
     case "note":
       return "Huomautus";
 
-    case "plotsearch":
-      return "Tonttihaku";
-
     case "rent":
       return "Vuokra";
 
@@ -124,25 +117,21 @@ const getGeneralAuditLogContentLabel = (key: string) => {
 
 /**
  * Get auditlog content label
- * @param {Object} areaSearchAttributes
  * @param {Object} leaseAttributes
  * @param {Object} commentAttributes
  * @param {Object} contactAttributes
  * @param {Object} invoiceAttributes
  * @param {Object} infillDevelopmentCompensationAttributes
- * @param {Object} plotSearchAttributes
  * @param {string} contentType
  * @param {string} key
  * @returns {string}
  */
 export const getAuditLogContentLabel = (
-  areaSearchAttributes: Attributes,
   leaseAttributes: Attributes,
   commentAttributes: Attributes,
   contactAttributes: Attributes,
   invoiceAttributes: Attributes,
   infillDevelopmentCompensationAttributes: Attributes,
-  plotSearchAttributes: Attributes,
   contentType: string,
   key: string,
 ) => {
@@ -150,15 +139,6 @@ export const getAuditLogContentLabel = (
   let fieldAttributes = null;
 
   switch (contentType) {
-    case "areasearch":
-      fieldAttributes = getFieldAttributes(areaSearchAttributes, key);
-      break;
-
-    case "areasearchstatus":
-      fieldKey = `${AreaSearchFieldPaths.AREA_SEARCH_STATUS}.children.${key}`;
-      fieldAttributes = getFieldAttributes(areaSearchAttributes, fieldKey);
-      break;
-
     case "comment":
       fieldAttributes = getFieldAttributes(commentAttributes, key);
       break;
@@ -284,10 +264,6 @@ export const getAuditLogContentLabel = (
     case "plot":
       fieldKey = `${LeasePlotsFieldPaths.PLOTS}.child.children.${key}`;
       fieldAttributes = getFieldAttributes(leaseAttributes, fieldKey);
-      break;
-
-    case "plotsearch":
-      fieldAttributes = getFieldAttributes(plotSearchAttributes, key);
       break;
 
     case "rent":

@@ -6,7 +6,6 @@ import { get } from "lodash-es";
 import ErrorBlock from "@/components/form/ErrorBlock";
 import ExternalLink from "@/components/links/ExternalLink";
 import FieldTypeAddress from "@/components/form/final-form/FieldTypeAddress";
-import FieldTypeAreaSearchDistrictSelect from "@/components/form/final-form/FieldTypeAreaSearchDistrictSelect";
 import FieldTypeBasic from "@/components/form/final-form/FieldTypeBasic";
 import FieldTypeBoolean from "@/components/form/final-form/FieldTypeBoolean";
 import FieldTypeCheckbox from "@/components/form/final-form/FieldTypeCheckbox";
@@ -92,7 +91,6 @@ type FieldComponent = React.ComponentType<FieldComponentProps>;
 
 const FieldTypes: Record<FieldValue, FieldComponent> = {
   [FieldTypeOptions.ADDRESS]: FieldTypeAddress,
-  [FieldTypeOptions.AREASEARCH_DISTRICT]: FieldTypeAreaSearchDistrictSelect,
   [FieldTypeOptions.BOOLEAN]: FieldTypeBoolean,
   [FieldTypeOptions.CHOICE]: FieldTypeSelect,
   [FieldTypeOptions.CHECKBOX]: FieldTypeCheckbox,
