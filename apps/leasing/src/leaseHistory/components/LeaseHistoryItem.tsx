@@ -10,10 +10,7 @@ import ExternalLink from "@/components/links/ExternalLink";
 import FormText from "@/components/form/FormText";
 import RemoveButton from "@/components/form/RemoveButton";
 import { ConfirmationModalTexts } from "@/enums";
-import {
-  LeaseHistoryStates,
-  LeaseHistoryItemTypes,
-} from "@/leaseHistory/enums";
+import { LeaseHistoryStates } from "@/leaseHistory/enums";
 import { ButtonColors } from "@/components/enums";
 import { UsersPermissions } from "@/usersPermissions/enums";
 import { getContentLeaseIdentifier, getTitleText } from "@/leases/helpers";
@@ -21,24 +18,16 @@ import { formatDate, getLabelOfOption, hasPermissions } from "@/util/helpers";
 import { getRouteById, Routes } from "@/root/routes";
 import { getUsersPermissions } from "@/usersPermissions/selectors";
 import type { HistoryState } from "@/leaseHistory/types";
-import type { Lease } from "@/leases/types";
+import type { RelatedLease } from "@/leases/types";
 
 type Props = {
   active?: boolean;
   indented?: boolean;
   state?: HistoryState;
-  lease?: Lease;
-  id?: number;
+  lease?: RelatedLease;
   deleteId?: number;
-  itemTitle?: string;
-  plotSearchName?: string;
   startDate?: string;
   endDate?: string;
-  receivedAt?: string;
-  plotSearchType?: string;
-  plotSearchSubtype?: string;
-  applicantName?: string;
-  itemType?: string;
   onDelete?: (...args: Array<any>) => any;
   stateOptions: Array<Record<string, any>>;
 };
@@ -79,32 +68,19 @@ const LeaseHistoryItem = ({
   active = false,
   indented = false,
   lease,
-  id,
   deleteId,
-  itemTitle = "",
   startDate,
   endDate,
-  receivedAt,
-  plotSearchType,
-  plotSearchSubtype,
-  applicantName,
-  itemType = "",
   state,
   onDelete,
   stateOptions,
 }: Props) => {
-  const titleString = lease ? getContentLeaseIdentifier(lease) : itemTitle;
+  const titleString = lease ? getContentLeaseIdentifier(lease) : "";
   const MAX_TITLE_LENGTH = 16;
   const title = getTitleText(titleString, MAX_TITLE_LENGTH);
   const externalLinkHref = (() => {
     if (lease)
       return `${getRouteById(Routes.LEASE)}/${lease.identifier.identifier}`;
-    if (itemType === LeaseHistoryItemTypes.PLOTSEARCH && id)
-      return `${getRouteById(Routes.PLOT_SEARCH)}/${id}`;
-    if (itemType === LeaseHistoryItemTypes.PLOT_APPLICATION && id)
-      return `${getRouteById(Routes.PLOT_APPLICATIONS)}/${id}`;
-    if (itemType === LeaseHistoryItemTypes.AREA_SEARCH && id)
-      return `${getRouteById(Routes.AREA_SEARCH)}/${id}`;
     return null;
   })();
   const usersPermissions = useAppSelector(getUsersPermissions);
@@ -149,22 +125,14 @@ const LeaseHistoryItem = ({
                     title
                   )}
                 </p>
-                {receivedAt && (
-                  <FormText>Saapunut {formatDate(receivedAt)}</FormText>
-                )}
                 {(startDate || endDate) && (
                   <FormText>
                     {startDate ? formatDate(startDate) : ""} {"- "}
                     {endDate ? formatDate(endDate) : ""}
                   </FormText>
                 )}
-                {plotSearchType && <FormText>{plotSearchType}</FormText>}
-                {plotSearchSubtype && <FormText>{plotSearchSubtype}</FormText>}
-                {applicantName && <FormText>{applicantName}</FormText>}
                 <FormText className="type">
-                  {lease
-                    ? getLabelOfOption(stateOptions, lease.state)
-                    : itemType}
+                  {lease ? getLabelOfOption(stateOptions, lease.state) : ""}
                 </FormText>
                 <Authorization
                   allow={hasPermissions(

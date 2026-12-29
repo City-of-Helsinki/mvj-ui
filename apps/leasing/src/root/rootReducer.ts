@@ -2,7 +2,6 @@ import { combineReducers } from "redux";
 import { reducer as formReducer } from "redux-form";
 import apiReducer from "@/api/slice";
 import areaNoteReducer from "@/areaNote/slice";
-import areaSearchReducer from "@/areaSearch/slice";
 import auditLogReducer from "@/auditLog/slice";
 import { authReducer } from "@/auth/reducer";
 import batchrunReducer from "@/batchrun/slice";
@@ -26,9 +25,6 @@ import invoiceSetReducer from "@/invoiceSets/slice";
 import intendedUseReducer from "@/intendedUse/reducer";
 import leaseReducer from "@/leases/slice";
 import oldDwellingsInHousingCompaniesPriceIndexReducer from "@/oldDwellingsInHousingCompaniesPriceIndex/reducer";
-import plotSearchReducer from "@/plotSearch/reducer";
-import plotApplicationsReducer from "@/plotApplications/reducer";
-import applicationReducer from "@/application/slice";
 import leaseCreateChargeReducer from "@/leaseCreateCharge/reducer";
 import leaseholdTransferReducer from "@/leaseholdTransfer/reducer";
 import leaseTypeReducer from "@/leaseType/reducer";
@@ -48,7 +44,6 @@ import vatReducer from "@/vat/reducer";
 export default combineReducers({
   api: apiReducer,
   areaNote: areaNoteReducer,
-  areaSearch: areaSearchReducer,
   auditLog: auditLogReducer,
   auth: authReducer,
   batchrun: batchrunReducer,
@@ -71,9 +66,6 @@ export default combineReducers({
   invoiceSet: invoiceSetReducer,
   intendedUse: intendedUseReducer,
   lease: leaseReducer,
-  plotSearch: plotSearchReducer,
-  plotApplications: plotApplicationsReducer,
-  application: applicationReducer,
   leaseCreateCharge: leaseCreateChargeReducer,
   leaseholdTransfer: leaseholdTransferReducer,
   leaseReports: leaseReportsReducer,

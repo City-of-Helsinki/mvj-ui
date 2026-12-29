@@ -14,8 +14,6 @@ import type {
   User,
 } from "@/types";
 import type { ServiceUnit } from "@/serviceUnits/types";
-import type { AreaSearch } from "@/areaSearch/types";
-import type { PlotSearch } from "@/plotSearch/types";
 
 export type LeaseState = {
   attributes: Attributes;
@@ -47,7 +45,6 @@ export type Lease = {
   id: number;
   application_metadata: Record<string, any>;
   area_notes: Array<Record<string, any>>;
-  area_searches: Array<AreaSearch>;
   basis_of_rents: Array<BasisOfRent>;
   building_selling_price: number | null;
   classification: (typeof Classification)[keyof typeof Classification];
@@ -84,14 +81,12 @@ export type Lease = {
   note: string | null;
   notice_note: string | null;
   notice_period: number | null;
-  plot_searches: Array<PlotSearch>;
   preparer: User | null;
   real_estate_developer: string | null;
   reference_number: string | null;
   regulated: boolean | null;
   regulation: Record<string, any> | null;
   related_leases: RelatedLeases;
-  related_plot_applications: Array<Record<string, any>>;
   rents: Array<Record<string, any>>;
   reservation_procedure: Record<string, any> | null;
   service_unit: ServiceUnit;
@@ -100,7 +95,6 @@ export type Lease = {
   state: (typeof LeaseState)[keyof typeof LeaseState];
   statistical_use: Record<string, any> | null;
   supportive_housing: Record<string, any> | null;
-  target_statuses: Array<Record<string, any>>;
   tenants: Array<Record<string, any>>;
   transferable: boolean | null;
   type: Record<string, any>;
@@ -142,20 +136,11 @@ export type RelatedLease = {
   preparer: number | null;
   is_subject_to_vat: boolean;
   service_unit: ServiceUnit;
-  target_statuses: Array<Record<string, any>>;
   tenant_names: string[];
-  plot_searches: Array<PlotSearch>;
-  area_searches: Array<AreaSearch>;
-  related_plot_applications: Array<Record<string, any>>;
 };
 export type RelatedLeases = {
   leases: Record<string, RelatedLease>;
   edges: Array<RelatedLeaseEdge>;
-};
-export type RelatedPlotApplicationFormValues = {
-  object_id: number;
-  content_type_model: string;
-  // lease id not included, because it will be received after submission
 };
 // Lease area object as expected from API response
 export type LeaseArea = {
@@ -226,7 +211,6 @@ export type CreateLeaseFormValues = CreateLeasePayload & {
   note?: Lease["note"];
   relate_to: SelectListOption;
   application_received_at: string;
-  area_search_id: number | null;
 };
 export type ReceivableType = {
   id: number;

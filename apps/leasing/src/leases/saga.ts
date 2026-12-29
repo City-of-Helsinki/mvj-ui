@@ -78,8 +78,6 @@ import {
 } from "./requests";
 import { getCurrentLease } from "./selectors";
 import type { SendEmailPayload } from "./types";
-import { editSingleAreaSearchRequest } from "@/areaSearch/requests";
-import { AreaSearchState } from "@/plotSearch/enums";
 
 function* fetchAttributesSaga(): Generator<any, any, any> {
   try {
@@ -248,27 +246,13 @@ function* fetchLeaseByIdSaga({ payload: id }): Generator<any, any, any> {
 
 function* createLeaseSaga({ payload }): Generator<any, any, any> {
   try {
-    const { area_search_id, ...lease } = payload;
     const {
       response: { status: statusCode },
       bodyAsJson,
-    } = yield call(createLease, lease);
+    } = yield call(createLease, payload);
 
     switch (statusCode) {
       case 201:
-        if (area_search_id) {
-          yield call(editSingleAreaSearchRequest, area_search_id, {
-            state: AreaSearchState.SETTLED,
-            lease: bodyAsJson,
-            area_search_status: {
-              status_notes: [
-                {
-                  note: "Päätetty",
-                },
-              ],
-            },
-          });
-        }
         yield call(
           navigateTo,
           `${getRouteById(Routes.LEASE)}/${bodyAsJson.identifier.identifier}`,
