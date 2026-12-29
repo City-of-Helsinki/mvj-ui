@@ -13,8 +13,6 @@ import { createLease, hideCreateModal, showCreateModal } from "@/leases/slice";
 import {
   createReleatedLease,
   deleteReleatedLease,
-  createRelatedPlotApplication,
-  deleteRelatedPlotApplication,
 } from "@/relatedLease/actions";
 import { ConfirmationModalTexts, Methods } from "@/enums";
 import { ButtonColors, ButtonLabels } from "@/components/enums";
@@ -73,26 +71,13 @@ const LeaseHistoryEdit: React.FC<Props> = (props) => {
       }),
     );
   };
-  const handleDeleteRelatedPlotApplication = (id: number) => {
-    dispatch(
-      deleteRelatedPlotApplication({
-        id: id,
-        leaseId: currentLease.id,
-      }),
-    );
-  };
-
   const { historyGroups, leaseHistoryItems } = useMemo(() => {
-    const nodes = buildLeaseHistoryNodes(
-      currentLease,
-      handleDeleteRelatedPlotApplication,
-    );
+    const nodes = buildLeaseHistoryNodes(currentLease);
 
     const historyGroups = groupHistoryNodesByServiceUnit(nodes);
     const leaseHistoryItems = nodes.map((node) => ({ lease: node.lease }));
 
     return { historyGroups, leaseHistoryItems };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentLease]);
 
   const showServiceUnitHeadings = historyGroups.length > 1;
@@ -110,16 +95,6 @@ const LeaseHistoryEdit: React.FC<Props> = (props) => {
           createReleatedLease({
             from_lease: currentLease.id,
             to_lease: newHistoryItem.value,
-          }),
-        );
-        break;
-
-      case "related_plot_application":
-        dispatch(
-          createRelatedPlotApplication({
-            object_id: newHistoryItem.value,
-            content_type_model: newHistoryItem.content_type_model,
-            lease: currentLease.id,
           }),
         );
         break;

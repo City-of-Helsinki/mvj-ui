@@ -1,7 +1,6 @@
 import { all, fork } from "redux-saga/effects";
 import areaNoteSaga from "@/areaNote/saga";
 import auditLogSaga from "@/auditLog/saga";
-import areaSearchSaga from "@/areaSearch/saga";
 import batchrunSaga from "@/batchrun/saga";
 import billingPeriodsSaga from "@/billingPeriods/saga";
 import collectionCourtDecisionSaga from "@/collectionCourtDecision/saga";
@@ -41,14 +40,10 @@ import uiDataSaga from "@/uiData/saga";
 import userSaga from "@/users/saga";
 import usersPermissionsSaga from "@/usersPermissions/saga";
 import vatSaga from "@/vat/saga";
-import plotSearchSaga from "@/plotSearch/saga";
-import plotApplicationsSaga from "@/plotApplications/saga";
-import applicationSaga from "@/application/saga";
 
 export default function* rootSaga() {
   yield all([
     fork(areaNoteSaga),
-    fork(areaSearchSaga),
     fork(auditLogSaga),
     fork(batchrunSaga),
     fork(billingPeriodsSaga),
@@ -89,8 +84,5 @@ export default function* rootSaga() {
     fork(userSaga),
     fork(usersPermissionsSaga),
     fork(vatSaga),
-    fork(plotSearchSaga),
-    fork(plotApplicationsSaga),
-    fork(applicationSaga),
   ]);
 }

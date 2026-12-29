@@ -15,7 +15,6 @@ const LeaseHistoryNode = ({
 }: Props) => {
   const leaseItem = {
     key: node.key,
-    id: node.lease.id,
     deleteId: node.relatedLeaseId,
     lease: node.lease,
     startDate: node.startDate,
@@ -25,23 +24,7 @@ const LeaseHistoryNode = ({
     onDelete: onDeleteRelatedLease,
   };
 
-  const items: Array<Record<string, any>> = [
-    leaseItem,
-    ...node.attachments.map((attachment) => ({ ...attachment })),
-  ];
-
-  return (
-    <>
-      {items.map((item) => (
-        <LeaseHistoryItem
-          {...item}
-          indented={item.lease == null}
-          key={item.key}
-          stateOptions={stateOptions}
-        />
-      ))}
-    </>
-  );
+  return <LeaseHistoryItem {...leaseItem} stateOptions={stateOptions} />;
 };
 
 export default LeaseHistoryNode;

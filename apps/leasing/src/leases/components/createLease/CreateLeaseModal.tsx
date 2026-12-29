@@ -2,11 +2,9 @@ import React, { useEffect } from "react";
 import CreateLeaseForm from "./CreateLeaseForm";
 import Modal from "@/components/modal/Modal";
 import { ButtonLabels } from "@/components/enums";
-import { AreaSearch } from "@/areaSearch/types";
 
 type Props = {
   allowToChangeRelateTo?: boolean;
-  areaSearch?: AreaSearch | null;
   isOpen: boolean;
   onClose: (...args: Array<any>) => any;
   onSubmit: (...args: Array<any>) => any;
@@ -14,7 +12,6 @@ type Props = {
 
 const CreateLease: React.FC<Props> = ({
   allowToChangeRelateTo = true,
-  areaSearch,
   isOpen,
   onClose,
   onSubmit,
@@ -42,7 +39,6 @@ const CreateLease: React.FC<Props> = ({
           setRefForFirstField={setRefForFirstField}
           allowToChangeRelateTo={allowToChangeRelateTo}
           allowToChangeReferenceNumberAndNote
-          areaSearch={areaSearch}
           onClose={onClose}
           onSubmit={onSubmit}
         />

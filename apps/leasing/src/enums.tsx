@@ -172,20 +172,10 @@ export const ConfirmationModalTexts = {
     LABEL: "Halutako varmasti poistaa oman muun alueen?",
     TITLE: "Poista oma muu alue",
   },
-  DELETE_INFO_LINKS: {
-    BUTTON: DELETE_MODAL_BUTTON_TEXT,
-    LABEL: "Halutako varmasti poistaa lisätietolinkin?",
-    TITLE: "Poista lisätietolinkki",
-  },
   DELETE_SUGGESTION: {
     BUTTON: DELETE_MODAL_BUTTON_TEXT,
     LABEL: "Haluatko varmasti poistaa ehdotuksen?",
     TITLE: "Poista ehdotus",
-  },
-  DELETE_APPLICANT: {
-    BUTTON: DELETE_MODAL_BUTTON_TEXT,
-    LABEL: "Haluatko varmasti poistaa hakijan?",
-    TITLE: "Poista hakija",
   },
   DELETE_TARGET: {
     BUTTON: DELETE_MODAL_BUTTON_TEXT,
@@ -384,41 +374,6 @@ export const ConfirmationModalTexts = {
     LABEL: "Haluatko varmasti siirtää vuokralaskurin pois arkistosta?",
     TITLE: "Siirrä arkistosta",
   },
-  DELETE_PLOT_SEARCH: {
-    BUTTON: "Poista tonttihaku",
-    LABEL: "Haluatko varmasti poistaa tonttihaun?",
-    TITLE: "Poista tonttihaku",
-  },
-  DELETE_PLOT_APPLICATION: {
-    BUTTON: "Poista tonttihakemus",
-    LABEL: "Haluatko varmasti poistaa tonttihakemuksen?",
-    TITLE: "Poista tonttihakemus",
-  },
-  DELETE_SECTION_FIELD: {
-    BUTTON: "Poista kenttä",
-    LABEL: "Haluatko varmasti poistaa kentän?",
-    TITLE: "Poista kenttä",
-  },
-  DELETE_SECTION_SUBSECTION: {
-    BUTTON: "Poista aliosio",
-    LABEL: "Haluatko varmasti poistaa aliosion?",
-    TITLE: "Poista aliosio",
-  },
-  DELETE_APPLICATION_TARGET_PROPOSED_MANAGEMENT: {
-    BUTTON: DELETE_MODAL_BUTTON_TEXT,
-    LABEL: "Haluatko varmasti poistaa hallinta- ja rahoitusmuotoehdotuksen?",
-    TITLE: "Poista ehdotettu hallinta- ja rahoitusmuoto",
-  },
-  DELETE_APPLICATION_TARGET_CONDITION: {
-    BUTTON: DELETE_MODAL_BUTTON_TEXT,
-    LABEL: "Haluatko varmasti poistaa varausehdon?",
-    TITLE: "Poista varausehto",
-  },
-  DELETE_APPLICATION_TARGET_MEETING_MEMO: {
-    BUTTON: DELETE_MODAL_BUTTON_TEXT,
-    LABEL: "Haluatko varmasti poistaa kokousmuistion?",
-    TITLE: "Poista kokousmuistio",
-  },
 };
 
 /**
@@ -428,7 +383,6 @@ export const ConfirmationModalTexts = {
  */
 export const FieldTypes = {
   ADDRESS: "address",
-  AREASEARCH_DISTRICT: "areasearch-district",
   BOOLEAN: "boolean",
   CHOICE: "choice",
   CHECKBOX: "checkbox",
@@ -460,7 +414,6 @@ export const FieldTypes = {
  * @enum {string}
  */
 export const FormNames = {
-  AREA_SEARCH_SEARCH: "area-search-search-form",
   BASIS_OF_RENT_CALCULATOR: "basis-of-rent-calculator-form",
   CONTACT: "contact-form",
   CONTACT_SEARCH: "contact-search-form",
@@ -493,33 +446,10 @@ export const FormNames = {
   LEASE_TENANTS: "tenants-form",
   LEASE_BASIS_OF_RENTS: "basis-of-rents-form",
   LEASE_RENT_CALCULATOR: "rent-calculator-form",
-  PLOT_SEARCH_SUMMARY: "plot-search-form",
-  PLOT_SEARCH_SEARCH: "plot-search-search",
-  PLOT_SEARCH_CREATE: "plot-search-create",
   RENT_BASIS: "rent-basis-form",
   RENT_BASIS_SEARCH: "rent-basis-search-form",
   RENT_CALCULATOR: "rent-calculator-form",
   TRADE_REGISTER_SEARCH: "trade-register-search-form",
-  PLOT_SEARCH_BASIC_INFORMATION: "plot-search-basic-information-form",
-  PLOT_SEARCH_DIRECT_RESERVATION_LINK: "plot-search-direct-reservation-link",
-  PLOT_SEARCH_APPLICATION: "plot-search-application-form",
-  PLOT_SEARCH_APPLICATION_SECTION_STAGING:
-    "plot-search-application-form-section-staging",
-  PLOT_SEARCH_APPLICATION_PREVIEW_MOCK_FORM:
-    "plot-search-application-preview-mock-form",
-  PLOT_SEARCH_APPLICATIONS_OPENING: "plot-search-applications-opening",
-  PLOT_APPLICATIONS_CREATE: "plot-application-create-form",
-  PLOT_APPLICATIONS_SEARCH: "plot-application-search",
-  PLOT_APPLICATION: "plot-application",
-  PLOT_APPLICATION_PREVIEW: "plot-application-preview",
-  PLOT_APPLICATION_OPENING: "plot-application-opening",
-  APPLICANT_INFO_CHECK: "applicant-info-check",
-  PLOT_APPLICATION_TARGET_INFO_CHECK: "plot-application-target-info-check",
-  AREA_SEARCH: "area-search",
-  AREA_SEARCH_CREATE_SPECS: "area-search-create-specs",
-  AREA_SEARCH_CREATE_FORM: "area-search-create-form",
-  AREA_SEARCH_PREPARER: "area-search-preparer",
-  AREA_SEARCH_EXPORT: "area-search-export",
   SAP_INVOICE_SEARCH: "sap-invoice-search",
 };
 
@@ -530,7 +460,6 @@ export const FormNames = {
  */
 export const PermissionMissingTexts = {
   AREA_NOTE: "Ei oikeuksia muistettaviin ehtoihiin",
-  AREA_SEARCH: "Ei oikeuksia aluehakuihin",
   BASIS_OF_RENT_CALCULATOR: "Ei oikeuksia vuokralaskuriin",
   BATCHRUN: "Ei oikeuksia eräajoihin",
   CONTACT: "Ei oikeuksia asiakkaisiin",
@@ -546,6 +475,4 @@ export const PermissionMissingTexts = {
   RENT_BASIS: "Ei oikeuksia vuokrausperusteisiin.",
   STATISTICS_AND_REPORTS: "Ei oikeuksia tilastoihin ja raportteihin",
   TRADE_REGISTER: "Ei oikeuksia kaupparekisteriotteisiin",
-  PLOT_SEARCH: "Ei oikeuksia tonttihakuun",
-  PLOT_APPLICATIONS: "Ei oikeuksia tonttihakemuksiin",
 };
