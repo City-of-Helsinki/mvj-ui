@@ -1,4 +1,3 @@
-import { isDirty } from "redux-form";
 import { FormNames, TableSortOrder } from "@/enums";
 import type { Contact, ContactsFetchParams } from "@/contacts/types";
 import { ContactTypes } from "./enums";
@@ -123,7 +122,7 @@ export const mapContactSearchFilters = (
  */
 export const isContactFormDirty = (state: any): boolean => {
   const isEditMode = getIsEditMode(state);
-  return isEditMode && isDirty(FormNames.CONTACT)(state);
+  return isEditMode && Boolean(state.contact.isContactFormDirty);
 };
 
 /**

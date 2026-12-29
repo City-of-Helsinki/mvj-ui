@@ -1,3 +1,4 @@
+import { useFormState } from "react-final-form";
 import React, { ReactElement } from "react";
 import { useAppDispatch, useAppSelector } from "@/root/hooks";
 import { Row, Column } from "@/components/grid/Grid";
@@ -48,7 +49,6 @@ import {
 import {
   getAttributes,
   getCollapseStateByKey,
-  getErrorsByFormName,
   getIsSaveClicked,
 } from "@/leases/selectors";
 import { getUsersPermissions } from "@/usersPermissions/selectors";
@@ -628,9 +628,7 @@ const LeaseAreaEdit: React.FC<Props> = ({
   const attributes = useAppSelector(getAttributes);
   const isSaveClicked = useAppSelector(getIsSaveClicked);
   const usersPermissions = useAppSelector(getUsersPermissions);
-  const errors = useAppSelector((state) =>
-    getErrorsByFormName(state, formName),
-  );
+  const { errors } = useFormState({ subscription: { errors: true } });
   const location = useLocation();
 
   const geometry = savedArea?.geometry;

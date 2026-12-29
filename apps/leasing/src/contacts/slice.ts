@@ -15,6 +15,7 @@ export const initialState: ContactState = {
   currentContact: {} as Contact,
   initialContactFormValues: {},
   isContactFormValid: false,
+  isContactFormDirty: false,
   isContactModalOpen: false,
   isEditMode: false,
   isFetching: false,
@@ -93,6 +94,9 @@ const contactsSlice = createSlice({
     receiveContactFormValid: (state, { payload }: PayloadAction<boolean>) => {
       state.isContactFormValid = payload;
     },
+    receiveContactFormDirty: (state, { payload }: PayloadAction<boolean>) => {
+      state.isContactFormDirty = payload;
+    },
     hideEditMode: (state) => {
       state.isEditMode = false;
     },
@@ -132,6 +136,7 @@ export const {
   initializeContactForm,
   receiveIsSaveClicked,
   receiveContactFormValid,
+  receiveContactFormDirty,
   hideEditMode,
   showEditMode,
   hideContactModal,

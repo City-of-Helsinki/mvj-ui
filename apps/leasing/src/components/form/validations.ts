@@ -11,7 +11,7 @@ const decimalPlaces = (n) => {
 /**
  * Ensures that if errorText is provided, it is a string. Otherwise, return a default error message.
  *
- * @param errorText - The error value from the form library (string from redux-form or object from final-form)
+ * @param errorText - The error value from the form library (string or structured validation error)
  * @param defaultErrorMessage - Fallback message to use when errorText is not provided or a string
  * @returns A string error message suitable for display
  */

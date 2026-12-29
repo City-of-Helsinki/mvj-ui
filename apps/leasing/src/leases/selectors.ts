@@ -1,4 +1,4 @@
-import { get, isEmpty } from "lodash-es";
+import { get } from "lodash-es";
 import type { RootState } from "@/root/types";
 import type { Attributes, Methods, Selector } from "types";
 import type { LeaseFormFlags, LeaseId, Lease, LeaseList } from "@/leases/types";
@@ -61,21 +61,6 @@ export const getLeaseById: Selector<Lease, LeaseId> = (
   state: RootState,
   id: LeaseId,
 ): Lease => state.lease.byId[id];
-export const getErrorsByFormName: Selector<
-  Record<string, any> | null | undefined,
-  string
-> = (
-  state: Record<string, any>,
-  formName: string,
-): Record<string, any> | null | undefined => {
-  const form = state.form[formName];
-
-  if (!isEmpty(form)) {
-    return form.syncErrors;
-  }
-
-  return null;
-};
 export const getCollapseStateByKey: Selector<boolean | undefined, string> = (
   state: RootState,
   key: string,

@@ -8,7 +8,6 @@ import Divider from "@/components/content/Divider";
 import FormText from "@/components/form/FormText";
 import SendEmail from "./SendEmail";
 import Title from "@/components/content/Title";
-import { FormNames } from "@/enums";
 import { LeaseAreasFieldPaths, LeaseAreasFieldTitles } from "@/leases/enums";
 import { getContentConstructabilityAreas } from "@/leases/helpers";
 import { getUiDataLeaseKey } from "@/uiData/helpers";
@@ -16,7 +15,6 @@ import { getFieldOptions } from "@/util/helpers";
 import {
   getAttributes,
   getCurrentLease,
-  getErrorsByFormName,
   getIsSaveClicked,
 } from "@/leases/selectors";
 import type { Attributes } from "types";
@@ -87,9 +85,6 @@ type Props = {
 const ConstructabilityEdit: React.FC<Props> = ({ formApi }) => {
   const attributes: Attributes = useAppSelector(getAttributes);
   const currentLease: Lease = useAppSelector(getCurrentLease);
-  const errors = useAppSelector((state) =>
-    getErrorsByFormName(state, formName),
-  );
   const isSaveClicked = useAppSelector(getIsSaveClicked);
   const usersPermissions = useAppSelector(getUsersPermissions);
 
@@ -115,7 +110,7 @@ const ConstructabilityEdit: React.FC<Props> = ({ formApi }) => {
 
   return (
     <Form form={formApi} onSubmit={formApi.submit}>
-      {({ handleSubmit }) => (
+      {({ handleSubmit, errors }) => (
         <form onSubmit={handleSubmit}>
           <Title
             enableUiDataEdit
@@ -148,5 +143,4 @@ const ConstructabilityEdit: React.FC<Props> = ({ formApi }) => {
   );
 };
 
-const formName = FormNames.LEASE_CONSTRUCTABILITY;
 export default ConstructabilityEdit;
