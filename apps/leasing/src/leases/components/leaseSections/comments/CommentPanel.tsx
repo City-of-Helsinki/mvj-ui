@@ -1,5 +1,4 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { initialize, isDirty } from "redux-form";
 import classNames from "classnames";
 import { isEmpty } from "lodash-es";
 import { useAppDispatch, useAppSelector } from "@/root/hooks";
@@ -15,7 +14,7 @@ import {
   createComment,
   receiveIsSaveClicked,
 } from "@/comments/slice";
-import { ConfirmationModalTexts, FormNames, Methods } from "@/enums";
+import { ConfirmationModalTexts, Methods } from "@/enums";
 import { ButtonColors } from "@/components/enums";
 import { CommentFieldPaths } from "@/comments/enums";
 import {
@@ -57,9 +56,11 @@ const CommentPanel = ({ isOpen, onClose }: Props) => {
   );
   const commentMethods = useAppSelector(getCommentMethods);
   const editModeFlags = useAppSelector(getEditModeFlags);
-  const isNewCommentFormDirty = useAppSelector(
-    isDirty(FormNames.LEASE_NEW_COMMENT),
+  const resetVersion = useAppSelector(
+    (state) => state.comment.newCommentFormResetVersion,
   );
+  const [isNewCommentFormDirty, setIsNewCommentFormDirty] = useState(false);
+  const [formVersion, setFormVersion] = useState(0);
   const userActiveServiceUnit = useAppSelector(getUserActiveServiceUnit);
   const previousIsOpen = useRef(isOpen);
   const [isClosing, setIsClosing] = useState(false);
@@ -84,9 +85,9 @@ const CommentPanel = ({ isOpen, onClose }: Props) => {
 
   useLayoutEffect(() => {
     if (!previousIsOpen.current && isOpen) {
-      dispatch(
-        initialize(FormNames.LEASE_NEW_COMMENT, { text: "", topic: "" }),
-      );
+      setFormVersion((version) => version + 1);
+      setIsNewCommentFormDirty(false);
+      dispatch(receiveIsSaveClicked(false));
       setIsOpening(true);
     } else if (previousIsOpen.current && !isOpen) {
       setIsClosing(true);
@@ -188,7 +189,11 @@ const CommentPanel = ({ isOpen, onClose }: Props) => {
               isServiceUnitSameAsActiveServiceUnit()
             }
           >
-            <NewCommentForm onAddComment={handleCreateComment} />
+            <NewCommentForm
+              key={`${currentLease.id}-${formVersion}-${resetVersion}`}
+              onAddComment={handleCreateComment}
+              onDirtyChange={setIsNewCommentFormDirty}
+            />
           </Authorization>
 
           {comments &&

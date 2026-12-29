@@ -1,3 +1,4 @@
+import { useFormState } from "react-final-form";
 import React from "react";
 import { useAppDispatch, useAppSelector } from "@/root/hooks";
 import { FieldArray } from "react-final-form-arrays";
@@ -30,7 +31,6 @@ import {
   getAttributes,
   getCollapseStateByKey,
   getCurrentLease,
-  getErrorsByFormName,
   getIsSaveClicked,
 } from "@/leases/selectors";
 import { getUsersPermissions } from "@/usersPermissions/selectors";
@@ -61,9 +61,7 @@ const DecisionItemEdit: React.FC<Props> = ({
 
   const dispatch = useAppDispatch();
 
-  const errors = useAppSelector((state) =>
-    getErrorsByFormName(state, formName),
-  );
+  const { errors } = useFormState({ subscription: { errors: true } });
 
   const conditionsCollapseState = useAppSelector((state) =>
     getCollapseStateByKey(

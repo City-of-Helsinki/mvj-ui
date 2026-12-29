@@ -1,3 +1,4 @@
+import { useFormState } from "react-final-form";
 import React, { useCallback, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/root/hooks";
 import { FieldArray } from "react-final-form-arrays";
@@ -50,7 +51,6 @@ import {
 import {
   getAttributes as getLeaseAttributes,
   getCollapseStateByKey,
-  getErrorsByFormName,
   getIsSaveClicked,
   getCurrentLeaseTypeIdentifier,
 } from "@/leases/selectors";
@@ -93,9 +93,7 @@ const RentItemEdit: React.FC<Props> = ({ field, index, onRemove, rents }) => {
   const rentType = useFieldValue(`${field}.type`);
   const usersPermissions = useAppSelector(getUsersPermissions);
 
-  const errors = useAppSelector((state) =>
-    getErrorsByFormName(state, formName),
-  );
+  const { errors } = useFormState({ subscription: { errors: true } });
   const isSaveClicked = useAppSelector(getIsSaveClicked);
   const leaseAttributes: Attributes = useAppSelector(getLeaseAttributes);
   const leaseTypeIdentifier = useAppSelector(getCurrentLeaseTypeIdentifier);

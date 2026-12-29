@@ -16,6 +16,7 @@ export const initialState: CommentState = {
   isFetching: false,
   isFetchingAttributes: false,
   isSaveClicked: false,
+  newCommentFormResetVersion: 0,
   methods: null,
 };
 
@@ -65,6 +66,9 @@ const commentsSlice = createSlice({
     receiveIsSaveClicked: (state, { payload }: PayloadAction<boolean>) => {
       state.isSaveClicked = payload;
     },
+    resetNewCommentForm: (state) => {
+      state.newCommentFormResetVersion += 1;
+    },
   },
 });
 
@@ -82,6 +86,7 @@ export const {
   hideEditModeById,
   showEditModeById,
   receiveIsSaveClicked,
+  resetNewCommentForm,
 } = commentsSlice.actions;
 
 export default commentsSlice.reducer;

@@ -1,5 +1,4 @@
 import { all, call, fork, put, select, takeLatest } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import { receiveError } from "@/api/slice";
 import {
   attributesNotFound,
@@ -103,7 +102,7 @@ function* uploadCollectionLetterSaga({
         break;
 
       default:
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {
@@ -143,7 +142,7 @@ function* deleteCollectionLetterSaga({
       }
 
       default:
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {
@@ -160,8 +159,14 @@ export default function* (): Generator<any, any, any> {
         fetchCollectionLettersByLeaseAction,
         fetchCollectionLettersByLeaseSaga,
       );
-      yield takeLatest(uploadCollectionLetterAction, uploadCollectionLetterSaga);
-      yield takeLatest(deleteCollectionLetterAction, deleteCollectionLetterSaga);
+      yield takeLatest(
+        uploadCollectionLetterAction,
+        uploadCollectionLetterSaga,
+      );
+      yield takeLatest(
+        deleteCollectionLetterAction,
+        deleteCollectionLetterSaga,
+      );
     }),
   ]);
 }

@@ -1,7 +1,6 @@
 import classNames from "classnames";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/root/hooks";
-import { initialize } from "redux-form";
 import AmountWithVat from "@/components/vat/AmountWithVat";
 import FormText from "@/components/form/FormText";
 import InvoicePanel from "./InvoicePanel";
@@ -9,7 +8,7 @@ import SingleRadioInput from "@/components/inputs/SingleRadioInput";
 import SortableTable, { Column } from "@/components/table/SortableTable";
 import TableAndPanelWrapper from "@/components/table/TableAndPanelWrapper";
 import { clearPatchedInvoice, patchInvoice } from "@/invoices/slice";
-import { FormNames, KeyCodes, TableSortOrder } from "@/enums";
+import { KeyCodes, TableSortOrder } from "@/enums";
 import {
   InvoiceFieldPaths,
   InvoiceFieldTitles,
@@ -427,13 +426,6 @@ const InvoiceTableAndPanel: React.FC<Props> = ({
     [isPanelOpen, openNextInvoice, openPreviousInvoice],
   );
 
-  const initilizeEditInvoiceForm = useCallback(
-    (invoice: Record<string, any>) => {
-      dispatch(initialize(FormNames.LEASE_INVOICE_EDIT, invoice));
-    },
-    [dispatch],
-  );
-
   const scrollToOpenedRow = useCallback(() => {
     if (!tableAndPanelWrapper.current) return;
     const selectedRows =
@@ -471,16 +463,15 @@ const InvoiceTableAndPanel: React.FC<Props> = ({
       scrollToOpenedRow();
       tableAndPanelWrapper.current.calculateTableHeight();
       tableAndPanelWrapper.current.calculateTableWidth();
-      initilizeEditInvoiceForm(openedInvoice);
     }
-  }, [initilizeEditInvoiceForm, openedInvoice, scrollToOpenedRow]);
+  }, [openedInvoice, scrollToOpenedRow]);
 
   useEffect(() => {
     if (patchedInvoice) {
-      initilizeEditInvoiceForm(getContentIncoive(patchedInvoice));
+      setOpenedInvoice(getContentIncoive(patchedInvoice));
       dispatch(clearPatchedInvoice());
     }
-  }, [dispatch, initilizeEditInvoiceForm, patchedInvoice]);
+  }, [dispatch, patchedInvoice]);
 
   useEffect(() => {
     setColumns(getColumns());

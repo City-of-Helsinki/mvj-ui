@@ -1,5 +1,4 @@
 import { all, call, fork, put, takeLatest } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import {
   fetchInvoicesByLease,
   receiveInvoiceToCredit,
@@ -74,7 +73,7 @@ function* creditInvoiceSetSaga({
         break;
 
       default:
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {

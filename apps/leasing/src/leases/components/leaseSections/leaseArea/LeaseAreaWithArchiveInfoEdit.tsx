@@ -1,3 +1,4 @@
+import { useFormState } from "react-final-form";
 import React, { ReactElement, useMemo } from "react";
 import { useAppDispatch, useAppSelector } from "@/root/hooks";
 import { Row, Column } from "@/components/grid/Grid";
@@ -39,7 +40,6 @@ import {
   getAttributes,
   getCollapseStateByKey,
   getCurrentLease,
-  getErrorsByFormName,
   getIsSaveClicked,
 } from "@/leases/selectors";
 import { getUsersPermissions } from "@/usersPermissions/selectors";
@@ -86,9 +86,7 @@ const LeaseAreaWithArchiveInfoEdit = ({
 
   const attributes: Attributes = useAppSelector(getAttributes);
   const currentLease: Lease = useAppSelector(getCurrentLease);
-  const errors = useAppSelector((state) =>
-    getErrorsByFormName(state, FormNames.LEASE_AREAS),
-  );
+  const { errors } = useFormState({ subscription: { errors: true } });
   const isSaveClicked: boolean = useAppSelector(getIsSaveClicked);
   const usersPermissions: UsersPermissionsType =
     useAppSelector(getUsersPermissions);

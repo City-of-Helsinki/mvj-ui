@@ -1,5 +1,4 @@
 import { all, call, fork, put, takeLatest } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import {
   fetchAttributes as fetchAttributesAction,
   fetchInvoicesByLease,
@@ -125,7 +124,7 @@ function* createInvoiceSaga({
 
       case 400:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:
@@ -166,7 +165,7 @@ function* creditInvoiceSaga({
         break;
 
       default:
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {
@@ -199,23 +198,23 @@ function* patchInvoiceSaga({
       case 400:
         yield put(notFound());
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 400",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         break;
 
       case 403:
         yield put(notFound());
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         break;
 
@@ -254,7 +253,7 @@ function* exportInvoiceToLaskeAndUpdateListSaga({
       });
     } else {
       yield put(notFound());
-      yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+      yield put(receiveError({ errors: { ...bodyAsJson } }));
     }
   } catch (error) {
     console.error('Failed to export invoice to laske with error "%s"', error);
@@ -280,7 +279,7 @@ function* deleteInvoiceSaga({
       });
     } else {
       yield put(notFound());
-      yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+      yield put(receiveError({ errors: { ...bodyAsJson } }));
     }
   } catch (error) {
     console.error('Failed to delete invoice "%s"', error);
