@@ -1,5 +1,4 @@
 import { all, call, fork, put, takeLatest } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import { navigateTo } from "@/root/navigationService";
 import {
   fetchSingleInfillDevelopment as fetchSingleInfillDevelopmentAction,
@@ -100,7 +99,7 @@ function* fetchSingleInfillDevelopmentSaga({
 
       case 404:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:
@@ -141,7 +140,7 @@ function* createInfillDevelopmentSaga({
 
       case 400:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:
@@ -183,12 +182,12 @@ function* editInfillDevelopmentSaga({
       case 400:
         yield put(notFound());
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 400",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         break;
 

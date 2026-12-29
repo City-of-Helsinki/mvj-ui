@@ -1,3 +1,4 @@
+import { useFormState } from "react-final-form";
 import React, { ReactElement, useEffect, useMemo } from "react";
 import { useAppDispatch, useAppSelector } from "@/root/hooks";
 import { FieldArray } from "react-final-form-arrays";
@@ -53,7 +54,6 @@ import {
   getAttributes,
   getCollapseStateByKey,
   getCurrentLease,
-  getErrorsByFormName,
   getIsSaveClicked,
   getIsFetchingLeasesForContractNumbers,
   getLeasesForContractNumbers,
@@ -565,9 +565,7 @@ const ContractItemEdit: React.FC<Props> = ({
   savedContracts,
   contract,
 }) => {
-  const errors = useAppSelector((state) =>
-    getErrorsByFormName(state, formName),
-  );
+  const { errors } = useFormState({ subscription: { errors: true } });
   const isFetchingLeasesForContractNumbers = useAppSelector((state) =>
     getIsFetchingLeasesForContractNumbers(state),
   );

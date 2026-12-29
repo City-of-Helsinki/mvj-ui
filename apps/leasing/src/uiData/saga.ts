@@ -1,5 +1,4 @@
 import { all, call, fork, put, takeLatest } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import { receiveError } from "@/api/slice";
 import {
   attributesNotFound,
@@ -93,7 +92,7 @@ function* createUiDataSaga({ payload, type: any }): Generator<any, any, any> {
 
       default:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError(bodyAsJson)));
+        yield put(receiveError({ errors: bodyAsJson }));
         break;
     }
   } catch (error) {
@@ -128,7 +127,7 @@ function* deleteUiDataSaga({
 
       default:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError(bodyAsJson)));
+        yield put(receiveError({ errors: bodyAsJson }));
         break;
     }
   } catch (error) {
@@ -160,7 +159,7 @@ function* editUiDataSaga({ payload, type: any }): Generator<any, any, any> {
 
       default:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError(bodyAsJson)));
+        yield put(receiveError({ errors: bodyAsJson }));
         break;
     }
   } catch (error) {

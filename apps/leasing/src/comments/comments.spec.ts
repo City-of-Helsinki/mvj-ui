@@ -14,9 +14,21 @@ import commentReducer, {
   showEditModeById,
   hideEditModeById,
   receiveIsSaveClicked,
+  resetNewCommentForm,
 } from "./slice";
 
 describe("Comments", () => {
+  it("resets the draft only after an explicit successful-create signal", () => {
+    const fetching = commentReducer(
+      initialState,
+      createComment({ lease: 1, text: "Draft", topic: 1 }),
+    );
+    const failed = commentReducer(fetching, notFound());
+    expect(failed.newCommentFormResetVersion).toBe(0);
+    expect(
+      commentReducer(failed, resetNewCommentForm()).newCommentFormResetVersion,
+    ).toBe(1);
+  });
   describe("Reducer", () => {
     describe("commentReducer", () => {
       it("should update comment attributes", () => {

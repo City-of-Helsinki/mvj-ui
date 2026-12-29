@@ -7,6 +7,7 @@ export type ContactState = {
   currentContact: Contact;
   initialContactFormValues: Partial<Contact>;
   isContactFormValid: boolean;
+  isContactFormDirty: boolean;
   isContactModalOpen: boolean;
   isEditMode: boolean;
   isFetching: boolean;

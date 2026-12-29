@@ -1,5 +1,4 @@
 import { all, call, fork, put, takeLatest } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import { receiveError } from "@/api/slice";
 import {
   receiveAttributes,
@@ -113,12 +112,12 @@ function* createAreaNoteSaga({
       case 400:
         yield put(notFound());
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 400",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         break;
 
@@ -156,12 +155,12 @@ function* deleteAreaNoteSaga({
       case 400:
         yield put(notFound());
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 400",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         break;
 
@@ -199,12 +198,12 @@ function* editAreaNoteSaga({
       case 400:
         yield put(notFound());
         yield put(
-          receiveError(
-            new SubmissionError({
+          receiveError({
+            errors: {
               _error: "Server error 400",
               ...bodyAsJson,
-            }),
-          ),
+            },
+          }),
         );
         break;
 

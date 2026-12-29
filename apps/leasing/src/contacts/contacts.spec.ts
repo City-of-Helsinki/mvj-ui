@@ -8,6 +8,7 @@ import contactReducer, {
   receiveSingleContact,
   initializeContactForm,
   receiveContactFormValid,
+  receiveContactFormDirty,
   showEditMode,
   hideEditMode,
   showContactModal,
@@ -25,8 +26,17 @@ import contactReducer, {
 } from "@/contacts/slice";
 import type { Contact } from "@/contacts/types";
 import type { ServiceUnit } from "@/serviceUnits/types";
+import { isContactFormDirty } from "./helpers";
 
 describe("Contacts", () => {
+  it("uses Final Form dirty state for the contact navigation guard", () => {
+    let contact = contactReducer(initialState, showEditMode());
+    expect(isContactFormDirty({ contact })).toBe(false);
+    contact = contactReducer(contact, receiveContactFormDirty(true));
+    expect(isContactFormDirty({ contact })).toBe(true);
+    contact = contactReducer(contact, hideEditMode());
+    expect(isContactFormDirty({ contact })).toBe(false);
+  });
   describe("Reducer", () => {
     describe("contactReducer", () => {
       it("should set isFetchingAttributes flag to true when fething attributes", () => {

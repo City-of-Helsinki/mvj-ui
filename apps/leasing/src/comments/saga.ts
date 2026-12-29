@@ -1,5 +1,4 @@
 import { all, call, fork, put, takeLatest } from "redux-saga/effects";
-import { initialize, SubmissionError } from "redux-form";
 import {
   attributesNotFound,
   notFound,
@@ -9,13 +8,13 @@ import {
   receiveMethods,
   receiveCommentsByLease,
   receiveIsSaveClicked,
+  resetNewCommentForm,
   fetchAttributes as fetchAttributesAction,
   fetchCommentsByLease as fetchCommentsByLeaseAction,
   createComment as createCommentAction,
   editComment as editCommentAction,
 } from "./slice";
 import { receiveError } from "@/api/slice";
-import { FormNames } from "@/enums";
 import { displayUIMessage } from "@/util/helpers";
 import {
   createComment,
@@ -105,12 +104,7 @@ function* createCommentSaga({
       case 201:
         yield put(fetchCommentsByLease(bodyAsJson.lease));
         yield put(receiveIsSaveClicked(false));
-        yield put(
-          initialize(FormNames.LEASE_NEW_COMMENT, {
-            text: "",
-            topic: "",
-          }),
-        );
+        yield put(resetNewCommentForm());
         displayUIMessage({
           title: "",
           body: "Kommentti luotu",
@@ -119,7 +113,7 @@ function* createCommentSaga({
 
       case 400:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:
@@ -155,7 +149,7 @@ function* editCommentSaga({
 
       case 400:
         yield put(notFound());
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
 
       case 500:

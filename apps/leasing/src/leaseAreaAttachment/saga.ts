@@ -1,5 +1,4 @@
 import { all, call, fork, put, takeLatest } from "redux-saga/effects";
-import { SubmissionError } from "redux-form";
 import { fetchSingleLeaseAfterEdit } from "@/leases/slice";
 import { receiveError } from "@/api/slice";
 import {
@@ -33,7 +32,7 @@ function* createLeaseAreaAttachmentSaga({
         break;
 
       case 404:
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {
@@ -64,7 +63,7 @@ function* deleteLeaseAreaAttachmentSaga({
         break;
 
       case 404:
-        yield put(receiveError(new SubmissionError({ ...bodyAsJson })));
+        yield put(receiveError({ errors: { ...bodyAsJson } }));
         break;
     }
   } catch (error) {
