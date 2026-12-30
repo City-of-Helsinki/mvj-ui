@@ -4,7 +4,6 @@ import { Row, Column } from "@/components/grid/Grid";
 import { get, isEmpty } from "lodash-es";
 import FormText from "@/components/form/FormText";
 import { convertStrToDecimalNumber, formatNumber } from "@/util/helpers";
-import { getPenaltyInterestByInvoice } from "@/penaltyInterest/selectors";
 import { useFormState } from "react-final-form";
 type Props = {
   selectedInvoices: Array<Record<string, any>>;
@@ -14,20 +13,18 @@ type Props = {
 const CollectionLetterTotalRow = ({ fields, selectedInvoices }: Props) => {
   const formState = useFormState();
 
-  const penaltyInterestArray: Array<Record<string, any>> = useAppSelector(
-    (state) => {
-      const penaltyInterests = [];
-      fields.forEach((field) => {
-        const invoiceId = get(formState.values, `${field}.invoice`);
-        const penaltyInterest = getPenaltyInterestByInvoice(state, invoiceId);
-
-        if (!isEmpty(penaltyInterest)) {
-          penaltyInterests.push(penaltyInterest);
-        }
-      });
-      return penaltyInterests;
-    },
+  const penaltyInterestsByInvoice = useAppSelector(
+    (state) => state.penaltyInterest.byInvoice,
   );
+  const penaltyInterestArray: Array<Record<string, any>> = [];
+  fields.forEach((field) => {
+    const invoiceId = get(formState.values, `${field}.invoice`);
+    const penaltyInterest = penaltyInterestsByInvoice[invoiceId];
+
+    if (!isEmpty(penaltyInterest)) {
+      penaltyInterestArray.push(penaltyInterest);
+    }
+  });
 
   const getTotalOutstandingAmount = () => {
     let total = 0;
