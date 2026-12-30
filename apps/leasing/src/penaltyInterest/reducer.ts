@@ -40,7 +40,7 @@ const byInvoiceReducer: Reducer<Record<string, any>> = handleActions(
   },
   {},
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   byInvoice: byInvoiceReducer,
   isFetchingByInvoice: isFetchingByInvoiceReducer,
 });

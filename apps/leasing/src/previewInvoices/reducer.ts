@@ -25,7 +25,7 @@ const previewInvoicesListReducer: Reducer<PreviewInvoices> = handleActions(
   },
   null,
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   isFetching: isFetchingReducer,
   list: previewInvoicesListReducer,
 });

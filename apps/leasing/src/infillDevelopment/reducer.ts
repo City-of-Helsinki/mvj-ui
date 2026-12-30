@@ -157,7 +157,7 @@ const collapseStatesReducer: Reducer<Record<string, any>> = handleActions(
   },
   {},
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   attributes: attributesReducer,
   collapseStates: collapseStatesReducer,
   current: currentInfillDevelopmentReducer,

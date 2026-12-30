@@ -59,7 +59,7 @@ const listReducer: Reducer<UiDataList> = handleActions(
   },
   [],
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   attributes: attributesReducer,
   isFetching: isFetchingReducer,
   isFetchingAttributes: isFetchingAttributesReducer,

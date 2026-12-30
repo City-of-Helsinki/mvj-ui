@@ -21,7 +21,7 @@ const serviceUnitsReducer: Reducer<ServiceUnits> = handleActions(
   },
   [],
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   isFetching: isFetchingReducer,
   serviceUnits: serviceUnitsReducer,
 });
