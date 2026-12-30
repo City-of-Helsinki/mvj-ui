@@ -121,7 +121,9 @@ class SelectItem extends Component<SelectItemProps, SelectItemState> {
         role="option"
         aria-selected={checked}
         tabIndex={-1}
-        ref={(ref) => (this.itemRef = ref)}
+        ref={(ref) => {
+          this.itemRef = ref;
+        }}
         onKeyDown={this.handleKeyDown}
         onMouseOver={() =>
           this.setState({

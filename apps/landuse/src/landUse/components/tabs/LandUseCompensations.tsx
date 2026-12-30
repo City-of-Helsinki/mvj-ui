@@ -776,7 +776,7 @@ export const LandUseCompensations: React.FC<LandUseCompensationsProps> = ({
             <div className="landuse-grid landuse-grid__bottom-margin">
               <div className="landuse-grid__column-6">
                 <Field name="kaavaehdotustaEdeltavaArvo">
-                  {({ input }) => (
+                  {({ input, meta }) => (
                     <NumericDecimalInput
                       id="landuse-compensations-kaavaehdotusta-edeltava-arvo"
                       label="Edeltävä arvo"
@@ -784,8 +784,8 @@ export const LandUseCompensations: React.FC<LandUseCompensationsProps> = ({
                       value={input.value}
                       unit="€"
                       onChange={input.onChange}
-                      errorText={input.error}
-                      invalid={Boolean(input.error)}
+                      errorText={meta.error}
+                      invalid={Boolean(meta.error)}
                     />
                   )}
                 </Field>
@@ -795,7 +795,7 @@ export const LandUseCompensations: React.FC<LandUseCompensationsProps> = ({
             <div className="landuse-grid">
               <div className="landuse-grid__column-6">
                 <Field name="perushinta">
-                  {({ input }) => (
+                  {({ input, meta }) => (
                     <NumericDecimalInput
                       id="landuse-compensations-perushinta"
                       label="Perushinta"
@@ -803,8 +803,8 @@ export const LandUseCompensations: React.FC<LandUseCompensationsProps> = ({
                       value={input.value}
                       unit="€/kem²"
                       onChange={input.onChange}
-                      errorText={input.error}
-                      invalid={Boolean(input.error)}
+                      errorText={meta.error}
+                      invalid={Boolean(meta.error)}
                     />
                   )}
                 </Field>
@@ -952,7 +952,7 @@ export const LandUseCompensations: React.FC<LandUseCompensationsProps> = ({
               <div className="landuse-grid">
                 <div className="landuse-grid__column-6">
                   <Field name="yleisetAlueetNeliot">
-                    {({ input }) => (
+                    {({ input, meta }) => (
                       <NumericDecimalInput
                         id="landuse-compensations-yleiset-alueet-neliot"
                         label="Neliöt"
@@ -960,8 +960,8 @@ export const LandUseCompensations: React.FC<LandUseCompensationsProps> = ({
                         unit="m²"
                         value={input.value}
                         onChange={input.onChange}
-                        errorText={input.error}
-                        invalid={Boolean(input.error)}
+                        errorText={meta.error}
+                        invalid={Boolean(meta.error)}
                       />
                     )}
                   </Field>
@@ -969,7 +969,7 @@ export const LandUseCompensations: React.FC<LandUseCompensationsProps> = ({
 
                 <div className="landuse-grid__column-6">
                   <Field name="yleisetAlueetHankinnanArvo">
-                    {({ input }) => (
+                    {({ input, meta }) => (
                       <NumericDecimalInput
                         id="landuse-compensations-yleiset-alueet-hankinnan-arvo"
                         label="Hankinnan arvo (€)"
@@ -977,8 +977,8 @@ export const LandUseCompensations: React.FC<LandUseCompensationsProps> = ({
                         value={input.value}
                         unit="€"
                         onChange={input.onChange}
-                        errorText={input.error}
-                        invalid={Boolean(input.error)}
+                        errorText={meta.error}
+                        invalid={Boolean(meta.error)}
                       />
                     )}
                   </Field>

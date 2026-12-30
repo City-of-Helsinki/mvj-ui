@@ -466,11 +466,9 @@ const RentItemEdit: React.FC<Props> = ({ field, index, onRemove, rents }) => {
             )}
           >
             <FieldArray name={`${field}.fixed_initial_year_rents`}>
-              {(fieldArrayProps) =>
-                FixedInitialYearRentsEdit({
-                  ...fieldArrayProps,
-                })
-              }
+              {(fieldArrayProps) => (
+                <FixedInitialYearRentsEdit {...fieldArrayProps} />
+              )}
             </FieldArray>
           </Collapse>
         )}
@@ -502,13 +500,13 @@ const RentItemEdit: React.FC<Props> = ({ field, index, onRemove, rents }) => {
             )}
           >
             <FieldArray name={`${field}.contract_rents`}>
-              {(fieldArrayProps) =>
-                ContractRentsEdit({
-                  ...fieldArrayProps,
-                  rentField: field,
-                  rentType: rentType,
-                })
-              }
+              {(fieldArrayProps) => (
+                <ContractRentsEdit
+                  {...fieldArrayProps}
+                  rentField={field}
+                  rentType={rentType}
+                />
+              )}
             </FieldArray>
           </Collapse>
         )}
@@ -567,11 +565,9 @@ const RentItemEdit: React.FC<Props> = ({ field, index, onRemove, rents }) => {
             )}
           >
             <FieldArray name={`${field}.rent_adjustments`}>
-              {(fieldArrayProps) =>
-                RentAdjustmentsEdit({
-                  ...fieldArrayProps,
-                })
-              }
+              {(fieldArrayProps) => (
+                <RentAdjustmentsEdit {...fieldArrayProps} />
+              )}
             </FieldArray>
           </Collapse>
         )}

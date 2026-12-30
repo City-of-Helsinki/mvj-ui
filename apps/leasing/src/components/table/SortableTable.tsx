@@ -553,8 +553,8 @@ class SortableTable extends Component<Props, State> {
                 sortedData.map((row, index) => {
                   const isRowSelected = Boolean(
                     selectedRow &&
-                      !selectedRow.tableGroupName &&
-                      selectedRow.id === row.id,
+                    !selectedRow.tableGroupName &&
+                    selectedRow.id === row.id,
                   );
                   return row.isTableGroup ? (
                     <SortableTableGroup

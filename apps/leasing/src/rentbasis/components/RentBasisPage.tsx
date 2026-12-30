@@ -162,7 +162,7 @@ const RentBasisPage: React.FC = () => {
     editedRentBasis,
   };
 
-  const timerAutoSave = useRef<any>();
+  const timerAutoSave = useRef<any>(undefined);
 
   useEffect(() => {
     const query = getUrlParams(location.search);
