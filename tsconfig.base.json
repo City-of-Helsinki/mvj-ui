@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "es2024",
     "lib": ["es2024", "dom"],
-    "jsx": "react",
+    "jsx": "react-jsx",
     "module": "ESNext",
     "rootDir": "./",
     "moduleResolution": "bundler",

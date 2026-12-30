@@ -1586,7 +1586,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.9.2":
+"@babel/runtime@npm:^7.5.5":
   version: 7.10.2
   resolution: "@babel/runtime@npm:7.10.2"
   dependencies:
@@ -2500,7 +2500,6 @@ __metadata:
     "@types/leaflet": "npm:1.9.21"
     "@types/lodash-es": "npm:4.17.12"
     "@types/proj4leaflet": "npm:1.0.12"
-    "@types/react-redux": "npm:7.1.34"
     "@types/redux-actions": "npm:2.6.5"
     classnames: "npm:2.5.1"
     date-fns: "npm:2.30.0"
@@ -2512,9 +2511,9 @@ __metadata:
     proj4leaflet: "npm:1.0.2"
     react-datepicker: "npm:8.10.0"
     react-dual-listbox: "npm:6.1.0"
-    react-redux: "npm:7.2.9"
+    react-redux: "npm:9.3.3"
     react-select: "npm:5.10.2"
-    redux: "npm:4.1.2"
+    redux: "npm:5.0.1"
     redux-actions: "npm:2.6.5"
     redux-saga: "npm:1.5.1"
   languageName: unknown
@@ -2791,69 +2790,69 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-spring/animated@npm:~9.3.0":
-  version: 9.3.2
-  resolution: "@react-spring/animated@npm:9.3.2"
+"@react-spring/animated@npm:~10.0.3, @react-spring/animated@npm:~10.0.4":
+  version: 10.0.4
+  resolution: "@react-spring/animated@npm:10.0.4"
   dependencies:
-    "@react-spring/shared": "npm:~9.3.0"
-    "@react-spring/types": "npm:~9.3.0"
+    "@react-spring/shared": "npm:~10.0.4"
+    "@react-spring/types": "npm:~10.0.4"
   peerDependencies:
-    react: ^16.8.0  || ^17.0.0
-  checksum: 10c0/8c8fc3978cd26075dfe23ef776eff1a778a1253b4639741a353c2376b58f7b7b6e2c038d09ca0ef0eb0abc57d9c691d401e1cf4d19883feee4ac886c79f1295d
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: 10c0/15683883376c455093270ad845550bcaa78029c793f5c828c71a6ec87c82c8053a8a608f158e756b890694978acdebc0332bb48ae46d440632eadd771b6896fe
   languageName: node
   linkType: hard
 
-"@react-spring/core@npm:~9.3.0":
-  version: 9.3.2
-  resolution: "@react-spring/core@npm:9.3.2"
+"@react-spring/core@npm:~10.0.3":
+  version: 10.0.4
+  resolution: "@react-spring/core@npm:10.0.4"
   dependencies:
-    "@react-spring/animated": "npm:~9.3.0"
-    "@react-spring/shared": "npm:~9.3.0"
-    "@react-spring/types": "npm:~9.3.0"
+    "@react-spring/animated": "npm:~10.0.4"
+    "@react-spring/shared": "npm:~10.0.4"
+    "@react-spring/types": "npm:~10.0.4"
   peerDependencies:
-    react: ^16.8.0  || ^17.0.0
-  checksum: 10c0/8fa8768ef6448f6ffb89e711d27cda221fa5f3dea776f406e3206888bfa275915de92c21917e0115dc15240ba37efa83f445bf22636e934aae5840ea05012c43
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: 10c0/91b1e11c58dcc64ecbd8fcd52c419d9c60bde212f55281c9cbf9f77d50afaf3c2539a1d19ed88b7037464ed5e72dbdabd13b6a419848156e70f605f38586cd8d
   languageName: node
   linkType: hard
 
-"@react-spring/rafz@npm:~9.3.0":
-  version: 9.3.2
-  resolution: "@react-spring/rafz@npm:9.3.2"
-  checksum: 10c0/6bc57c22cc201215e389ba09746c47ae42356ded2c8b93e39d171a292fe78d1c9bdfb03c96c28dec090e59f059a436479e44d41e509f9026557f78adf61747a2
+"@react-spring/rafz@npm:~10.0.4":
+  version: 10.0.4
+  resolution: "@react-spring/rafz@npm:10.0.4"
+  checksum: 10c0/6d63405b04cd881839149d7fb5171fed4281abb7fd4b954661035d63f438a8393ae940b331b586f18a24a86f7f81cb562150f82d74705a2ac7aaaacbb6441d5c
   languageName: node
   linkType: hard
 
-"@react-spring/shared@npm:~9.3.0":
-  version: 9.3.2
-  resolution: "@react-spring/shared@npm:9.3.2"
+"@react-spring/shared@npm:~10.0.3, @react-spring/shared@npm:~10.0.4":
+  version: 10.0.4
+  resolution: "@react-spring/shared@npm:10.0.4"
   dependencies:
-    "@react-spring/rafz": "npm:~9.3.0"
-    "@react-spring/types": "npm:~9.3.0"
+    "@react-spring/rafz": "npm:~10.0.4"
+    "@react-spring/types": "npm:~10.0.4"
   peerDependencies:
-    react: ^16.8.0  || ^17.0.0
-  checksum: 10c0/4c874bd6c8eac7cae4e9a82d3e00114dcc82b9957e8e68a6bf426b039c6a0acfb2fe53521af49b2c8dfde3244f0068aa508d79298738d5b0b73f4e92fdfc5adc
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: 10c0/c9416715727771b20194121e66cce361a63ed9298edbc6ce8c9974b08d0523c045774dcdc990cbd75045e1bad0d170596d8e406504df9ba6579f206538e70559
   languageName: node
   linkType: hard
 
-"@react-spring/types@npm:~9.3.0":
-  version: 9.3.2
-  resolution: "@react-spring/types@npm:9.3.2"
-  checksum: 10c0/5a1bd1cd808fdef5dc99e9845ebf044dc4b851ac92fb12b534396ceffc2672684ce99e20b0e730ec28fcecd3a3a8df9dc28df2efbdceeb9698329a4bf69763b4
+"@react-spring/types@npm:~10.0.3, @react-spring/types@npm:~10.0.4":
+  version: 10.0.4
+  resolution: "@react-spring/types@npm:10.0.4"
+  checksum: 10c0/66c7f896b7205e184bc2b75d244591f2409ab5039e8600eea8955d486506b230cef03ed5910ffe0a37112faeee9ca80f4d5923b50cc623b58dba5d3dfc4274ac
   languageName: node
   linkType: hard
 
-"@react-spring/web@npm:9.3.0":
-  version: 9.3.0
-  resolution: "@react-spring/web@npm:9.3.0"
+"@react-spring/web@npm:10.0.3":
+  version: 10.0.3
+  resolution: "@react-spring/web@npm:10.0.3"
   dependencies:
-    "@react-spring/animated": "npm:~9.3.0"
-    "@react-spring/core": "npm:~9.3.0"
-    "@react-spring/shared": "npm:~9.3.0"
-    "@react-spring/types": "npm:~9.3.0"
+    "@react-spring/animated": "npm:~10.0.3"
+    "@react-spring/core": "npm:~10.0.3"
+    "@react-spring/shared": "npm:~10.0.3"
+    "@react-spring/types": "npm:~10.0.3"
   peerDependencies:
-    react: ^16.8.0  || ^17.0.0
-    react-dom: ^16.8.0  || ^17.0.0
-  checksum: 10c0/7e5d70b26566b17e62b4c58bd31de60172ca274853bb5155730360c890f3714ffe295018c6f4f232a567e02f006b7ea08a604085601cd45fff3df90915de79f7
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: 10c0/cafbf55991d68920e94419b5b081cfb0aea2ddfa193e984861ab53306365bf81152bce2861370f9b26d4027dd714e8acc0dfbd57bd2eda99e827c3212e22a51c
   languageName: node
   linkType: hard
 
@@ -3784,16 +3783,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/hoist-non-react-statics@npm:^3.3.0":
-  version: 3.3.5
-  resolution: "@types/hoist-non-react-statics@npm:3.3.5"
-  dependencies:
-    "@types/react": "npm:*"
-    hoist-non-react-statics: "npm:^3.3.0"
-  checksum: 10c0/2a3b64bf3d9817d7830afa60ee314493c475fb09570a64e7737084cd482d2177ebdddf888ce837350bac51741278b077683facc9541f052d4bbe8487b4e3e618
-  languageName: node
-  linkType: hard
-
 "@types/json-schema@npm:^7.0.15":
   version: 7.0.15
   resolution: "@types/json-schema@npm:7.0.15"
@@ -3853,43 +3842,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/prop-types@npm:*":
-  version: 15.7.12
-  resolution: "@types/prop-types@npm:15.7.12"
-  checksum: 10c0/1babcc7db6a1177779f8fde0ccc78d64d459906e6ef69a4ed4dd6339c920c2e05b074ee5a92120fe4e9d9f1a01c952f843ebd550bee2332fc2ef81d1706878f8
-  languageName: node
-  linkType: hard
-
-"@types/react-dom@npm:18.3.7":
-  version: 18.3.7
-  resolution: "@types/react-dom@npm:18.3.7"
+"@types/react-dom@npm:19.3.0":
+  version: 19.3.0
+  resolution: "@types/react-dom@npm:19.3.0"
   peerDependencies:
-    "@types/react": ^18.0.0
-  checksum: 10c0/8bd309e2c3d1604a28a736a24f96cbadf6c05d5288cfef8883b74f4054c961b6b3a5e997fd5686e492be903c8f3380dba5ec017eff3906b1256529cd2d39603e
-  languageName: node
-  linkType: hard
-
-"@types/react-redux@npm:7.1.34":
-  version: 7.1.34
-  resolution: "@types/react-redux@npm:7.1.34"
-  dependencies:
-    "@types/hoist-non-react-statics": "npm:^3.3.0"
-    "@types/react": "npm:*"
-    hoist-non-react-statics: "npm:^3.3.0"
-    redux: "npm:^4.0.0"
-  checksum: 10c0/6750964ec656eb6973b0e4fda787549aee5dbc266a0f0e78fc9efb417b4965c0b060d10b99a7b7fa0c8812b8a0a07d97a1ef46d094bf64fee07144e8bbad781a
-  languageName: node
-  linkType: hard
-
-"@types/react-redux@npm:^7.1.20":
-  version: 7.1.33
-  resolution: "@types/react-redux@npm:7.1.33"
-  dependencies:
-    "@types/hoist-non-react-statics": "npm:^3.3.0"
-    "@types/react": "npm:*"
-    hoist-non-react-statics: "npm:^3.3.0"
-    redux: "npm:^4.0.0"
-  checksum: 10c0/e17a2fea00c6ab5f22868e927b4da7b7cf8dc7c85102638fa0f87e12ae0ec13335d9b3bf75098b3316dd8d2a18c99fe08bed22daa989a13f3710c4530f7b979e
+    "@types/react": ^19.3.0
+  checksum: 10c0/ce0066d28b62bc6afdd17ca84756b8fbe0f6ffc0c8b1e60739abc30e81510da2edbc1007e6ab3d974d30f5a8c25bb0f7de8d7ce09736c909fe84c0f9aed0b946
   languageName: node
   linkType: hard
 
@@ -3902,13 +3860,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:18.3.7":
-  version: 18.3.7
-  resolution: "@types/react@npm:18.3.7"
+"@types/react@npm:19.3.4":
+  version: 19.3.4
+  resolution: "@types/react@npm:19.3.4"
   dependencies:
-    "@types/prop-types": "npm:*"
-    csstype: "npm:^3.0.2"
-  checksum: 10c0/460f40eadf1fd035344b2ff9061d5c2314db9403f76d05fff7724c78543737c95829e1628567c63d27b542647867eca5b6f284dfd38f1d3b70754f32c4cbecb7
+    csstype: "npm:^3.2.2"
+  checksum: 10c0/e064123fbae0fc1440a97737f1a54f344aae2d324f53822845c55fb2f11b5adfd55a93125200c70febbd14ee3018baf308c9c417e3a2c7179cfe9aad47a8173c
   languageName: node
   linkType: hard
 
@@ -5014,6 +4971,13 @@ __metadata:
   version: 3.1.3
   resolution: "csstype@npm:3.1.3"
   checksum: 10c0/80c089d6f7e0c5b2bd83cf0539ab41474198579584fa10d86d0cafe0642202343cbc119e076a0b1aece191989477081415d66c9fefbf3c957fc2fc4b7009f248
+  languageName: node
+  linkType: hard
+
+"csstype@npm:^3.2.2":
+  version: 3.2.4
+  resolution: "csstype@npm:3.2.4"
+  checksum: 10c0/29568f520e1e47b2e6e88e2cffe3b5369f08c1245c73e69595623cafb38816bd353387e0d665ce4330cfe2c9244f2a4671abe761cbd0b535bc27fab12b6b8a25
   languageName: node
   linkType: hard
 
@@ -6673,7 +6637,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hoist-non-react-statics@npm:^3.3.0, hoist-non-react-statics@npm:^3.3.1, hoist-non-react-statics@npm:^3.3.2":
+"hoist-non-react-statics@npm:^3.3.1, hoist-non-react-statics@npm:^3.3.2":
   version: 3.3.2
   resolution: "hoist-non-react-statics@npm:3.3.2"
   dependencies:
@@ -7645,7 +7609,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"loose-envify@npm:^1.0.0, loose-envify@npm:^1.1.0, loose-envify@npm:^1.4.0":
+"loose-envify@npm:^1.0.0, loose-envify@npm:^1.4.0":
   version: 1.4.0
   resolution: "loose-envify@npm:1.4.0"
   dependencies:
@@ -7881,8 +7845,8 @@ __metadata:
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.2"
     "@types/node": "npm:24.13.3"
-    "@types/react": "npm:18.3.31"
-    "@types/react-dom": "npm:18.3.7"
+    "@types/react": "npm:19.3.4"
+    "@types/react-dom": "npm:19.3.0"
     "@vitejs/plugin-react": "npm:5.2.0"
     "@vitest/coverage-v8": "npm:4.1.10"
     "@vitest/ui": "npm:4.1.10"
@@ -7899,9 +7863,9 @@ __metadata:
     postcss: "npm:8.5.25"
     postcss-url: "npm:10.1.4"
     prettier: "npm:3.9.6"
-    react: "npm:18.3.1"
-    react-dom: "npm:18.3.1"
-    react-final-form: "npm:6.5.9"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+    react-final-form: "npm:7.0.1"
     react-final-form-arrays: "npm:4.0.0"
     react-router: "npm:7.18.2"
     sass: "npm:1.79.6"
@@ -8528,15 +8492,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-dom@npm:18.3.1":
-  version: 18.3.1
-  resolution: "react-dom@npm:18.3.1"
+"react-dom@npm:19.3.1":
+  version: 19.3.1
+  resolution: "react-dom@npm:19.3.1"
   dependencies:
-    loose-envify: "npm:^1.1.0"
-    scheduler: "npm:^0.23.2"
+    scheduler: "npm:^0.28.0"
   peerDependencies:
-    react: ^18.3.1
-  checksum: 10c0/a752496c1941f958f2e8ac56239172296fcddce1365ce45222d04a1947e0cc5547df3e8447f855a81d6d39f008d7c32eab43db3712077f09e3f67c4874973e85
+    react: ^19.3.1
+  checksum: 10c0/382700916313b2ebc46acee80642f300bb8601eac6a9e7fefade5b8b30e66b05bf3aaa56a3c964589fcd578d27b486e847470c2697d879264e766661ff49fac7
   languageName: node
   linkType: hard
 
@@ -8574,15 +8537,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-final-form@npm:6.5.9":
-  version: 6.5.9
-  resolution: "react-final-form@npm:6.5.9"
+"react-final-form@npm:7.0.1":
+  version: 7.0.1
+  resolution: "react-final-form@npm:7.0.1"
   dependencies:
     "@babel/runtime": "npm:^7.15.4"
   peerDependencies:
-    final-form: ^4.20.4
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0
-  checksum: 10c0/b572645d88cb4fee95e9201ce00b623d6e3d8b19484dd844ddc63fb494d43d2e6fcd0c59b1cbad72c2c9ae5d39066bd450debc9cacfbd9a46e2c8195a09fa4eb
+    final-form: ^5.0.0
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: 10c0/ed4e58454cb2e4600cbb9ec5111d08341852bf802704f9baeb7f9a78fbdb27ee65e400c13a6bbb5f289e524a6919fbfea89e1a04bf04490c1d04151c89232170
   languageName: node
   linkType: hard
 
@@ -8602,7 +8565,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-is@npm:^17.0.1, react-is@npm:^17.0.2":
+"react-is@npm:^17.0.1":
   version: 17.0.2
   resolution: "react-is@npm:17.0.2"
   checksum: 10c0/2bdb6b93fbb1820b024b496042cce405c57e2f85e777c9aabd55f9b26d145408f9f74f5934676ffdc46f3dcff656d78413a6e43968e7b3f92eea35b3052e9053
@@ -8629,24 +8592,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-redux@npm:7.2.9":
-  version: 7.2.9
-  resolution: "react-redux@npm:7.2.9"
-  dependencies:
-    "@babel/runtime": "npm:^7.15.4"
-    "@types/react-redux": "npm:^7.1.20"
-    hoist-non-react-statics: "npm:^3.3.2"
-    loose-envify: "npm:^1.4.0"
-    prop-types: "npm:^15.7.2"
-    react-is: "npm:^17.0.2"
+"react-redux@npm:9.3.3":
+  version: 9.3.3
+  resolution: "react-redux@npm:9.3.3"
   peerDependencies:
-    react: ^16.8.3 || ^17 || ^18
+    "@types/react": ^18.2.25 || ^19
+    react: ^18.0 || ^19
+    redux: ^5.0.0
   peerDependenciesMeta:
-    react-dom:
+    "@types/react":
       optional: true
-    react-native:
+    redux:
       optional: true
-  checksum: 10c0/904fac7f493942585ed7ebbd693b4f6b5c09c292366b4550e887ba1a2e83a92c55f0ddc35161d4ba87e3fadb6c681a59003f58df6335e5d2ddd72b06a557851d
+  checksum: 10c0/ca4510da323a6707ad9e62857d1977b579ea7d2a9ae66294830a5e87cac02c06a0fc0c2cd822885e94ec8b95c085deb423a3ffd6ddd1354c1ff9da4e00c2e774
   languageName: node
   linkType: hard
 
@@ -8720,12 +8678,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react@npm:18.3.1":
-  version: 18.3.1
-  resolution: "react@npm:18.3.1"
-  dependencies:
-    loose-envify: "npm:^1.1.0"
-  checksum: 10c0/283e8c5efcf37802c9d1ce767f302dd569dd97a70d9bb8c7be79a789b9902451e0d16334b05d73299b20f048cbc3c7d288bbbde10b701fa194e2089c237dbea3
+"react@npm:19.3.1":
+  version: 19.3.1
+  resolution: "react@npm:19.3.1"
+  checksum: 10c0/f0ed036d1223562c09c8347858ca712733ea6e27a30db709ee9c3f3f176d3e9e767afce735d59956addf3d030102e256bba82dea635fc1bdb0e01107e98fef10
   languageName: node
   linkType: hard
 
@@ -8775,25 +8731,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"redux@npm:4.1.2":
-  version: 4.1.2
-  resolution: "redux@npm:4.1.2"
-  dependencies:
-    "@babel/runtime": "npm:^7.9.2"
-  checksum: 10c0/3c6af9724bb39ead9d6a7e2bd422f898136d44e0ff3abe8ccafd6be8a6e219ae4f8bea0b154173e42da829979394944ec47a91eea961997eb95d31af60597ebe
-  languageName: node
-  linkType: hard
-
-"redux@npm:^4.0.0":
-  version: 4.2.1
-  resolution: "redux@npm:4.2.1"
-  dependencies:
-    "@babel/runtime": "npm:^7.9.2"
-  checksum: 10c0/136d98b3d5dbed1cd6279c8c18a6a74c416db98b8a432a46836bdd668475de6279a2d4fd9d1363f63904e00f0678a8a3e7fa532c897163340baf1e71bb42c742
-  languageName: node
-  linkType: hard
-
-"redux@npm:^5.0.1":
+"redux@npm:5.0.1, redux@npm:^5.0.1":
   version: 5.0.1
   resolution: "redux@npm:5.0.1"
   checksum: 10c0/b10c28357194f38e7d53b760ed5e64faa317cc63de1fb95bc5d9e127fab956392344368c357b8e7a9bedb0c35b111e7efa522210cfdc3b3c75e5074718e9069c
@@ -9351,12 +9289,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"scheduler@npm:^0.23.2":
-  version: 0.23.2
-  resolution: "scheduler@npm:0.23.2"
-  dependencies:
-    loose-envify: "npm:^1.1.0"
-  checksum: 10c0/26383305e249651d4c58e6705d5f8425f153211aef95f15161c151f7b8de885f24751b377e4a0b3dd42cce09aad3f87a61dab7636859c0d89b7daf1a1e2a5c78
+"scheduler@npm:^0.28.0":
+  version: 0.28.0
+  resolution: "scheduler@npm:0.28.0"
+  checksum: 10c0/783c8e5ce89d41273a02ed6dc0e3d24bd60e05c9e8f7e3adfc6c82e7c69935500d90e343f1ee26d592fc7504e8a2532573c6368def3e93bfe812391fa53efaf4
   languageName: node
   linkType: hard
 

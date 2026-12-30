@@ -12,7 +12,7 @@ const workspaceRoot = path.resolve(__dirname, '../..');
 export default defineConfig({
   root: __dirname,
   plugins: [
-    react({ jsxRuntime: 'classic' }),
+    react(),
     commonjs(),
     babel({
       babelHelpers: 'bundled',
