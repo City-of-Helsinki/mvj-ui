@@ -24,7 +24,7 @@ const FieldTypeDecimal = ({
   placeholder = "",
   setRefForField,
   onChange: onValueChange,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const [innerValue, setInnerValue] = useState<string | null | undefined>(
     formatDecimalNumber(value),
   );

@@ -32,7 +32,7 @@ import "@/main.scss";
 const url = window.location.toString();
 const IS_DEVELOPMENT_URL = url.includes("ninja") || url.includes("localhost");
 type Props = {
-  children: JSX.Element;
+  children: React.ReactNode;
 };
 
 const App: React.FC<Props> = ({ children }) => {

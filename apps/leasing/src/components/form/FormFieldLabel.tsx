@@ -71,7 +71,7 @@ class FormFieldLabel extends PureComponent<Props, State> {
     });
   };
 
-  render(): JSX.Element {
+  render() {
     const {
       children,
       className,

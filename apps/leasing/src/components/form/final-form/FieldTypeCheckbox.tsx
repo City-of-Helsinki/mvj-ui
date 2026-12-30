@@ -10,7 +10,7 @@ const FieldTypeCheckbox = ({
   isDirty = false,
   label,
   options,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const hasMultipleValues = options && options.length > 1;
 
   const handleChange = (event: any, optionValue) => {

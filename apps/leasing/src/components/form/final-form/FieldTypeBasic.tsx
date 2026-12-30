@@ -14,7 +14,7 @@ const FieldTypeBasic = ({
   setRefForField,
   type = "text",
   onChange: onValueChange,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange(e.target.value);
     if (onValueChange) {

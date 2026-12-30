@@ -12,7 +12,7 @@ const FieldTypeMultiSelect = <TOptions extends Option>({
   isDirty,
   isLoading = false,
   options,
-}: FieldComponentProps<TOptions>): JSX.Element => {
+}: FieldComponentProps<TOptions>) => {
   const handleBlur = (selected: Array<Option>) => {
     onChange(selected);
     onBlur();

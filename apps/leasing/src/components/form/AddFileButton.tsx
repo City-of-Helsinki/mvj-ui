@@ -7,7 +7,7 @@ type Props = {
   disabled?: boolean;
 };
 
-const AddFileButton = ({ label, name, onChange }: Props): JSX.Element => {
+const AddFileButton = ({ label, name, onChange }: Props) => {
   let input: any;
 
   const handleKeyDown = (e: any) => {

@@ -3,7 +3,7 @@ type Props = {
   children?: any;
 };
 
-const ModalButtonWrapper = ({ children }: Props): JSX.Element => (
+const ModalButtonWrapper = ({ children }: Props) => (
   <div className="modal__button-wrapper">{children}</div>
 );
 

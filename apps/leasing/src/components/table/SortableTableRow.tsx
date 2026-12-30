@@ -97,7 +97,7 @@ class SortableTableRow extends PureComponent<Props, State> {
     this.forceUpdate();
   };
 
-  render(): JSX.Element {
+  render() {
     const {
       className,
       columns,

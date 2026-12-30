@@ -6,7 +6,7 @@ type Props = {
 };
 
 class TooltipWrapper extends Component<Props> {
-  render(): JSX.Element {
+  render() {
     const { style, innerRef, children } = this.props;
     return (
       <div className="tooltip__component" ref={innerRef} style={style}>

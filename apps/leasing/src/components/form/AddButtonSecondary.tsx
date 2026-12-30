@@ -17,7 +17,7 @@ const AddButtonSecondary = ({
   onClick,
   style,
   title,
-}: Props): JSX.Element => (
+}: Props) => (
   <button
     className={classNames("form__add-button secondary", className)}
     disabled={disabled}

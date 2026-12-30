@@ -115,7 +115,7 @@ class AsyncSelect extends Component<Props, State> {
     }
   };
 
-  render(): JSX.Element {
+  render() {
     const {
       disabled,
       displayError,

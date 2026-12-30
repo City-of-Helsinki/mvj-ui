@@ -27,7 +27,7 @@ class ConfirmationModal extends Component<Props> {
     }
   }
 
-  render(): JSX.Element {
+  render() {
     const {
       confirmButtonClassName,
       confirmButtonLabel = "Tallenna",

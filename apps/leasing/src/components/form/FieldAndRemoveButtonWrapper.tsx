@@ -10,7 +10,7 @@ const FieldAndRemoveButtonWrapper = ({
   className,
   field,
   removeButton,
-}: Props): JSX.Element => (
+}: Props) => (
   <div
     className={classNames("form__field-and-remove-button-wrapper", className)}
   >
