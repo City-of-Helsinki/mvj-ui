@@ -148,7 +148,7 @@ describe("useAuth", () => {
     expect(result.current.canRenderProtectedApp).toBe(false);
   });
 
-  it("keeps an open session mounted during renewal, but not after a failed renewal", () => {
+  it("keeps an open session mounted during renewal, but returns to login after failure", () => {
     mocks.useAuthenticatedUser.mockReturnValue(user);
     mocks.getStoredApiTokens.mockReturnValue([null, tokens]);
     const { result, rerender } = renderHook(useAuth);
@@ -159,6 +159,24 @@ describe("useAuth", () => {
     expect(result.current.canRenderProtectedApp).toBe(true);
 
     mocks.isRenewing.mockReturnValue(false);
+    mocks.apiTokensSignal.mockReturnValue(
+      createApiTokensClientErrorSignal(
+        new ApiTokensClientError("denied", "API_TOKEN_FETCH_FAILED"),
+      ),
+    );
+    rerender();
+    expect(result.current.canRenderProtectedApp).toBe(false);
+    expect(result.current.apiTokenFailed).toBe(true);
+
+    mocks.getStoredApiTokens.mockReturnValue([null, tokens]);
+    mocks.apiTokensSignal.mockReturnValue(
+      createApiTokensClientEventSignal({ type: "API_TOKENS_UPDATED" }),
+    );
+    rerender();
+    expect(result.current.canRenderProtectedApp).toBe(true);
+    expect(result.current.apiTokenFailed).toBe(false);
+
+    mocks.useAuthenticatedUser.mockReturnValue(null);
     rerender();
     expect(result.current.canRenderProtectedApp).toBe(false);
   });
