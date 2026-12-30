@@ -415,7 +415,7 @@ const LeasePage: React.FC = () => {
     basisOfRentsFormState,
   };
 
-  const timerAutoSave = useRef<NodeJS.Timeout>();
+  const timerAutoSave = useRef<NodeJS.Timeout>(undefined);
 
   const requestedForLeaseRef = useRef<{
     [leaseId: string]: {

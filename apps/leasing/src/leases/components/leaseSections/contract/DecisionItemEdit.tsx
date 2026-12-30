@@ -358,15 +358,15 @@ const DecisionItemEdit: React.FC<Props> = ({
         )}
       >
         <FieldArray name={`${field}.conditions`}>
-          {(fieldArrayProps) =>
-            DecisionConditionsEdit({
-              ...fieldArrayProps,
-              errors: errors,
-              isSaveClicked: isSaveClicked,
-              collapseState: conditionsCollapseState,
-              onCollapseToggle: handleConditionsCollapseToggle,
-            })
-          }
+          {(fieldArrayProps) => (
+            <DecisionConditionsEdit
+              {...fieldArrayProps}
+              errors={errors}
+              isSaveClicked={isSaveClicked}
+              collapseState={conditionsCollapseState}
+              onCollapseToggle={handleConditionsCollapseToggle}
+            />
+          )}
         </FieldArray>
       </Authorization>
     </Collapse>

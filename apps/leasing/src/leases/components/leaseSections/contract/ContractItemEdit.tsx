@@ -1143,21 +1143,21 @@ const ContractItemEdit: React.FC<Props> = ({
         )}
       >
         <FieldArray name={`${field}.contract_changes`}>
-          {(fieldArrayProps) =>
-            ContractChanges({
-              ...fieldArrayProps,
-              attributes: attributes,
-              collapseState: contractChangesCollapseState,
-              currentLease: currentLease,
-              decisionOptions: decisionOptions,
-              errors: errors,
-              isSaveClicked: isSaveClicked,
-              onCollapseToggle: handleContractChangesCollapseToggle,
-              title: LeaseContractChangesFieldTitles.CONTRACT_CHANGES,
-              usersPermissions: usersPermissions,
-              contractNumberReadOnlyRenderer: contractNumberReadOnlyRenderer,
-            })
-          }
+          {(fieldArrayProps) => (
+            <ContractChanges
+              {...fieldArrayProps}
+              attributes={attributes}
+              collapseState={contractChangesCollapseState}
+              currentLease={currentLease}
+              decisionOptions={decisionOptions}
+              errors={errors}
+              isSaveClicked={isSaveClicked}
+              onCollapseToggle={handleContractChangesCollapseToggle}
+              title={LeaseContractChangesFieldTitles.CONTRACT_CHANGES}
+              usersPermissions={usersPermissions}
+              contractNumberReadOnlyRenderer={contractNumberReadOnlyRenderer}
+            />
+          )}
         </FieldArray>
       </Authorization>
 
@@ -1168,17 +1168,17 @@ const ContractItemEdit: React.FC<Props> = ({
         )}
       >
         <FieldArray name={`${field}.collaterals`}>
-          {(fieldArrayProps) =>
-            Collaterals({
-              ...fieldArrayProps,
-              collapseState: collateralsCollapseState,
-              errors: errors,
-              isSaveClicked: isSaveClicked,
-              onCollapseToggle: handleCollateralsCollapseToggle,
-              title: LeaseContractCollateralsFieldTitles.COLLATRALS,
-              usersPermissions: usersPermissions,
-            })
-          }
+          {(fieldArrayProps) => (
+            <Collaterals
+              {...fieldArrayProps}
+              collapseState={collateralsCollapseState}
+              errors={errors}
+              isSaveClicked={isSaveClicked}
+              onCollapseToggle={handleCollateralsCollapseToggle}
+              title={LeaseContractCollateralsFieldTitles.COLLATRALS}
+              usersPermissions={usersPermissions}
+            />
+          )}
         </FieldArray>
       </Authorization>
     </Collapse>

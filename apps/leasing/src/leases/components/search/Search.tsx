@@ -1385,7 +1385,7 @@ const DistrictLoader = ({ municipality }: DistrictLoaderProps) => {
   const form = useForm();
   const dispatch = useAppDispatch();
   const firstUpdate = useRef(true);
-  const prevValue = useRef<DistrictLoaderProps["municipality"]>();
+  const prevValue = useRef<DistrictLoaderProps["municipality"]>(undefined);
 
   useEffect(() => {
     // Avoids double fetching when changing the selected options.

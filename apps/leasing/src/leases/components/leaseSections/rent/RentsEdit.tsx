@@ -272,24 +272,24 @@ const RentsEdit: React.FC<Props> = ({
                 <Divider />
 
                 <FieldArray name="rents">
-                  {(fieldArrayProps) =>
-                    Rents({
-                      ...fieldArrayProps,
-                      archived: false,
-                      rents: rents,
-                    })
-                  }
+                  {(fieldArrayProps) => (
+                    <Rents
+                      {...fieldArrayProps}
+                      archived={false}
+                      rents={rents}
+                    />
+                  )}
                 </FieldArray>
 
                 {/* Archived rents */}
                 <FieldArray name="rentsArchived">
-                  {(fieldArrayProps) =>
-                    Rents({
-                      ...fieldArrayProps,
-                      archived: true,
-                      rents: rentsArchived,
-                    })
-                  }
+                  {(fieldArrayProps) => (
+                    <Rents
+                      {...fieldArrayProps}
+                      archived={true}
+                      rents={rentsArchived}
+                    />
+                  )}
                 </FieldArray>
               </>
             </Authorization>
