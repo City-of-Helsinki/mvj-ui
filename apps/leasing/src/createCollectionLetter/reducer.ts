@@ -21,7 +21,7 @@ const attributesReducer: Reducer<Attributes> = handleActions(
   },
   null,
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   attributes: attributesReducer,
   isFetchingAttributes: isFetchingAttributesReducer,
 });

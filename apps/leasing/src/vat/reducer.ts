@@ -21,7 +21,7 @@ const listReducer: Reducer<VatList> = handleActions(
   },
   [],
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   isFetching: isFetchingReducer,
   list: listReducer,
 });

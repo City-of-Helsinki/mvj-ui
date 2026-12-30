@@ -1,6 +1,7 @@
 import { combineReducers } from "redux";
 import { handleActions } from "redux-actions";
 import type { Attributes, Reducer } from "types";
+import type { ReceivableType } from "@/leases/types";
 import type {
   ReceiveAttributesAction,
   ReceiveReceivableTypesAction,
@@ -32,10 +33,10 @@ const isFetchingReceivableTypesReducer: Reducer<boolean> = handleActions(
   },
   false,
 );
-const ReceivableTypesReducer: Reducer<Record<string, any>> = handleActions(
+const ReceivableTypesReducer: Reducer<ReceivableType[]> = handleActions(
   {
     ["mvj/leaseCreateCharge/RECEIVE_RECEIVABLE_TYPES"]: (
-      state: Record<string, any>,
+      state: ReceivableType[],
       { payload: receivableTypes }: ReceiveReceivableTypesAction,
     ) => {
       return receivableTypes;
@@ -43,7 +44,7 @@ const ReceivableTypesReducer: Reducer<Record<string, any>> = handleActions(
   },
   null,
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   attributes: attributesReducer,
   isFetchingAttributes: isFetchingAttributesReducer,
   receivableTypes: ReceivableTypesReducer,
