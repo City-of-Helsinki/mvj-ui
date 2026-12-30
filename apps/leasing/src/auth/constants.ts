@@ -12,7 +12,6 @@ export const apiTokenKeyName: string =
   import.meta.env.VITE_TUNNISTUS_OIDC_API_AUDIENCE || "mvj-api";
 
 export const leasingTokenizedFetchModule = createTokenizedFetchModule({
-  keepTokensWhileRenewing: false,
   tokenSetter: (headers, apiTokens) => {
     const apiToken = apiTokens[apiTokenKeyName];
     if (!apiToken) throw new MissingApiTokenError();
