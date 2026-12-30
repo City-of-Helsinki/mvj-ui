@@ -9,7 +9,11 @@ import routes from "@/root/routes";
 import { loginProviderProperties } from "@/auth/constants";
 
 const container = document.getElementById("root");
-const root = createRoot(container);
+const root = createRoot(container, {
+  onUncaughtError: Sentry.reactErrorHandler((error) => {
+    console.error(error);
+  }),
+});
 
 root.render(
   <Sentry.ErrorBoundary
