@@ -1,5 +1,6 @@
 import { useFormState } from "react-final-form";
 import React, { ReactElement } from "react";
+import { get, isEmpty } from "lodash-es";
 import { useAppDispatch, useAppSelector } from "@/root/hooks";
 import { Row, Column } from "@/components/grid/Grid";
 import { useLocation, Link } from "react-router";
@@ -106,7 +107,7 @@ const PlanUnits = ({
     onCollapseToggle(val);
   };
 
-  const planUnitErrors = errors?.[name];
+  const planUnitErrors = get(errors, name);
   return (
     <ModalConsumer>
       {({ modalDispatch }) => {
@@ -114,7 +115,7 @@ const PlanUnits = ({
           <Collapse
             className="collapse__secondary"
             defaultOpen={collapseState !== undefined ? collapseState : true}
-            hasErrors={isSaveClicked && JSON.stringify(planUnitErrors) !== "{}"}
+            hasErrors={isSaveClicked && !isEmpty(planUnitErrors)}
             headerTitle={title}
             onToggle={handleCollapseToggle}
             enableUiDataEdit
@@ -235,7 +236,7 @@ const Plots = ({
     onCollapseToggle(val);
   };
 
-  const plotErrors = errors?.[name];
+  const plotErrors = get(errors, name);
   return (
     <ModalConsumer>
       {({ modalDispatch }) => {
@@ -243,7 +244,7 @@ const Plots = ({
           <Collapse
             className="collapse__secondary"
             defaultOpen={collapseState !== undefined ? collapseState : true}
-            hasErrors={isSaveClicked && plotErrors && plotErrors.length > 0}
+            hasErrors={isSaveClicked && !isEmpty(plotErrors)}
             headerTitle={title}
             onToggle={handleCollapseToggle}
             enableUiDataEdit
@@ -254,7 +255,7 @@ const Plots = ({
 
             {!!fields.length && (
               <BoxItemContainer>
-                {fields.map((plot, index) => {
+                {fields.map((plotField, index) => {
                   const handleDelete = () => {
                     modalDispatch({
                       type: ActionTypes.SHOW_CONFIRMATION_MODAL,
@@ -273,7 +274,7 @@ const Plots = ({
                   if (isMasterData) {
                     return (
                       <PlotItem
-                        key={plot.id}
+                        key={plotField}
                         areaArchived={!isActive}
                         plot={areas[index]}
                       />
@@ -281,10 +282,10 @@ const Plots = ({
                   } else {
                     return (
                       <PlotItemEdit
-                        key={index}
-                        field={plot}
-                        plotId={plot.id}
-                        geometry={plot.geometry}
+                        key={plotField}
+                        field={plotField}
+                        plotId={fields.value[index]?.id}
+                        geometry={fields.value[index]?.geometry}
                         onRemove={handleDelete}
                         plotsData={plotsData}
                       />
@@ -816,7 +817,7 @@ const LeaseAreaEdit: React.FC<Props> = ({
                 LeaseAreasFieldPaths.GEOMETRY,
               )}
             >
-              {JSON.stringify(geometry) !== "{}" ? (
+              {isActive && !isEmpty(geometry) ? (
                 <Link to={mapLinkUrl}>{LeaseAreasFieldTitles.GEOMETRY}</Link>
               ) : null}
             </Authorization>
@@ -847,7 +848,7 @@ const LeaseAreaEdit: React.FC<Props> = ({
                   ...fieldArrayProps,
                   buttonTitle: "Lisää kiinteistö/määräala",
                   collapseState: plotsContractCollapseState,
-                  errors: { errors },
+                  errors,
                   noDataText: "Ei kiinteistöjä/määräaloja sopimuksessa",
                   onCollapseToggle: handlePlotsContractCollapseToggle,
                   plotsData: savedArea ? savedArea["plots_contract"] : [],
@@ -869,7 +870,7 @@ const LeaseAreaEdit: React.FC<Props> = ({
                   ...fieldArrayProps,
                   buttonTitle: "Lisää kiinteistö/määräala",
                   collapseState: plotsCurrentCollapseState,
-                  errors: { errors },
+                  errors,
                   noDataText: "Ei kiinteistöjä/määräaloja nykyhetkellä",
                   onCollapseToggle: handlePlotsCurrentCollapseToggle,
                   plotsData: savedArea ? savedArea["plots_current"] : [],
@@ -899,7 +900,7 @@ const LeaseAreaEdit: React.FC<Props> = ({
                   ...fieldArrayProps,
                   buttonTitle: "Lisää kaavayksikkö",
                   collapseState: planUnitsContractCollapseState,
-                  errors: { errors },
+                  errors,
                   noDataText: "Ei kaavayksiköitä sopimuksessa",
                   onCollapseToggle: handlePlanUnitContractCollapseToggle,
                   title: "Kaavayksiköt sopimuksessa",
@@ -920,7 +921,7 @@ const LeaseAreaEdit: React.FC<Props> = ({
                   ...fieldArrayProps,
                   buttonTitle: "Lisää kaavayksikkö",
                   collapseState: planUnitsCurrentCollapseState,
-                  errors: { errors },
+                  errors,
                   noDataText: "Ei kaavayksiköitä nykyhetkellä",
                   onCollapseToggle: handlePlanUnitCurrentCollapseToggle,
                   title: "Kaavayksiköt nykyhetkellä",
@@ -942,7 +943,7 @@ const LeaseAreaEdit: React.FC<Props> = ({
                   ...fieldArrayProps,
                   buttonTitle: "Vireillä olevat kaavayksiköt",
                   collapseState: planUnitsCurrentCollapseState,
-                  errors: { errors },
+                  errors,
                   noDataText: "Ei vireillä olevia kaavayksiköitä",
                   onCollapseToggle: handlePlanUnitCurrentCollapseToggle,
                   title: "Vireillä olevat kaavayksiköt",
@@ -972,7 +973,10 @@ const LeaseAreaEdit: React.FC<Props> = ({
                   ? customDetailedPlanCollapseState
                   : true
               }
-              hasErrors={isSaveClicked && !!errors?.custom_detailed_plan}
+              hasErrors={
+                isSaveClicked &&
+                !isEmpty(get(errors, `${field}.custom_detailed_plan`))
+              }
               headerTitle={"Oma muu alue"}
               onToggle={(val) => handleCustomDetailedPlanCollapseToggle(val)}
               enableUiDataEdit

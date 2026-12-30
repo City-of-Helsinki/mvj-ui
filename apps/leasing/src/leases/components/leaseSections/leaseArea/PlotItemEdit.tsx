@@ -1,4 +1,5 @@
 import React from "react";
+import { isEmpty } from "lodash-es";
 import { useAppSelector } from "@/root/hooks";
 import { Row, Column } from "@/components/grid/Grid";
 import { useLocation, Link } from "react-router";
@@ -134,7 +135,7 @@ const PlotItemsEdit: React.FC<Props> = ({
                 LeasePlotsFieldPaths.GEOMETRY,
               )}
             >
-              {JSON.stringify(geometry) !== "{}" && (
+              {!isEmpty(geometry) && (
                 <Link to={mapLinkUrl}>{LeasePlotsFieldTitles.GEOMETRY}</Link>
               )}
             </Authorization>
