@@ -10,7 +10,7 @@ const FieldTypeRadioWithField = ({
   isDirty,
   label,
   options,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const handleChange = (e: any) => {
     if (autoBlur) {
       onBlur(e.target.value);

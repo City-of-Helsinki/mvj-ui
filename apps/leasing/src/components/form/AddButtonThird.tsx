@@ -17,7 +17,7 @@ const AddButtonThird = ({
   onClick,
   style,
   title,
-}: Props): JSX.Element => (
+}: Props) => (
   <button
     className={classNames("form__add-button third-level", className)}
     disabled={disabled}

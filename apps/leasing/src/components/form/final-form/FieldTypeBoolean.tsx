@@ -10,7 +10,7 @@ const FieldTypeBoolean = ({
   input: { name, onBlur, onChange, value },
   isDirty = false,
   label,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const options = [
     {
       value: false,

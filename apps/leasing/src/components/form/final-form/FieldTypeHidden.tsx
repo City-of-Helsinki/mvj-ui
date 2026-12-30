@@ -8,7 +8,7 @@ const FieldTypeHidden = ({
   input,
   isDirty,
   setRefForField,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const handleSetRefForField = (element: any) => {
     if (setRefForField) {
       setRefForField(element);

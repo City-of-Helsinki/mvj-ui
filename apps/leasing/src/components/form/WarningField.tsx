@@ -9,7 +9,7 @@ const WarningField = ({
   meta: { warning },
   showWarning = true,
   style,
-}: Props): JSX.Element => {
+}: Props) => {
   return showWarning && warning ? (
     <span className="form-field__warning-field" role="alert" style={style}>
       {warning}

@@ -15,7 +15,7 @@ const EditButton = ({
   onClick,
   title,
   type = "button",
-}: Props): JSX.Element => (
+}: Props) => (
   <button
     className={classNames("form__edit-button", className)}
     disabled={disabled}

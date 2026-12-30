@@ -47,7 +47,7 @@ type Props = {
   sortable?: boolean;
   style?: Record<string, any>;
   className?: string;
-  footer?: (arg0: { columnCount: number }) => JSX.Element;
+  footer?: (arg0: { columnCount: number }) => React.ReactNode;
   invoiceToCredit?: any;
   onSelectRow?: any;
 };
@@ -433,7 +433,7 @@ class SortableTable extends Component<Props, State> {
     return colSpan;
   };
 
-  render(): JSX.Element {
+  render() {
     const {
       columns,
       fixedHeader,

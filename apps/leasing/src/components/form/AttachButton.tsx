@@ -15,7 +15,7 @@ const AttachButton = ({
   onClick,
   title,
   type = "button",
-}: Props): JSX.Element => (
+}: Props) => (
   <button
     className={classNames("form__attach-button", className)}
     disabled={disabled}

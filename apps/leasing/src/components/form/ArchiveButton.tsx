@@ -15,7 +15,7 @@ const ArchiveButton = ({
   onClick,
   title,
   type = "button",
-}: Props): JSX.Element => (
+}: Props) => (
   <button
     className={classNames("form__archive-button", className)}
     disabled={disabled}

@@ -14,7 +14,7 @@ const FieldTypeLeaseSelect = ({
   onChange,
   placeholder,
   serviceUnit,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const getLeases = debounce(
     async (inputValue: string, callback: (...args: Array<any>) => any) => {
       const leases = await fetchLeases({

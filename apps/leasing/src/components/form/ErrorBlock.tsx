@@ -3,7 +3,7 @@ type Props = {
   error: string;
 };
 
-const ErrorBlock = ({ error }: Props): JSX.Element => (
+const ErrorBlock = ({ error }: Props) => (
   <span className="form-field__error-block" role="alert">
     {error}
   </span>

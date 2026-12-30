@@ -30,7 +30,7 @@ const SortableTableHeader = ({
   sortable,
   sortKey,
   sortOrder,
-}: Props): JSX.Element => {
+}: Props) => {
   const setTheadRef = (el: any) => {
     if (getRef) {
       getRef(el);

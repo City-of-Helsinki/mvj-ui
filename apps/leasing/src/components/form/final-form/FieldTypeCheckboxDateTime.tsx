@@ -9,7 +9,7 @@ const FieldTypeCheckboxDateTime = ({
   input: { name, onChange, onBlur, value },
   isDirty = false,
   label,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const initialValueRef = useRef<string | null>(value);
 
   const getValue = (isChecked: boolean) => {

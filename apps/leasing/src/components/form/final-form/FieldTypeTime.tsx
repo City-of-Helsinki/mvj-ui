@@ -13,7 +13,7 @@ const FieldTypeTime = ({
   isDirty = false,
   placeholder,
   setRefForField,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const handleSetReference = (element: any) => {
     if (setRefForField) {
       setRefForField(element);

@@ -65,7 +65,7 @@ class CollapseHeaderTitle extends PureComponent<Props, State> {
     });
   };
 
-  render(): JSX.Element {
+  render() {
     const {
       children,
       enableUiDataEdit,

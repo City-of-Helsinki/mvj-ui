@@ -34,7 +34,7 @@ const MultiSelect = ({
   hasSelectAll = true,
   onSelectedChanged,
   valueRenderer,
-}: Props): JSX.Element => {
+}: Props) => {
   const getSelectedText = () => {
     const selectedOptions = selected.map((s) =>
       options.find((o) => o.value === s),

@@ -12,7 +12,7 @@ type Props = {
   type?: "button" | "submit" | "reset";
 } & GeneralProps;
 
-const RemoveButton = (props: Props): JSX.Element => {
+const RemoveButton = (props: Props) => {
   const { className, disabled, onClick, style, title, type = "button" } = props;
   const createdClassName = createClassName(
     "form__remove-button",

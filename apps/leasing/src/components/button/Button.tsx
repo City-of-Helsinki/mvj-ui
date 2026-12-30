@@ -20,7 +20,7 @@ const Button = ({
   text,
   title,
   type = "button",
-}: Props): JSX.Element => {
+}: Props) => {
   return (
     <button
       ref={innerRef}

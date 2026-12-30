@@ -6,7 +6,7 @@ type Props = {
   isOpen: boolean;
   className?: string | Record<string, any>;
   onClose: (arg0: Event) => void;
-  children: JSX.Element;
+  children: React.ReactNode;
   relativeTo?: Element;
 };
 type State = {
@@ -112,7 +112,7 @@ class Tooltip extends Component<Props, State> {
     return "bottom-right";
   };
 
-  render(): JSX.Element {
+  render() {
     const { isOpen, className, children } = this.props;
     const { position } = this.state;
     return (

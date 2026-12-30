@@ -15,7 +15,7 @@ const FieldTypeUserSelect = ({
   placeholder,
   multiSelect,
   serviceUnit,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   // If a plain ID value has already been set when the component mounts,
   // retrieve the corresponding single user object and set the state up accordingly
   // so that we can show the user's name in the closed dropdown properly.

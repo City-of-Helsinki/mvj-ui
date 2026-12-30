@@ -3,7 +3,7 @@ type Props = {
   children?: any;
 };
 
-const CollapseHeaderSubtitle = ({ children }: Props): JSX.Element => (
+const CollapseHeaderSubtitle = ({ children }: Props) => (
   <span className="collapse__header_subtitle">{children}</span>
 );
 
