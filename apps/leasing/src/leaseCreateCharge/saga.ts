@@ -1,4 +1,4 @@
-import { all, call, fork, put, takeLatest } from "redux-saga/effects";
+import { all, call, fork, put, select, takeLatest } from "redux-saga/effects";
 import {
   receiveAttributes,
   attributesNotFound,
@@ -7,6 +7,7 @@ import {
 } from "./actions";
 import { receiveError } from "@/api/slice";
 import { fetchAttributes, fetchReceivableTypes } from "./requests";
+import { getCurrentLease } from "@/leases/selectors";
 
 function* fetchAttributesSaga(): Generator<any, any, any> {
   try {
@@ -38,10 +39,18 @@ function* fetchAttributesSaga(): Generator<any, any, any> {
 
 function* fetchReceivableTypesSaga(): Generator<any, any, any> {
   try {
+    const lease = yield select(getCurrentLease);
+    const serviceUnitId = lease?.service_unit?.id;
+
+    if (serviceUnitId == null) {
+      yield put(receivableTypesNotFound());
+      return;
+    }
+
     const {
       response: { status: statusCode },
       bodyAsJson,
-    } = yield call(fetchReceivableTypes);
+    } = yield call(fetchReceivableTypes, serviceUnitId);
 
     switch (statusCode) {
       case 200: {
