@@ -10,7 +10,7 @@ type Props = {
   style?: any;
 };
 
-const CopyToClipboardButton = (props: Props): JSX.Element => {
+const CopyToClipboardButton = (props: Props) => {
   const { className, disabled, onClick, title, type = "button" } = props;
   return (
     <button

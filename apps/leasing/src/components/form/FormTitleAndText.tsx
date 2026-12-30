@@ -11,7 +11,7 @@ const FormTitleAndText = ({
   text,
   textClassName,
   title,
-}: Props): JSX.Element => {
+}: Props) => {
   return (
     <div>
       <FormTextTitle title={title} />

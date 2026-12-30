@@ -13,7 +13,7 @@ const FieldTypeFractional = ({
   isDirty = false,
   setRefForField,
   input,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const firstFieldRef = useRef<null | HTMLInputElement>(null);
   const secondFieldRef = useRef<null | HTMLInputElement>(null);
 

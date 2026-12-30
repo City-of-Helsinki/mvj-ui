@@ -20,7 +20,7 @@ const FieldTypeContactSelect = ({
   onChange,
   placeholder,
   serviceUnit,
-}: FieldComponentProps & Props): JSX.Element => {
+}: FieldComponentProps & Props) => {
   const getContacts = debounce(
     async (inputValue: string, callback: (...args: Array<any>) => any) => {
       const contacts = await fetchContacts({

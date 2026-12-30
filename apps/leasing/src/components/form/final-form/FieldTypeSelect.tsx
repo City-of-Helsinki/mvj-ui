@@ -12,7 +12,7 @@ type SelectOption = {
   [key: string]: any;
 };
 
-const FieldTypeSelect = (props: FieldComponentProps): JSX.Element => {
+const FieldTypeSelect = (props: FieldComponentProps) => {
   const {
     autoBlur,
     disabled,

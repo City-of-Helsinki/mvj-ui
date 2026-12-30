@@ -50,7 +50,7 @@ const UsageDistributions = ({
   buttonTitle,
   fields,
   noDataText,
-}: UsageDistributionsProps): JSX.Element => {
+}: UsageDistributionsProps) => {
   const handleAdd = () => {
     fields.push({
       usage_distributions: [{}],

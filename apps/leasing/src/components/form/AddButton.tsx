@@ -17,7 +17,7 @@ const AddButton = ({
   onClick,
   style,
   title,
-}: Props): JSX.Element => (
+}: Props) => (
   <button
     className={classNames("form__add-button", className)}
     disabled={disabled}

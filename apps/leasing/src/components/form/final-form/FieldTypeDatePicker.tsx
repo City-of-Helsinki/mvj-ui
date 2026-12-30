@@ -22,7 +22,7 @@ const FieldTypeDatePicker = ({
   maxDate,
   placeholder,
   setRefForField,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const handleSetReference = (element: any) => {
     if (setRefForField) {
       setRefForField(element);

@@ -21,7 +21,7 @@ const FieldTypeSearch = ({
   isDirty,
   placeholder,
   type = "text",
-}: Partial<Props>): JSX.Element => {
+}: Partial<Props>) => {
   const handleChange = (e: any) => {
     if (autoBlur) {
       onBlur(e.target.value);

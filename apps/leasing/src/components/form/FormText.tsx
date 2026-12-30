@@ -6,7 +6,7 @@ type Props = {
   style?: Record<string, any>;
 };
 
-const FormText = (props: Props): JSX.Element => {
+const FormText = (props: Props) => {
   const { children, className, style } = props;
   return (
     <p {...props} className={classNames("form__text", className)} style={style}>

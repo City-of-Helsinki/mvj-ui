@@ -51,7 +51,7 @@ class Modal extends Component<Props, State> {
     });
   };
 
-  render(): JSX.Element {
+  render() {
     const {
       children,
       className,

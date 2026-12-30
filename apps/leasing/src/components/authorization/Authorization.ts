@@ -1,14 +1,12 @@
+import type { ReactNode } from "react";
+
 type Props = {
   allow: boolean;
-  children?: JSX.Element;
-  errorComponent?: JSX.Element;
+  children?: ReactNode;
+  errorComponent?: ReactNode;
 };
 
-const Authorization = ({
-  allow,
-  children,
-  errorComponent,
-}: Props): JSX.Element =>
+const Authorization = ({ allow, children, errorComponent }: Props) =>
   allow ? children || null : errorComponent ? errorComponent : null;
 
 export default Authorization;

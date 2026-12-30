@@ -14,7 +14,7 @@ const FieldTypeTextArea = ({
   rows = 3,
   setRefForField,
   type = "text",
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const handleChange = (e: any) => {
     if (autoBlur) {
       onBlur(e.target.value);

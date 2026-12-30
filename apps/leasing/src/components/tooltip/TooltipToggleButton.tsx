@@ -3,7 +3,7 @@ type Props = {
   className?: string;
   onClick: (arg0: React.MouseEvent<HTMLButtonElement>) => void;
   style?: Record<string, any>;
-  children: JSX.Element;
+  children: React.ReactNode;
 };
 
 class TooltipToggleButton extends Component<Props> {
@@ -19,7 +19,7 @@ class TooltipToggleButton extends Component<Props> {
     }
   };
 
-  render(): JSX.Element {
+  render() {
     const { className, style, children } = this.props;
     return (
       <button

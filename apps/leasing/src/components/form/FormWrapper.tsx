@@ -3,7 +3,7 @@ type Props = {
   children?: any;
 };
 
-const FormWrapper = ({ children }: Props): JSX.Element => (
+const FormWrapper = ({ children }: Props) => (
   <div className="form-wrapper">{children}</div>
 );
 

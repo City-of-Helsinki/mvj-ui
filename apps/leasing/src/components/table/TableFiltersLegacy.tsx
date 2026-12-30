@@ -7,7 +7,7 @@ type Props = {
   filterOptions: Array<Record<string, any>>;
   filterValue: Array<string>;
   onFilterChange?: (...args: Array<any>) => any;
-  componentToRenderUnderTitle?: JSX.Element;
+  componentToRenderUnderTitle?: React.ReactNode;
 };
 
 const TableFiltersLegacy = ({
@@ -17,7 +17,7 @@ const TableFiltersLegacy = ({
   filterValue,
   onFilterChange,
   componentToRenderUnderTitle = null,
-}: Props): JSX.Element => {
+}: Props) => {
   const handleFilterChange = (values: Array<Record<string, any>>) => {
     if (onFilterChange) {
       onFilterChange(values);

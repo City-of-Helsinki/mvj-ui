@@ -54,7 +54,7 @@ class SortableTableGroup extends PureComponent<Props, State> {
     this.forceUpdate();
   };
 
-  render(): JSX.Element {
+  render() {
     const {
       columns,
       id,

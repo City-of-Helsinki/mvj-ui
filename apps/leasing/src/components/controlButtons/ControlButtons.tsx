@@ -55,7 +55,7 @@ const ControlButtons = ({
   showCommentButton = true,
   showCopyButton = false,
   saveButtonText = "Tallenna",
-}: Props): JSX.Element => {
+}: Props) => {
   const handleComment = () => {
     onComment?.();
   };

@@ -14,7 +14,7 @@ const FieldTypeLessorSelect = ({
   onChange,
   placeholder,
   serviceUnit,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const getLessors = debounce(
     async (inputValue: string, callback: (...args: Array<any>) => any) => {
       const lessors = await fetchContacts({

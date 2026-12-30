@@ -12,7 +12,7 @@ const FieldTypeAddress = ({
   input: { name, onBlur, onChange, value },
   isDirty,
   valueSelectedCallback,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   return (
     <div
       className={classNames(

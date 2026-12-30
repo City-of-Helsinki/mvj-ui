@@ -14,7 +14,7 @@ const FieldTypeIntendedUseSelect = ({
   onChange,
   placeholder,
   serviceUnit,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const getIntendedUses = debounce(
     async (inputValue: string, callback: (...args: Array<any>) => any) => {
       const intendedUses = await fetchIntendedUses({

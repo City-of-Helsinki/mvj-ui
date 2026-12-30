@@ -9,7 +9,7 @@ const ErrorField = ({
   meta: { error },
   showError = false,
   style,
-}: Props): JSX.Element =>
+}: Props) =>
   showError && error ? (
     <span className="form-field__error-field" role="alert" style={style}>
       {error}

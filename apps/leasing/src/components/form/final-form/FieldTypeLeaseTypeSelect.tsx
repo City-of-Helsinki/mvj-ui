@@ -12,7 +12,7 @@ const FieldTypeLeaseTypeSelect = ({
   isDirty,
   onChange,
   placeholder,
-}: FieldComponentProps): JSX.Element => {
+}: FieldComponentProps) => {
   const getLeaseTypes = debounce(
     async (inputValue: string, callback: (...args: Array<any>) => any) => {
       const leaseTypes = await fetchLeaseTypes({
