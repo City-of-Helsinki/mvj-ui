@@ -28,9 +28,12 @@ const interactionRequiredErrors = [
 const CallbackPage: React.FC = () => {
   const navigate = useNavigate();
   const returnToRequestedPage = () => {
-    navigate(getRedirectUrlFromSessionStorage() || getRouteById(Routes.LEASES), {
-      replace: true,
-    });
+    navigate(
+      getRedirectUrlFromSessionStorage() || getRouteById(Routes.LEASES),
+      {
+        replace: true,
+      },
+    );
   };
   const onSuccess = () => {
     completeAutomaticLogin();
@@ -56,6 +59,7 @@ const CallbackPage: React.FC = () => {
       return;
     }
     console.error("Login Callback Error:", error);
+    returnToRequestedPage();
   };
 
   return (

@@ -3,12 +3,11 @@ import {
   isApiTokensFetchFailedErrorSignal,
   isApiTokensUpdatedSignal,
   isInvalidApiTokensErrorSignal,
-  isLoggingInSignal,
-  isHandlingLoginCallbackSignal,
   useApiTokens,
   useOidcClientTracking,
   useApiTokensClientTracking,
   useAuthenticatedUser,
+  oidcClientStates,
   type OidcClient,
 } from "hds-react";
 import { setRedirectUrlToSessionStorage } from "@/util/storage";
@@ -22,6 +21,7 @@ import {
 const useAuth = (redirectPath?: string) => {
   const [oidcSignal, , oidcClient] = useOidcClientTracking();
   const { login: oidcLogin, logout: oidcLogout } = oidcClient;
+  const isCallbackRoute = Boolean(redirectPath?.startsWith("/callback"));
   const authenticatedUser = useAuthenticatedUser();
   const [apiTokensSignal] = useApiTokensClientTracking();
   const { getStoredApiTokens, isRenewing } = useApiTokens();
@@ -57,19 +57,34 @@ const useAuth = (redirectPath?: string) => {
   useEffect(() => {
     if (
       !redirectPath ||
-      redirectPath.startsWith("/callback") ||
+      isCallbackRoute ||
       authenticatedUser ||
       oidcClient.isRenewing() ||
-      oidcClient.getState() !== "NO_SESSION"
+      oidcClient.getState() !== oidcClientStates.NO_SESSION
     ) {
       return;
     }
 
     tryAutomaticLogin(oidcLogin, redirectPath);
-  }, [authenticatedUser, oidcClient, oidcLogin, oidcSignal, redirectPath]);
+  }, [
+    authenticatedUser,
+    oidcClient,
+    oidcLogin,
+    oidcSignal,
+    redirectPath,
+    isCallbackRoute,
+  ]);
 
   const login = useCallback(
     (redirectPath: string) => {
+      const state = oidcClient.getState();
+      if (
+        isCallbackRoute ||
+        (state !== oidcClientStates.NO_SESSION &&
+          state !== oidcClientStates.VALID_SESSION) ||
+        oidcClient.isRenewing()
+      )
+        return;
       skipAutomaticLogin();
       setRedirectUrlToSessionStorage(
         !redirectPath || redirectPath.startsWith("/callback")
@@ -78,7 +93,7 @@ const useAuth = (redirectPath?: string) => {
       );
       oidcLogin();
     },
-    [oidcLogin],
+    [oidcClient, isCallbackRoute, oidcLogin],
   );
 
   const logout = useCallback(() => {
@@ -87,7 +102,9 @@ const useAuth = (redirectPath?: string) => {
   }, [oidcLogout]);
 
   const isOidcLoggingIn =
-    isLoggingInSignal(oidcSignal) || isHandlingLoginCallbackSignal(oidcSignal);
+    isCallbackRoute ||
+    oidcClient.getState() === oidcClientStates.LOGGING_IN ||
+    oidcClient.getState() === oidcClientStates.HANDLING_LOGIN_CALLBACK;
 
   return {
     canRenderProtectedApp,

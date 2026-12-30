@@ -44,7 +44,6 @@ const App: React.FC<Props> = ({ children }) => {
     useState<HTMLDivElement | null>(null);
   const [pageOverlayTarget, setPageOverlayTarget] =
     useState<HTMLElement | null>(null);
-  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const redirectPath = `${location.pathname}${location.search}${location.hash}`;
   const {
     canRenderProtectedApp,
@@ -71,7 +70,6 @@ const App: React.FC<Props> = ({ children }) => {
   useActiveServiceUnitSync();
 
   const handleLogin = () => {
-    setIsLoggingIn(true);
     login(redirectPath);
   };
 
@@ -101,7 +99,7 @@ const App: React.FC<Props> = ({ children }) => {
         />
 
         <LoginPage
-          buttonDisabled={isLoggingIn || isOidcLoggingIn}
+          buttonDisabled={isOidcLoggingIn}
           onLoginClick={handleLogin}
           error={
             apiTokenFailed
