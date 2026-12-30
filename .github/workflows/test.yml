@@ -44,7 +44,7 @@ jobs:
     - name: Override coverage report source path for SonarQube Cloud
       run: sed -i 's@'$GITHUB_WORKSPACE'@/github/workspace/@g' coverage/lcov.info
     - name: SonarQube Cloud Scan
-      uses: SonarSource/sonarqube-scan-action@v6
+      uses: SonarSource/sonarqube-scan-action@v9
       with:
         args: >
           -Dsonar.organization=city-of-helsinki
