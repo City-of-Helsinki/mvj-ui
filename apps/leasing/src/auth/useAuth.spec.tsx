@@ -3,8 +3,9 @@ import {
   ApiTokensClientError,
   createApiTokensClientErrorSignal,
   createApiTokensClientEventSignal,
+  oidcClientStates,
 } from "hds-react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import useAuth from "./useAuth";
 import { apiTokenKeyName, automaticLoginStorageKey } from "./constants";
 
@@ -13,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   getStoredApiTokens: vi.fn(),
   isRenewing: vi.fn(),
   isOidcRenewing: vi.fn(),
+  getOidcState: vi.fn(),
   apiTokensSignal: vi.fn(),
   login: vi.fn(),
   logout: vi.fn(),
@@ -33,7 +35,7 @@ vi.mock("hds-react", async (importOriginal) => ({
     {
       login: mocks.login,
       logout: mocks.logout,
-      getState: () => "NO_SESSION",
+      getState: mocks.getOidcState,
       isRenewing: mocks.isOidcRenewing,
     },
   ],
@@ -52,6 +54,10 @@ const user = { profile: { name: "Test User" } };
 const tokens = { [apiTokenKeyName]: "test-api-token" };
 
 describe("useAuth", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     sessionStorage.clear();
@@ -59,6 +65,11 @@ describe("useAuth", () => {
     mocks.getStoredApiTokens.mockReturnValue([null, null]);
     mocks.isRenewing.mockReturnValue(false);
     mocks.isOidcRenewing.mockReturnValue(false);
+    mocks.getOidcState.mockReturnValue(oidcClientStates.NO_SESSION);
+    mocks.login.mockImplementation(() => {
+      mocks.getOidcState.mockReturnValue(oidcClientStates.LOGGING_IN);
+      return Promise.resolve();
+    });
     mocks.apiTokensSignal.mockReturnValue(undefined);
   });
 
@@ -181,16 +192,79 @@ describe("useAuth", () => {
     expect(result.current.canRenderProtectedApp).toBe(false);
   });
 
-  it("stores the return path and delegates login and logout to HDS", () => {
+  it("stores the return path and delegates login and logout to HDS", async () => {
     const { result } = renderHook(useAuth);
 
-    act(() => result.current.login("/leases/42"));
+    await act(async () => result.current.login("/leases/42"));
     expect(mocks.setRedirectUrl).toHaveBeenCalledWith("/leases/42");
-    act(() => result.current.login("/callback?error=denied"));
+    mocks.getOidcState.mockReturnValue(oidcClientStates.NO_SESSION);
+    await act(async () => result.current.login("/callback?error=denied"));
     expect(mocks.setRedirectUrl).toHaveBeenLastCalledWith("/leases");
     expect(mocks.login).toHaveBeenCalledTimes(2);
 
     act(() => result.current.logout());
     expect(mocks.logout).toHaveBeenCalledOnce();
+  });
+
+  it("ignores manual login during automatic login without changing its marker or return URL", async () => {
+    const { result, rerender } = renderHook(() => useAuth("/leases/42"));
+    act(() => result.current.login("/leases/99"));
+
+    expect(mocks.login).toHaveBeenCalledExactlyOnceWith({ prompt: "none" });
+    expect(sessionStorage.getItem(automaticLoginStorageKey)).toBe("pending");
+    expect(mocks.setRedirectUrl).toHaveBeenCalledExactlyOnceWith("/leases/42");
+    rerender();
+    expect(result.current.isOidcLoggingIn).toBe(true);
+    await act(async () => {});
+  });
+
+  it.each([
+    oidcClientStates.LOGGING_IN,
+    oidcClientStates.HANDLING_LOGIN_CALLBACK,
+    oidcClientStates.LOGGING_OUT,
+  ])(
+    "guards manual login using the current client state %s without a signal",
+    (state) => {
+      const { result } = renderHook(useAuth);
+      mocks.getOidcState.mockReturnValue(state);
+      act(() => result.current.login("/leases/42"));
+      expect(mocks.login).not.toHaveBeenCalled();
+      expect(sessionStorage.getItem(automaticLoginStorageKey)).toBeNull();
+      expect(mocks.setRedirectUrl).not.toHaveBeenCalled();
+    },
+  );
+
+  it("disables and guards manual login on the callback route without a signal", () => {
+    sessionStorage.setItem(automaticLoginStorageKey, "pending");
+    const { result } = renderHook(() =>
+      useAuth("/callback?error=login_required"),
+    );
+    expect(result.current.isOidcLoggingIn).toBe(true);
+    act(() => result.current.login("/leases/99"));
+    expect(mocks.login).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem(automaticLoginStorageKey)).toBe("pending");
+  });
+
+  it("prevents synchronous double manual login", async () => {
+    const { result } = renderHook(useAuth);
+    act(() => {
+      result.current.login("/leases/42");
+      result.current.login("/leases/99");
+    });
+    expect(mocks.login).toHaveBeenCalledOnce();
+    expect(mocks.setRedirectUrl).toHaveBeenCalledExactlyOnceWith("/leases/42");
+    await act(async () => {});
+  });
+
+  it("allows retrying manual login when HDS returns to NO_SESSION after redirect failure", async () => {
+    const { result, rerender } = renderHook(useAuth);
+
+    await act(async () => result.current.login("/leases/42"));
+    mocks.getOidcState.mockReturnValue(oidcClientStates.NO_SESSION);
+    rerender();
+    expect(result.current.isOidcLoggingIn).toBe(false);
+
+    await act(async () => result.current.login("/leases/42"));
+    expect(mocks.login).toHaveBeenCalledTimes(2);
   });
 });

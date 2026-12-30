@@ -76,4 +76,15 @@ describe("automatic login callback", () => {
     expect(logError).toHaveBeenCalledWith("Login Callback Error:", error);
     expect(mocks.navigate).toHaveBeenCalledOnce();
   });
+
+  it("returns to the login page after a manual callback failure", () => {
+    sessionStorage.setItem(automaticLoginStorageKey, "done");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<CallbackPage />);
+    mocks.callbackHandler.mock.lastCall?.[0].onError(new Error("Login failed"));
+
+    expect(mocks.navigate).toHaveBeenCalledWith("/leases/42?tab=rent#details", {
+      replace: true,
+    });
+  });
 });
