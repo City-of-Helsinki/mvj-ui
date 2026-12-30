@@ -8,6 +8,7 @@ import type {
   SetOptionsAction,
   SetPayloadAction,
   ReceiveOptionsAction,
+  ReportOptions,
 } from "./types";
 const isFetchingAttributesReducer: Reducer<boolean> = handleActions(
   {
@@ -55,10 +56,10 @@ const isFetchingReportDataReducer: Reducer<boolean> = handleActions(
   },
   false,
 );
-const reportDataReducer: Reducer<Record<string, any>> = handleActions(
+const reportDataReducer: Reducer<Record<string, any>[]> = handleActions(
   {
     ["mvj/reports/RECEIVE_REPORT_DATA"]: (
-      state: Reports,
+      state: Record<string, any>[],
       { payload: reportData }: ReceiveReportDataAction,
     ) => {
       return reportData;
@@ -66,11 +67,11 @@ const reportDataReducer: Reducer<Record<string, any>> = handleActions(
   },
   null,
 );
-const setOptionsReducer: Reducer<Record<string, any>> = handleActions(
+const setOptionsReducer: Reducer<ReportOptions> = handleActions(
   {
     // @ts-ignore: no overload mathces this call
     ["mvj/reports/SET_REPORT_OPTIONS"]: (
-      state: Record<string, any>,
+      state: ReportOptions,
       { payload: options }: SetOptionsAction,
     ) => {
       return options;
@@ -118,7 +119,7 @@ const optionsReducer: Reducer<Attributes> = handleActions(
   },
   null,
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   attributes: attributesReducer,
   isFetchingAttributes: isFetchingAttributesReducer,
   reports: reportsReducer,

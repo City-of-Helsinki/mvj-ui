@@ -21,7 +21,7 @@ const listReducer: Reducer<SapInvoiceList> = handleActions(
   },
   null,
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   isFetching: isFetchingReducer,
   list: listReducer,
 });

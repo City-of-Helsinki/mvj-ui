@@ -65,7 +65,7 @@ const isCreateModalOpenReducer: Reducer<boolean> = handleActions(
   },
   false,
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   attributes: attributesReducer,
   isCreateModalOpen: isCreateModalOpenReducer,
   isFetching: isFetchingReducer,

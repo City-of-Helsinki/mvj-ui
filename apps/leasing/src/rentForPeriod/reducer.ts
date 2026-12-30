@@ -50,7 +50,7 @@ const byLeaseReducer: Reducer<RentForPeriod> = handleActions(
   },
   {},
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   byLease: byLeaseReducer,
   isFetching: isFetchingReducer,
   isSaveClicked: isSaveClickedReducer,

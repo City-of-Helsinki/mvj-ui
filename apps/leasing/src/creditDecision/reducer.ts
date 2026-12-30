@@ -191,7 +191,7 @@ const creditDecisionByNinReducer: Reducer<CreditDecisionDataMap> =
     },
     {},
   );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   creditDecisionByBusinessId: creditDecisionByBusinessIdReducer,
   creditDecisionByContactId: creditDecisionByContactIdReducer,
   creditDecisionByNin: creditDecisionByNinReducer,

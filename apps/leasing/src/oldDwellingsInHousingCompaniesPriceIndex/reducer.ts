@@ -31,7 +31,7 @@ const latestReducer: Reducer<OldDwellingsInHousingCompaniesPriceIndex> =
     },
     null,
   );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   isFetching: isFetchingReducer,
   latest: latestReducer,
 });

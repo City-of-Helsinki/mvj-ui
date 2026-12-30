@@ -21,6 +21,6 @@ const setSettingsReducer: Reducer<TopNavigationState> = handleActions(
     showSearch: false,
   },
 );
-export default combineReducers<Record<string, any>, any>({
+export default combineReducers({
   settings: setSettingsReducer,
 });
