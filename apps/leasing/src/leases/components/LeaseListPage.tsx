@@ -930,7 +930,6 @@ const LeaseListPage: React.FC = () => {
     <Form
       initialValues={initialValues}
       onSubmit={(values) => handleSearchChange(values)}
-      enableReinitialize
     >
       {() => (
         <PageContainerHDS>

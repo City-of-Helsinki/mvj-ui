@@ -68,6 +68,7 @@ type InputProps<TOptions = Record<string, any>> = {
   minDate?: Date;
   maxDate?: Date;
   multiSelect?: boolean;
+  onChange?: FieldRenderProps<unknown>["input"]["onChange"];
   optionLabel?: string;
   options: Array<TOptions> | null | undefined;
   placeholder?: string;

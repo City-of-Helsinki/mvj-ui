@@ -253,7 +253,6 @@ const Search: React.FC<Props> = ({
     <Form
       initialValues={initialValues}
       onSubmit={(values) => onSearch(values, true)}
-      enableReinitialize
     >
       {() => (
         <SearchFormFields

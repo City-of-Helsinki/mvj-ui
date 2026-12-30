@@ -103,7 +103,7 @@ type DecisionsProps = {
   usersPermissions: UsersPermissionsType;
 };
 
-const renderDecisions = ({
+const Decisions = ({
   fields,
   infillDevelopmentAttributes,
   isSaveClicked,
@@ -387,7 +387,7 @@ type IntendedUsesProps = {
   usersPermissions: UsersPermissionsType;
 };
 
-const renderIntendedUses = ({
+const IntendedUses = ({
   fields,
   infillDevelopmentAttributes,
   isSaveClicked,
@@ -950,13 +950,16 @@ const LeaseItemEdit = (props: Props) => {
             InfillDevelopmentCompensationLeaseDecisionsFieldPaths.DECISIONS,
           )}
         >
-          <FieldArray
-            component={renderDecisions}
-            infillDevelopmentAttributes={infillDevelopmentAttributes}
-            isSaveClicked={isSaveClicked}
-            name={`${field}.decisions`}
-            usersPermissions={usersPermissions}
-          />
+          <FieldArray name={`${field}.decisions`}>
+            {(fieldArrayProps) => (
+              <Decisions
+                {...fieldArrayProps}
+                infillDevelopmentAttributes={infillDevelopmentAttributes}
+                isSaveClicked={isSaveClicked}
+                usersPermissions={usersPermissions}
+              />
+            )}
+          </FieldArray>
         </Authorization>
 
         <Authorization
@@ -965,13 +968,16 @@ const LeaseItemEdit = (props: Props) => {
             InfillDevelopmentCompensationLeaseIntendedUsesFieldPaths.INTENDED_USES,
           )}
         >
-          <FieldArray
-            component={renderIntendedUses}
-            infillDevelopmentAttributes={infillDevelopmentAttributes}
-            isSaveClicked={isSaveClicked}
-            name={`${field}.intended_uses`}
-            usersPermissions={usersPermissions}
-          />
+          <FieldArray name={`${field}.intended_uses`}>
+            {(fieldArrayProps) => (
+              <IntendedUses
+                {...fieldArrayProps}
+                infillDevelopmentAttributes={infillDevelopmentAttributes}
+                isSaveClicked={isSaveClicked}
+                usersPermissions={usersPermissions}
+              />
+            )}
+          </FieldArray>
         </Authorization>
 
         <Row>

@@ -309,11 +309,7 @@ const RentBasisListPage: React.FC = () => {
       </PageContainer>
     );
   return (
-    <Form
-      form={searchFormRef.current}
-      onSubmit={searchFormRef.current.submit}
-      enableReinitialize
-    >
+    <Form form={searchFormRef.current} onSubmit={searchFormRef.current.submit}>
       {() => (
         <PageContainer>
           <Row>
