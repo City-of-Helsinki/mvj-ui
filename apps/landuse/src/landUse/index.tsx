@@ -26,7 +26,11 @@ const createQueryClient = () =>
   });
 
 const container = document.getElementById("root");
-const root = createRoot(container);
+const root = createRoot(container, {
+  onUncaughtError: Sentry.reactErrorHandler((error) => {
+    console.error(error);
+  }),
+});
 const queryClient = createQueryClient();
 
 root.render(

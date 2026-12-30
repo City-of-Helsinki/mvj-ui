@@ -14,7 +14,7 @@ export default defineConfig({
   root: __dirname,
   base: LANDUSE_BASE_PATH,
   plugins: [
-    react({ jsxRuntime: 'classic' }),
+    react(),
     commonjs(),
     babel({
       babelHelpers: 'bundled',
