@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
   fireEvent,
   render,
@@ -512,9 +512,14 @@ vi.mock("../../api/landUseApi", () => ({
 }));
 
 describe("LandUseDetailPage", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   beforeEach(() => {
     cleanup();
     vi.clearAllMocks();
+    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     mockLocationSearch = "";
 
     vi.mocked(landUseApi.getUserPermissions).mockResolvedValue({
@@ -1112,6 +1117,9 @@ describe("LandUseDetailPage", () => {
     fireEvent.click(screen.getByRole("tab", { name: /Korvaukset/i }));
     fireEvent.click(screen.getByRole("tab", { name: /Perustiedot/i }));
 
+    expect(window.scrollTo).toHaveBeenCalledTimes(2);
+    expect(window.scrollTo).toHaveBeenNthCalledWith(1, { top: 0, left: 0 });
+    expect(window.scrollTo).toHaveBeenNthCalledWith(2, { top: 0, left: 0 });
     expect(mockNavigate).toHaveBeenCalledWith(
       { search: "?tab=summary" },
       { replace: true },

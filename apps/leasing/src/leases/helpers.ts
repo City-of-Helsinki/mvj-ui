@@ -73,7 +73,7 @@ import type {
 import type { RootState } from "@/root/types";
 import type { LeaseList, DueDate } from "@/leases/types";
 import type { IndexPointFigureYearly } from "@/oldDwellingsInHousingCompaniesPriceIndex/types";
-import type { SelectProps } from "hds-react/lib/components/dropdownComponents/select/types";
+import type { SelectProps } from "hds-react";
 
 /**
  * Test is lease empty
