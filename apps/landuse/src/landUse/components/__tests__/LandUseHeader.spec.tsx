@@ -11,6 +11,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import LandUseHeader from "@/landUse/components/LandUseHeader";
 import { getUserPermissions } from "@/landUse/api/landUseApi";
 import { LanduseApiError } from "@/landUse/api/fetchClient";
+import headerStyles from "@/landUse/styles/_header.scss?inline";
 
 const { mockLogout } = vi.hoisted(() => ({ mockLogout: vi.fn() }));
 
@@ -35,6 +36,7 @@ const renderHeader = () => {
   });
   render(
     <QueryClientProvider client={client}>
+      <style>{headerStyles}</style>
       <LandUseHeader />
     </QueryClientProvider>,
   );

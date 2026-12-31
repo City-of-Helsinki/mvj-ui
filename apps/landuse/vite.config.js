@@ -57,6 +57,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
+    css: true,
     alias: {
       '@': path.resolve(__dirname, 'src'),
       '@shared': path.resolve(workspaceRoot, 'shared'),

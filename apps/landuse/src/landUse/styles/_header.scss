@@ -82,7 +82,7 @@
     --border-color-focus: var(--color-white);
     --color: var(--color-white);
     --outline-color-focus: var(--color-white);
-    display: flex;
+    display: flex !important;
     font-size: var(--fontsize-heading-m);
     line-height: var(--lineheight-s);
 
@@ -99,7 +99,7 @@
       pointer-events: none;
     }
   }
-
+  
   > ul {
     display: none;
     position: absolute;
