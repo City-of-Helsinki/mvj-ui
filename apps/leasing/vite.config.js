@@ -4,7 +4,6 @@ import commonjs from 'vite-plugin-commonjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import postcssUrl from 'postcss-url';
-import babel from '@rollup/plugin-babel';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const workspaceRoot = path.resolve(__dirname, '../..');
@@ -14,25 +13,23 @@ export default defineConfig({
   plugins: [
     react(),
     commonjs(),
-    babel({
-      babelHelpers: 'bundled',
-      extensions: ['.js', '.jsx'],
-      include: [/node_modules\/react-foundation\/.*/],
-      only: [/node_modules\/react-foundation\/.*/],
-      presets: ['@babel/preset-env', '@babel/preset-react'],
-    }),
   ],
   build: {
     target: 'baseline-widely-available',
     outDir: path.resolve(workspaceRoot, 'dist'),
     emptyOutDir: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         format: 'es',
       },
     },
   },
   css: {
+    // Foundation emits an invalid IE-only media query (min-width: 0\0).
+    // Remove recovery when Foundation no longer emits it; Vite 8 otherwise fails CSS minification.
+    lightningcss: {
+      errorRecovery: true,
+    },
     preprocessorOptions: {
       scss: {
         api: 'modern-compiler',
@@ -62,8 +59,8 @@ export default defineConfig({
     global: {},
   },
   optimizeDeps: {
-    esbuildOptions: {
-      loader: {
+    rolldownOptions: {
+      moduleTypes: {
         '.js': 'jsx',
       },
     },
