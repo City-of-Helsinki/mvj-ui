@@ -14,7 +14,6 @@ const LeaseHistoryNode = ({
   onDeleteRelatedLease,
 }: Props) => {
   const leaseItem = {
-    key: node.key,
     deleteId: node.relatedLeaseId,
     lease: node.lease,
     startDate: node.startDate,
@@ -24,7 +23,13 @@ const LeaseHistoryNode = ({
     onDelete: onDeleteRelatedLease,
   };
 
-  return <LeaseHistoryItem {...leaseItem} stateOptions={stateOptions} />;
+  return (
+    <LeaseHistoryItem
+      key={node.key}
+      {...leaseItem}
+      stateOptions={stateOptions}
+    />
+  );
 };
 
 export default LeaseHistoryNode;
