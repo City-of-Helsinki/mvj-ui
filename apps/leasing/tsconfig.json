@@ -1,13 +1,15 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "baseUrl": "./src",
     "paths": {
+      "*": [
+        "./src/*"
+      ],
       "@shared/*": [
-        "../../../shared/*"
+        "../../shared/*"
       ],
       "@/*": [
-        "./*"
+        "./src/*"
       ]
     }
   },

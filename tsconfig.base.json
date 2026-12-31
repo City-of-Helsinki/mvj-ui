@@ -15,8 +15,6 @@
     "sourceMap": true,
     "outDir": "./dist",
     "isolatedModules": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "strict": false,
     "noImplicitAny": false,

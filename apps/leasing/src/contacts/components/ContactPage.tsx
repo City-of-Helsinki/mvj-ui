@@ -95,9 +95,9 @@ const ContactPageView: React.FC<{
 
   const [activeTab, setActiveTab] = useState(0);
   const [isRestoreModalOpen, setIsRestoreModalOpen] = useState(false);
-  const [timerAutoSave, setTimerAutoSave] = useState<NodeJS.Timeout | null>(
-    null,
-  );
+  const [timerAutoSave, setTimerAutoSave] = useState<ReturnType<
+    typeof setInterval
+  > | null>(null);
   const [dirtyTabs, setDirtyTabs] = useState<Set<number>>(new Set());
 
   const tabDirtyStateRef = useRef(new Map<number, boolean>());

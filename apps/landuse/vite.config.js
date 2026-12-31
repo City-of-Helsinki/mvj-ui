@@ -3,8 +3,7 @@ import react from '@vitejs/plugin-react';
 import commonjs from 'vite-plugin-commonjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import babel from '@rollup/plugin-babel';
-import { LANDUSE_BASE_PATH } from './constants';
+import { LANDUSE_BASE_PATH } from './constants.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const workspaceRoot = path.resolve(__dirname, '../..');
@@ -16,19 +15,12 @@ export default defineConfig({
   plugins: [
     react(),
     commonjs(),
-    babel({
-      babelHelpers: 'bundled',
-      extensions: ['.js', '.jsx'],
-      include: [/node_modules\/react-foundation\/.*/],
-      only: [/node_modules\/react-foundation\/.*/],
-      presets: ['@babel/preset-env', '@babel/preset-react'],
-    }),
   ],
   build: {
     target: 'baseline-widely-available',
     outDir: path.resolve(workspaceRoot, 'dist/maankayttosopimukset'),
     emptyOutDir: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         format: 'es',
       },
@@ -44,8 +36,8 @@ export default defineConfig({
     global: {},
   },
   optimizeDeps: {
-    esbuildOptions: {
-      loader: {
+    rolldownOptions: {
+      moduleTypes: {
         '.js': 'jsx',
       },
     },
